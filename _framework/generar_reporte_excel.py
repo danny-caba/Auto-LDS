@@ -216,7 +216,7 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None):
             motivo = ""
         # Evidencia estandar (CPxxx/CPxxx_video.webm) o, si el caso se corrio en variantes (ej. CP028-A..D, una por rol) o con videos
         # separados con nombre propio (CPxxx/CPxxx_<rol>.webm), cualquiera de esos archivos cuenta.
-        tiene_video = (BASE / cp / f"{cp}_video.webm").exists()             or any(not f.name.startswith("page@") for f in (BASE / cp).glob(f"{cp}_*.webm"))             or any(BASE.glob(f"{cp}-*/{cp}-*_video.webm"))
+        tiene_video = (BASE / cp / f"{cp}_video.webm").exists()             or any(not f.name.startswith("page@") for f in (BASE / cp).glob(f"{cp}_*.webm"))             or any(BASE.glob(f"{cp}-*/{cp}-*_video.webm"))             or any((BASE / cp).glob("*.mp4"))  # video grabado a mano (ej. prueba manual en Postman)
         tiene_word = (BASE / cp / f"{cp}_evidencia.docx").exists()             or any(BASE.glob(f"{cp}-*/{cp}-*_evidencia.docx"))
         detalle.append({
             "cp": cp, "rf": v["rf"], "cu": v.get("cu", "-"), "nombre": v["name"],
