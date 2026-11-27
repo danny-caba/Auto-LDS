@@ -1,6 +1,6 @@
 # Índice de conocimiento (generado — no editar a mano)
 
-_Actualizado: 2026-11-13T10:52:36.154679_
+_Actualizado: 2026-11-20T21:28:46.233309_
 
 ## Conocimiento general
 
@@ -8,6 +8,11 @@ _Actualizado: 2026-11-13T10:52:36.154679_
 
 ## Conocimiento por módulo
 
+
+### administrador-solicitudes-manser
+
+- **CONO-0029** [VERIFICADO] — Existen DOS aplicaciones llamadas 'Administrador de Solicitudes de Trabajo' en Web LDS. (1) Angular (Comercial > Adminis... _(fuente: Exploracion en vivo 20/11/2026 (MS024999/_exploracion explore_08 a explore_13))_
+- **CONO-0030** [PROVISIONAL] — Datos de prueba MS024999 al 20/11/2026: ordenes MANSER 4125217, 4127194 y 4128459 YA tienen una fila PENDIENTE en MM_CAR... _(fuente: Consulta SQL de solo lectura 20/11/2026 (acl_orden, mm_carga_finaliza, agenda1, sp_simula_ord))_
 
 ### atencion-integral-informacion-general
 

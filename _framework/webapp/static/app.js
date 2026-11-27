@@ -380,7 +380,7 @@ document.getElementById("reporte-boton").addEventListener("click", () => {
   if (proyecto) cargarReporte(proyecto);
 });
 
-const CLASE_ESTADO = { "OK": "estado-OK", "FALLIDO": "estado-FALLIDO", "NO OK": "estado-NOOK", "SIN CORRER": "estado-SINCORRER" };
+const CLASE_ESTADO = { "OK": "estado-OK", "FALLIDO": "estado-FALLIDO", "NO OK": "estado-NOOK", "SIN CORRER": "estado-SINCORRER", "DECLINADO": "estado-DECLINADO" };
 
 async function cargarReporte(proyecto) {
   const cont = document.getElementById("reporte-contenido");
@@ -436,7 +436,10 @@ function renderizarReporte(datos) {
       encabezado = `<tr class="rf-header"><td colspan="7">${_escapeHtml(partes.join(" - "))}</td></tr>`;
     }
     const clase = CLASE_ESTADO[d.resultado] || "estado-NOOK";
-    return `${encabezado}<tr>
+    const faltaEvidencia = d.resultado === "OK" && (!d.tiene_video || !d.tiene_word);
+    const celdaVideo = `<td class="${d.tiene_video ? "evidencia-si" : (d.resultado === "OK" ? "evidencia-falta" : "")}">${d.tiene_video ? "✓" : ""}</td>`;
+    const celdaWord = `<td class="${d.tiene_word ? "evidencia-si" : (d.resultado === "OK" ? "evidencia-falta" : "")}">${d.tiene_word ? "✓" : ""}</td>`;
+    return `${encabezado}<tr${faltaEvidencia ? ' title="Falta video y/o Word de evidencia"' : ""}>
       <td>${d.cp}</td>
       <td>${d.cu}</td>
       <td>${d.nombre}</td>
@@ -444,6 +447,8 @@ function renderizarReporte(datos) {
       <td>${d.ultima_corrida || ""}</td>
       <td>${d.detalle || ""}</td>
       <td>${d.motivo_confirmado || ""}</td>
+      ${celdaVideo}
+      ${celdaWord}
     </tr>`;
   }).join("");
 
@@ -456,7 +461,7 @@ function renderizarReporte(datos) {
     </table>
     <h3>Detalle por caso</h3>
     <table class="reporte">
-      <thead><tr><th>CP</th><th>CU</th><th>Nombre</th><th>Resultado</th><th>Última corrida</th><th>Detalle</th><th>Motivo confirmado</th></tr></thead>
+      <thead><tr><th>CP</th><th>CU</th><th>Nombre</th><th>Resultado</th><th>Última corrida</th><th>Detalle</th><th>Motivo confirmado</th><th>Video</th><th>Word</th></tr></thead>
       <tbody>${filasDetalle}</tbody>
     </table>
   `;

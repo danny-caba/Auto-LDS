@@ -1,0 +1,16 @@
+{
+  "requerimiento": "MS024999",
+  "fecha": "2026-11-20T21:28:46.130788",
+  "entradas_consultadas": [
+    "CONO-0010",
+    "CONO-0012",
+    "CONO-0013",
+    "CONO-0014",
+    "CONO-0015",
+    "CONO-0021"
+  ],
+  "entradas_aplicadas": [],
+  "entradas_descartadas": {
+    "CONO-0021": "Se uso DCABA_DW (ya tiene MANSER.0000 en `funcion`, desde 03/12/2025); no hizo falta probar SCASTI_DW. Consulta limitada al indice general (primeras lineas) en la etapa de validar-acceso; CONO-0010/0012/0013/0014/0015 se revisan al generar los casos (aun no aplicadas)."
+  }
+}

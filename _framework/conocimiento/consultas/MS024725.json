@@ -1,0 +1,28 @@
+{
+  "requerimiento": "MS024725",
+  "fecha": "2026-11-24T08:33:09.104928",
+  "entradas_consultadas": [
+    "CONO-0010",
+    "CONO-0011",
+    "CONO-0012",
+    "CONO-0013",
+    "CONO-0014",
+    "CONO-0015",
+    "CONO-0016",
+    "CONO-0026",
+    "CONO-0027"
+  ],
+  "entradas_aplicadas": [
+    "CONO-0012",
+    "CONO-0013",
+    "CONO-0014",
+    "CONO-0015",
+    "CONO-0026",
+    "CONO-0027"
+  ],
+  "entradas_descartadas": {
+    "CONO-0010": "pantallas legacy jQuery/DataTables; MS024725 es Angular (app-principal)",
+    "CONO-0011": "tablas legacy DataTables; MS024725 es Angular",
+    "CONO-0016": "validar status HTTP solo en casos de error; se aplica puntual (CP006, CP013, CP022), sin regla general nueva"
+  }
+}

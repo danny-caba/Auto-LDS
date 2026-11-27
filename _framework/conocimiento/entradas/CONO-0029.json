@@ -1,0 +1,18 @@
+{
+  "id": "CONO-0029",
+  "tipo": "COMPORTAMIENTO_OBSERVADO",
+  "descripcion": "Existen DOS aplicaciones llamadas 'Administrador de Solicitudes de Trabajo' en Web LDS. (1) Angular (Comercial > Administrador De Solicitudes De Trabajo, modulo adsoltra.py): solo EXTRAC/SEGEN, NO muestra MANSER. (2) Clasica MVC (Comercial > Incorporacion Y Modificacion De Clientes > Gestion De Datos De Clientes > 'Administrador De Solicitudes', abre popup con iframe #aplicacion): menu Busqueda de Ordenes / Nueva Orden / Listado / Anulacion Masiva / Descarga Masiva / Reportes; el buscador (#numeroOrden, #cmbTipoOrdendes con MANSER, #btnBuscar) encuentra ordenes MANSER por numero con DCABA_DW sin filtrar por rol; accion 'Ver Orden' = mostrarVistaConsultaManser(orden,cliente) abre 'Mantenimiento de Servicio - Orden N' en la misma pagina (botones #btnFinalizar/#btnEnviar/#btnAnular/#btnCerrar con IDs DUPLICADOS: hay una copia oculta, usar la visible). En estado FI/DV/AN Finalizar esta deshabilitado; en RQ habilitado.",
+  "modulo": "administrador-solicitudes-manser",
+  "ambiente": "PRUEBAS",
+  "version": null,
+  "fuente": "Exploracion en vivo 20/11/2026 (MS024999/_exploracion explore_08 a explore_13)",
+  "requerimiento_origen": "MS024999",
+  "referencias_evidencia": [],
+  "estado": "VERIFICADO",
+  "fecha_creacion": "2026-11-20",
+  "fecha_ultima_verificacion": "2026-11-20",
+  "condiciones_revalidacion": "Si cambia la ruta de menu o se migra la pantalla MVC a Angular.",
+  "reemplaza": null,
+  "reemplazada_por": null,
+  "motivo_invalidacion": null
+}

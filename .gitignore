@@ -51,3 +51,11 @@ _framework/.claude/
 # Webapp local (_framework/webapp/): staging de archivos subidos por el
 # usuario via la pagina, runtime-only, nunca codigo fuente.
 _framework/webapp/_uploads/
+
+# Conexion directa a Informix (host/puerto/usuario/password con acceso
+# de ESCRITURA real a la BD de Pruebas) - SIEMPRE local, nunca a GitHub
+# (decision explicita del usuario, 17/11/2026 - distinto del resto de
+# credenciales de este repo que SI se aceptaron en texto plano, ver
+# reference_github_repo en la memoria central: esta tiene mayor riesgo
+# por ser escritura directa a BD, no solo login del portal web).
+_framework/informix_db.py

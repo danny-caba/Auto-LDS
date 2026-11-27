@@ -144,10 +144,35 @@ def seleccionar_casos(args):
 
 
 def ultima_linea_relevante(texto):
+    """Ultima linea con contenido, IGNORANDO los '(aviso) ...' (ruido de video/Word que sale siempre al final y
+    hacia que el Detalle de un FALLO pareciera un problema de video en vez de la causa real)."""
     for linea in reversed(texto.strip().splitlines()):
-        if linea.strip():
+        if linea.strip() and not linea.strip().startswith("(aviso)"):
             return linea.strip()
     return ""
+
+
+def detalle_de_fallo(stdout, stderr):
+    """Causa real de un FALLO: el mensaje '[FALLO] CPxxx FALLO: ...' del script; si no esta, la linea de la excepcion
+    final del traceback. Si el clic fue bloqueado por un dialogo (Playwright: '<div ... aria-label="X"> intercepts pointer
+    events') se agrega cual."""
+    causa = ""
+    for linea in reversed(stdout.splitlines()):
+        m = re.match(r"^\s*\[FALLO\]\s+\S+\s+FALLO:\s*(.+)$", linea)
+        if m:
+            causa = m.group(1).strip()
+            break
+    if not causa:
+        for linea in reversed(stderr.splitlines()):
+            if re.match(r"^\s*[\w.]*(Error|Exception|Timeout)[\w]*:", linea):
+                causa = linea.strip()
+                break
+    if not causa:
+        causa = ultima_linea_relevante(stdout) or ultima_linea_relevante(stderr)
+    bloqueo = re.search(r'aria-label="([^"]+)"[^\n]*intercepts pointer events', stderr)
+    if bloqueo and "bloqueado" not in causa:
+        causa += f" (clic bloqueado por el dialogo '{bloqueo.group(1)}')"
+    return causa
 
 
 def correr_uno(cp, headless, video, word, slowmo, timeout):
@@ -177,7 +202,10 @@ def correr_uno(cp, headless, video, word, slowmo, timeout):
             resultado = "OK"
         else:
             resultado = "FALLO"
-        detalle = ultima_linea_relevante(proc.stdout) or ultima_linea_relevante(proc.stderr)
+        if resultado == "FALLO":
+            detalle = detalle_de_fallo(proc.stdout, proc.stderr)
+        else:
+            detalle = ultima_linea_relevante(proc.stdout) or ultima_linea_relevante(proc.stderr)
     except subprocess.TimeoutExpired as e:
         duracion = time.perf_counter() - inicio
         resultado = "TIMEOUT"

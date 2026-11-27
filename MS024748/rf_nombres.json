@@ -1,0 +1,10 @@
+{
+  "RF-1": {
+    "nombre": "Inicialización de Campos Nulos en el proceso de generación de venta",
+    "ventana": "Emisión Documentos Venta"
+  },
+  "RF-2": {
+    "nombre": "Inicialización de Campos Nulos en la normalización de textos",
+    "ventana": "Servicio Utilitario.svc (EstandarizarCadenaAFormatoConfigurado)"
+  }
+}

@@ -75,11 +75,104 @@ antiguedadSaldo original 1,00 - restaurado tras cada prueba)
   popup) de manual_usuario_antiguedad_saldo.pdf desde
   tk0s-web.luzdelsur.com.pe/comercial/gesclie/modificacion/antsald/web/assets/manuales/.
 
-PENDIENTE (necesita datos/precondiciones que el cliente 15 no cubre):
-- CP004 (cliente en proceso de facturacion), CP005 (cliente en estado
-  no valido para LDS), CP006 (segundo cliente valido distinto),
-  CP007 (facturacion + estado invalido a la vez), CP016 (usuario sin
-  area de trabajo asignada - requiere quitar/restaurar la asignacion).
+CONFIRMADO EN VIVO 14/11/2026 (clientes reales de BD, Informix schema
+clientes, tabla cliente):
+- CP004: cliente **525** (`estado_facturacion='S'`) -> "Cliente en
+  facturación. No se puede modificar la antigüedad de deuda.",
+  Modificar queda disabled.
+- CP005: cliente **1240** (`estado_cliente=8`, unico con ese valor en
+  toda la BD) -> "Cliente no pertenece a Luz del Sur. No se puede
+  modificar la antigüedad de deuda.", Modificar disabled. OJO:
+  `estado_cliente=6` (56218 clientes reales) NO dispara este rechazo
+  (probado con cliente 1643, Modificar quedo habilitado) - no es
+  cualquier estado "raro", especificamente el 8. **estado_cliente=5**
+  (el mismo usado como "estado comercial especial" en MODES5/otros RF
+  de este sprint, ej. cliente 3059) **TAMBIEN** dispara este mismo
+  mensaje en ESTA pantalla - confirmado sin querer al usar 3059 como
+  segundo cliente de CP006 (fallo con el mismo mensaje de CP005). Si se
+  necesita un "segundo cliente valido cualquiera" para otro caso de
+  este sprint, evitar estado_cliente 5/8, preferir 0 (la mayoria) o 3.
+- CP007: no existe en esta BD ningun cliente con `estado_facturacion=
+  'S'` Y `estado_cliente=8` simultaneamente (ni con estado=3, probado
+  con cliente 2370539 - solo disparo el mensaje de facturacion, no el
+  de estado invalido). **CONFIRMADO 14/11/2026 con un UPDATE sintetico
+  TEMPORAL** (aprobado explicitamente por el usuario antes de
+  aplicarlo): `UPDATE cliente SET estado_cliente = 8 WHERE
+  numero_cliente = 525;` sobre el cliente 525 (que ya tenia
+  `estado_facturacion='S'` real) - con eso aparecen AMBOS mensajes en
+  cadena (primero "Cliente en facturación...", despues "Cliente no
+  pertenece a Luz del Sur...") y Modificar queda disabled, exactamente
+  como describe la matriz. El UPDATE se revirtio enseguida (`estado_
+  cliente` vuelve a 0, su valor real). **IMPORTANTE: a diferencia de
+  todos los demas casos de este sprint, CP007 NO se puede correr en
+  cualquier momento** - antes de ejecutar `CP007.py` (standalone o via
+  `run_all.py`) hay que volver a aplicar el UPDATE de arriba sobre 525,
+  y revertirlo (`estado_cliente = 0`) apenas termine. Si se necesita
+  una corrida automatica recurrente sin este paso manual, pedirle a
+  Desarrollo una combinacion real o un cliente de prueba dedicado.
+
+**CP015 CONFIRMADO 14/11/2026**: el numero de orden que asigna el
+sistema al modificar lleva como PREFIJO el codigo del area de trabajo
+de la sesion (`23510` para DCABA_DW) + un correlativo que incrementa
+de a 1 por cada modificacion real (confirmado en vivo: 2 modificaciones
+seguidas dieron `23510436987` y `23510436988`). El historico (pantalla
+RF-06, `_framework/modulos/consulta_modificaciones_refacturaciones.py`)
+muestra Dato Anterior/Dato Nuevo con formato de PUNTO decimal
+("1.75"), distinto del campo de edicion que usa COMA ("1,75") -
+convertir con `.replace(",", ".")` al comparar. Caso escrito abriendo
+2 pantallas en un mismo script (atipico en este proyecto) - ver gotcha
+de navegacion abajo.
+
+**GOTCHA de navegacion (afecta a CUALQUIER caso futuro que abra 2+
+pantallas distintas en un mismo script)**: `abrir_aplicacion()` siempre
+clickea el link "Aplicaciones" sin condicion; si ya se abrio una
+pantalla antes en el mismo script, ese link puede estar actuando como
+TOGGLE (el 1er click expande el arbol, un 2do click en el MISMO link
+lo vuelve a colapsar) - la 2da pantalla falla con "Comercial"/el item
+final no visible, de forma intermitente segun en que estado haya
+quedado el arbol. **Fix que SI funciono de forma confiable**:
+`page.reload()` + `page.wait_for_load_state("networkidle")` entre
+pantallas (resetea el menu a su estado inicial) ANTES de volver a
+llamar a `abrir_X(page, ...)` normalmente - mas simple y confiable que
+detectar a mano si el link ya esta expandido. **Cuidado real vivido
+escribiendo este caso**: cada intento fallido de navegacion sucedia
+DESPUES de que la modificacion de Antiguedad de Saldo ya se hubiera
+confirmado con exito, dejando a cliente 15 mutado (1,00->1,75) sin
+restaurar - hubo que verificar y restaurar el valor a mano varias veces
+entre reintentos. Si un caso similar vuelve a fallar en la navegacion
+DESPUES de una mutacion real, siempre revisar/restaurar el dato antes
+de reintentar, no asumir que el fallo de navegacion implica que nada
+se grabo.
+
+PENDIENTE:
+- **CP016 BLOQUEADO 17/11/2026 (Desarrollo respondio con el mecanismo
+  exacto, pero sin forma practica de reproducirlo)**: la regla real NO
+  depende de un "area 1000" generico - el area se deduce del rol de
+  sesion (`SELECT a.area FROM area a, rol r WHERE r.rol=<rol> AND
+  a.empresa=r.empresa AND a.area=r.area AND r.empresa=7`), y se
+  rechaza SOLO si el rol no tiene fila en `area` para empresa=7
+  (`rol.area` vacia o inexistente). El area 1000 SI existe en `area`
+  (para otras empresas: 10, 2, 24, 25, 26...), por eso el intento viejo
+  grabo normal - explica por completo el resultado negativo anterior.
+  **Mensaje real del codigo**: "No se encontró el área asignada al rol
+  <ROL>." (el texto "Sin área de trabajo válida" del EF no existe en
+  el servicio real). Desarrollo identifico 2 usuarios reales que YA
+  cumplen la condicion sin tocar DACD - **JCCB** (area=23360) y **SDC**
+  (area=6520), ambos con MODANTI vigente y SIN fila en `area` para
+  empresa=7 (confirmado por BD) - pero el QA no tiene sus credenciales
+  de login. **2 intentos de mutar el area de DACD fallaron**: (1) BD
+  directa - `UPDATE rol SET area='' WHERE rol='DACD' AND empresa=7` en
+  `dbtecnica` da "No UPDATE permission for rol" (el usuario `userqa`
+  solo tiene SELECT sobre esa tabla); (2) pantalla de administracion de
+  roles del sistema - el campo Area es un desplegable que NO acepta
+  escribir un valor arbitrario ni valida los codigos 23360/6520
+  directamente (confirmado por el usuario en vivo). **Queda bloqueado
+  por credenciales/permisos, no por falta de entender el mecanismo** -
+  destrabable solo si se consiguen las credenciales de JCCB o SDC, o
+  permiso de escritura sobre `dbtecnica.rol`. Password de DCABA_DW
+  cambio a `Melquisedec_02` el 14/11/2026 (portal forzo el cambio
+  durante esta sesion) - actualizar `generate_scripts.py` (funcion
+  `add()`) de CUALQUIER proyecto que siga usando la contraseña vieja.
 - CP015 (correlativo de orden por area de trabajo + historico): esta
   pantalla NO tiene un panel de historico visible en el DOM (solo
   Nombre/Direccion/Antiguedad de Saldo) - no se puede confirmar solo
@@ -95,7 +188,13 @@ def abrir_antiguedad_saldo(page, paso_excel=None):
 
 
 def leer_cliente_antiguedad_saldo(app, frame, numero_cliente):
-    frame.locator("#numeroCliente").fill(numero_cliente)
+    numero_cliente_campo = frame.locator("#numeroCliente")
+    if not numero_cliente_campo.is_enabled():
+        boton_cerrar = frame.get_by_role("button", name=re.compile(r"^\s*(Cancelar|Cerrar)\s*$"))
+        if boton_cerrar.count() and boton_cerrar.first.is_visible():
+            boton_cerrar.first.click()
+            app.wait_for_timeout(800)
+    numero_cliente_campo.fill(numero_cliente)
     frame.get_by_role("button", name=re.compile(r"^\s*Leer\s*$")).click()
     app.wait_for_timeout(1500)
     return cerrar_ventana_validacion_si_aparece(app, frame)

@@ -1,0 +1,35 @@
+{
+  "CP01": {
+    "rf": "RF-1",
+    "cu": "CU-01",
+    "cp": "CP01",
+    "name": "Generar Venta con Campos Informados",
+    "desc": "Generación de comprobante de venta con glosa genérica",
+    "precond": "rol funcional:\nEMI.DIGITACION",
+    "datos": "Se indican en los pasos",
+    "esperado": "Generar comprobante de venta correctamente",
+    "pasos": "1.Ingresar al Emidoc web\n2. En la pantalla principal, hacer clic en el botón “Agregar Nuevo”.\n3. Seleccionar el tipo de documento Factura y serie 121. Llenar los datos del cliente con ruc 20100128056\n4. En la pestaña Detalle de Venta hacer clic en “Insertar Detalle”. Agregar el producto 1102 y colocar glosa genérica. \n5. Hacer clic en “Grabar” de la parte superior."
+  },
+  "CP02": {
+    "rf": "RF-1",
+    "cu": "CU-02",
+    "cp": "CP02",
+    "name": "Generar Venta con Campos vacíos",
+    "desc": "Generación de comprobante de venta sin glosa genérica",
+    "precond": "rol funcional:\nEMI.DIGITACION",
+    "datos": "Se indican en los pasos",
+    "esperado": "Generar comprobante de venta correctamente",
+    "pasos": "1.Ingresar al Emidoc web\n2. En la pantalla principal, hacer clic en el botón “Agregar Nuevo”.\n3. Seleccionar el tipo de documento Factura y serie 121. Llenar los datos del cliente con ruc 20100128056\n4. En la pestaña Detalle de Venta hacer clic en “Insertar Detalle”. Agregar el producto 1102 y  NO colocar glosa genérica. \n5. Hacer clic en “Grabar” de la parte superior."
+  },
+  "CP03": {
+    "rf": "RF-2",
+    "cu": "CU-03",
+    "cp": "CP03",
+    "name": "Inicializar cadena original en el servicio Utilitario.svc",
+    "desc": "Control de posible valor nulo al normalizar texto",
+    "precond": "rol funcional:\nEMI.DIGITACION",
+    "datos": "URL: http://pldswcf.luzdelsur.com.pe/Administrativo/Globales/Utilitario.svc/rest/EstandarizarCadenaAFormatoConfigurado\nBody:\n{\n \"cadenaOriginal\":null, \"indOmiteNoConsiderado\":false\n}",
+    "esperado": "Devolver una cadena en blanco",
+    "pasos": "1. Ejecutar a través de postman la URL y body indicado.\n2. Colocar el token en el encabezado con el key AuthLDS"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "CONO-0030",
+  "tipo": "COMPORTAMIENTO_OBSERVADO",
+  "descripcion": "Datos de prueba MS024999 al 20/11/2026: ordenes MANSER 4125217, 4127194 y 4128459 YA tienen una fila PENDIENTE en MM_CARGA_FINALIZA (estado 0, prog_finaliza WEB, usuario EMPGHUS7); 3984374 ya esta FI (finalizada 16/11); 3986587 (CP-005) ya esta FI (12/11). Solo 3984331 (CP-001) y las FI/DV/AN de CP-002 (40009800, 4128454, 4128458) siguen utilizables tal cual. Reintentar finalizar una con pendiente devuelve 'La orden Manser se encuentra pendiente de finalizacion...' en vez del mensaje de exito.",
+  "modulo": "administrador-solicitudes-manser",
+  "ambiente": "PRUEBAS",
+  "version": null,
+  "fuente": "Consulta SQL de solo lectura 20/11/2026 (acl_orden, mm_carga_finaliza, agenda1, sp_simula_ord)",
+  "requerimiento_origen": "MS024999",
+  "referencias_evidencia": [],
+  "estado": "PROVISIONAL",
+  "fecha_creacion": "2026-11-20",
+  "fecha_ultima_verificacion": null,
+  "condiciones_revalidacion": "Cualquier ejecucion de los casos o limpieza de MM_CARGA_FINALIZA cambia el estado; re-verificar por SQL antes de correr.",
+  "reemplaza": null,
+  "reemplazada_por": null,
+  "motivo_invalidacion": null
+}

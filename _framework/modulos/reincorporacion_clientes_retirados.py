@@ -36,32 +36,89 @@ reincorporado que se consulta y el retirado que se asocia/desasocia):
 selector_pantalla recomendado para abrir_aplicacion(): '#numeroCliente'.
 
 ============================================================================
-PENDIENTE (falta un cliente reincorporado real con un posible retirado
-asociable - precondicion explicita del EF: "existe un registro de
-posible reincorporacion asociado al Cliente antes de poder ejecutar la
-asociacion")
+CONFIRMADO EN VIVO 13/11/2026 (cliente real 15, TOWER AND TOWER S.A.)
 ============================================================================
-- Como se busca/selecciona el Cliente Retirado a asociar (no hay boton
-  de busqueda visible en el dump - quiza se escribe #numeroClienteRetirado
-  a mano pese a nacer disabled, o aparece tras Leer con datos reales).
-- Por que #nombreRetirado/#direccionRetirado/#saldoActual nacen
-  editables en vez de solo lectura - confirmar en vivo si es un bug de
-  la pantalla o el comportamiento esperado.
-- Flujo de Asociar vs Desasociar (el EF solo menciona "asociar" la
-  reincorporacion con su historico - el boton real que vi es
-  "Modificar", no "Asociar").
-- Mensajes reales de Leer vacio/cliente inexistente/sin reincorporacion
-  pendiente.
+- Leer vacio: Ventana de Validacion "Ingrese Número del Cliente."
+- Cliente inexistente (probado con "1"): Ventana de Validacion
+  "Cliente no existe.", campos #nombre/#direccion quedan vacios.
+- Cliente 15 confirma CP087 (no candidato): Ventana de Validacion
+  "Cliente no es candidato a reincorporación." - cliente 15 NO sirve
+  para los casos que necesitan un candidato real (CP085, CP088, CP091,
+  CP093-098), necesitan otro N.de Cliente.
+- "Manual" funciona con click NORMAL (sin force): descarga
+  "manual_usuario_clientes_reincorporados.pdf".
 
-INSUMO (NO verificado en vivo, tratar solo como hipotesis a confirmar):
-el manual descargado (Documentos/Manual_RF-05_ReincorporacionClientesRetirados.pdf)
-describe el flujo como: Leer el cliente activo trae automaticamente el
-retirado YA asociado si existe; #numeroClienteRetirado se usa para
-ASOCIAR uno nuevo (consistente con nacer disabled hasta leer el activo
-primero); "Modificar" = asociar (pide confirmacion), "Desasociar" =
-deshacer. Mismo aviso que en modificacion_antiguedad_saldo.py: los 9
-manuales del sprint comparten plantilla/cierre identicos, tratar como
-hipotesis, no como fuente verificada.
+============================================================================
+CONFIRMADO EN VIVO 14/11/2026 (par real de BD, tabla `clire`:
+numero_cliente=209 con cliente_traspaso=1399472 ya asociado desde
+2002-03-08)
+============================================================================
+- El INSUMO de abajo (hipotesis del manual) se confirmo CORRECTO en
+  vivo: Leer el cliente activo (1399472) trae automaticamente los
+  datos del Retirado YA asociado (#numeroClienteRetirado="209",
+  #nombreRetirado="EL PALOMINO JOSE") sin ninguna accion extra -
+  resuelve CP088.
+- **"Modificar" NO se habilita con un `fill()` normal de
+  #numeroClienteRetirado** - hace falta un evento adicional (`.press
+  ("Tab")` tras el fill, o cualquier blur) para que Angular detecte el
+  cambio y habilite el boton. Sin esto, "Modificar" queda disabled
+  indefinidamente (timeout de 30s al clickearlo).
+- Flujo real de "Desasociar" (boton siempre visible si hay un retirado
+  asociado): dialogo "Confirmación" / "¿Está seguro de la
+  desasociación?" (Cancelar/Aceptar) -> si Aceptar, segundo dialogo
+  "Ventana de Validación" / "Operación realizada." - mismo patron de 2
+  dialogos en cadena que RF-09. Cancelar NO dispara el segundo dialogo
+  y no cambia nada (confirmado: el retirado asociado permanece igual).
+- Flujo real de "Modificar" (asociar un retirado via
+  #numeroClienteRetirado): mismo patron de 2 dialogos - "¿Está seguro
+  de las modificaciones?" -> "Operación realizada." si se confirma; si
+  se cancela, el campo #numeroClienteRetirado vuelve a quedar vacio al
+  releer (no se aplico nada).
+- Ciclo completo confirmado reversible: Desasociar (209 se
+  desvincula) -> Asociar de nuevo escribiendo "209" en
+  #numeroClienteRetirado + Modificar -> vuelve a quedar 209 asociado,
+  identico al estado original real.
+
+============================================================================
+PENDIENTE
+============================================================================
+- CP085 (candidato valido - cliente ACTIVO sin retirado asociado
+  todavia pero que SI matchea un candidato real), CP086 (en
+  facturacion), CP091 (asociacion inconsistente CLIRE/NUCLI), CP093
+  (retirado ya traspasado A OTRO cliente - necesita un TERCER cliente
+  activo distinto de 1399472 que intente asociarse al mismo retirado
+  209), CP094 (retirado inexistente) - todos necesitan un segundo/
+  tercer candidato real de BD, el par 209/1399472 ya esta "consumido"
+  como activo-retirado 1:1 para las demas pruebas.
+
+**CP090 CONFIRMADO 18/11/2026 (corrige la conclusion vieja "NO
+CONFIRMABLE" de abajo, QUEDO OBSOLETA)**: Desarrollo aclaro que el
+CP090 del MCP VIGENTE es "Consultar cliente no activo" (cualquier
+estado_cliente distinto de 0/3) - ya coincide con la matriz actual de
+este proyecto (`matriz_casos.json`), que YA dice "Consultar cliente no
+activo" (no "estado comercial especial en reincorporacion" como se
+investigo originalmente). El rechazo real observado ("Cliente no es
+candidato a reincorporación.") **ES el resultado esperado** - el
+texto difiere del literal viejo de la matriz ("no está activo") pero
+el COMPORTAMIENTO (bloquear la operacion) es exactamente el correcto,
+mismo patron que otros casos del proyecto donde el EF/MCP usa una
+paráfrasis distinta del mensaje real de la UI. Confirmado con
+`--video` usando el cliente real **1228469** (estado_cliente=5, CON
+`cliente_anterior` autentico en `nucli` - descarta "falta de dato").
+
+HALLAZGO VIEJO (16/11/2026), QUEDO OBSOLETO - ver CONFIRMADO arriba:
+se concluyo "NO CONFIRMABLE" porque el chequeo de "candidato" tiene
+prioridad sobre el de estado - probado primero con 1240/estado=8 y
+3059/estado=5 (sin `cliente_anterior`, ambos dieron "no candidato").
+Para descartar que fuera solo "falta de dato" se busco la
+INTERSECCION real por BD (`SELECT n.numero_cliente, n.cliente_anterior,
+c.estado_cliente FROM nucli n, cliente c WHERE n.cliente_anterior IS
+NOT NULL AND n.numero_cliente=c.numero_cliente AND c.estado_cliente IN
+(5,8)`) - dio 36 candidatos reales con cliente_anterior autentico Y
+estado_cliente=5 a la vez. Se probaron 3 (1228469, 1557217, 1644590) -
+los 3 dieron "Cliente no es candidato a reincorporación." - en su
+momento se interpreto como "mutuamente excluyente, no confirmable",
+sin saber todavia que ESE es el resultado correcto del MCP vigente.
 ============================================================================
 """
 
@@ -73,6 +130,76 @@ def abrir_reincorporacion_clientes(page, paso_excel=None):
 
 
 def leer_cliente_reincorporacion(app, frame, numero_cliente):
-    frame.locator("#numeroCliente").fill(numero_cliente)
+    numero_cliente_campo = frame.locator("#numeroCliente")
+    if not numero_cliente_campo.is_enabled():
+        boton_reset = frame.get_by_role("button", name=re.compile(r"^\s*(Cancelar|Cerrar)\s*$"))
+        if boton_reset.count() and boton_reset.first.is_visible():
+            boton_reset.first.click()
+            app.wait_for_timeout(800)
+    numero_cliente_campo.fill(numero_cliente)
     frame.get_by_role("button", name=re.compile(r"^\s*Leer\s*$")).click()
     app.wait_for_timeout(1500)
+    return cerrar_ventana_validacion_reincorporacion_si_aparece(app, frame)
+
+
+def cerrar_ventana_validacion_reincorporacion_si_aparece(app, frame, intentos=6):
+    """Si aparece la 'Ventana de Validacion', la cierra con Aceptar y
+    devuelve el mensaje. Hace polling corto porque el dialogo puede
+    tardar en renderizar. Si no aparece tras los reintentos, devuelve
+    None."""
+    texto = frame.locator("body").inner_text()
+    for _ in range(intentos):
+        if "Ventana de Validaci" in texto:
+            break
+        app.wait_for_timeout(500)
+        texto = frame.locator("body").inner_text()
+    if "Ventana de Validaci" not in texto:
+        return None
+    lineas = [l.strip() for l in texto.split("\n") if l.strip()]
+    idx = lineas.index(next(l for l in lineas if l.startswith("Ventana de Validaci")))
+    mensaje = lineas[idx + 2] if idx + 2 < len(lineas) else None
+    frame.get_by_role("button", name=re.compile(r"^\s*Aceptar\s*$")).last.click(force=True)
+    app.wait_for_timeout(600)
+    return mensaje
+
+
+def _confirmar_o_cancelar(app, frame, aceptar, intentos=25):
+    boton_texto = r"^\s*Aceptar\s*$" if aceptar else r"^\s*Cancelar\s*$"
+    boton = frame.get_by_role("button", name=re.compile(boton_texto))
+    for _ in range(intentos):
+        if boton.count() and boton.last.is_visible():
+            boton.last.click()
+            app.wait_for_timeout(800)
+            return True
+        app.wait_for_timeout(500)
+    return False
+
+
+def desasociar_retirado(app, frame, aceptar=True):
+    """Clickea 'Desasociar'. Si aceptar=True, confirma y devuelve el
+    mensaje final ('Operación realizada.'). Si aceptar=False, cancela
+    la confirmacion y devuelve None (no hay dialogo final en ese
+    caso)."""
+    frame.get_by_role("button", name=re.compile(r"^\s*Desasociar\s*$")).click()
+    if not _confirmar_o_cancelar(app, frame, aceptar):
+        return None
+    if not aceptar:
+        return None
+    return cerrar_ventana_validacion_reincorporacion_si_aparece(app, frame, intentos=20)
+
+
+def asociar_retirado(app, frame, numero_retirado, aceptar=True):
+    """Llena #numeroClienteRetirado (con Tab para que Angular detecte el
+    cambio y habilite 'Modificar') y clickea 'Modificar'. Si aceptar=True,
+    confirma y devuelve el mensaje final. Si aceptar=False, cancela la
+    confirmacion y devuelve None."""
+    campo = frame.locator("#numeroClienteRetirado")
+    campo.fill(numero_retirado)
+    campo.press("Tab")
+    app.wait_for_timeout(500)
+    frame.get_by_role("button", name=re.compile(r"^\s*Modificar\s*$")).click()
+    if not _confirmar_o_cancelar(app, frame, aceptar):
+        return None
+    if not aceptar:
+        return None
+    return cerrar_ventana_validacion_reincorporacion_si_aparece(app, frame, intentos=20)

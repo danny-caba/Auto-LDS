@@ -135,3 +135,7 @@ tr.rf-header td { background: var(--gris); font-weight: bold; }
 .estado-FALLIDO { background: var(--rojo); color: var(--rojo-txt); font-weight: bold; text-align: center; }
 .estado-NOOK { background: var(--amarillo); color: var(--amarillo-txt); font-weight: bold; text-align: center; }
 .estado-SINCORRER { background: var(--gris); color: var(--gris-txt); font-weight: bold; text-align: center; }
+.estado-DECLINADO { background: var(--azul-claro); color: var(--azul); font-weight: bold; text-align: center; }
+
+.evidencia-si { text-align: center; font-weight: bold; color: var(--verde-txt); }
+.evidencia-falta { background: var(--amarillo); color: var(--amarillo-txt); font-weight: bold; text-align: center; }
