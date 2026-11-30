@@ -1,0 +1,6 @@
+{
+  "RF01": {
+    "nombre": "Mostrar INADMISIBLE en el estado del reclamo (NO FUNDADO con rcl_admisible = 0) - IP016534",
+    "ventana": "Registro de Reclamos Comerciales (Modulo de Atenciones a Clientes)"
+  }
+}

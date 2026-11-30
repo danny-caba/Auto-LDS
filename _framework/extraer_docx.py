@@ -116,7 +116,42 @@ def extraer_media(zip_docx: zipfile.ZipFile, carpeta_media: Path) -> int:
     return len(nombres)
 
 
+def _extraer_pdf(ruta_pdf: Path, carpeta_salida: Path, prefijo: str) -> tuple[Path, int]:
+    """Version PDF de extraer(): texto por pagina (pypdf; si no esta, pdftotext) a <prefijo>_texto.txt e
+    imagenes embebidas a <prefijo>_media/. Un PDF sin capa de texto (escaneado) devuelve poco o nada: se avisa."""
+    carpeta_salida.mkdir(parents=True, exist_ok=True)
+    texto, n_imagenes = "", 0
+    try:
+        from pypdf import PdfReader
+        lector = PdfReader(str(ruta_pdf))
+        paginas = []
+        for i, pag in enumerate(lector.pages, 1):
+            paginas.append(f"--- Pagina {i} ---\n" + (pag.extract_text() or ""))
+        texto = "\n".join(paginas)
+        carpeta_media = carpeta_salida / f"{prefijo}_media"
+        for i, pag in enumerate(lector.pages, 1):
+            try:
+                for j, img in enumerate(pag.images, 1):
+                    carpeta_media.mkdir(parents=True, exist_ok=True)
+                    ext = Path(img.name).suffix or ".png"
+                    (carpeta_media / f"p{i}_img{j}{ext}").write_bytes(img.data)
+                    n_imagenes += 1
+            except Exception:
+                continue  # imagen con filtro no soportado: se omite, el texto es lo importante
+    except ImportError:
+        import subprocess
+        texto = subprocess.run(["pdftotext", "-layout", str(ruta_pdf), "-"], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace").stdout
+    if len(texto.strip()) < 50:
+        print(f"(aviso) '{ruta_pdf.name}' casi no tiene texto extraible (PDF escaneado?): revisarlo a mano.")
+    ruta_texto = carpeta_salida / f"{prefijo}_texto.txt"
+    ruta_texto.write_text(texto, encoding="utf-8")
+    return ruta_texto, n_imagenes
+
+
 def extraer(ruta_docx: Path, carpeta_salida: Path, prefijo: str) -> tuple[Path, int]:
+    if ruta_docx.suffix.lower() == ".pdf":
+        return _extraer_pdf(ruta_docx, carpeta_salida, prefijo)
     with zipfile.ZipFile(ruta_docx) as z:
         try:
             document_xml = z.read("word/document.xml")

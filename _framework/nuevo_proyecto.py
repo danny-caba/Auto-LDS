@@ -126,7 +126,7 @@ def main():
         if destino.resolve() != origen.resolve():
             shutil.copy2(origen, destino)
         print(f"[4/5] {etiqueta} en {destino}, extrayendo texto+imagenes...")
-        subprocess.run([str(PYTHON), str(FRAMEWORK_DIR / "extraer_docx.py"), str(destino)], check=True)
+        subprocess.run([str(PYTHON), str(FRAMEWORK_DIR / "extraer_docx.py"), str(destino), "--prefijo", etiqueta], check=True)
 
     for ruta_extra in args.extra:
         origen = Path(ruta_extra)
