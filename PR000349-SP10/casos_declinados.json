@@ -1,0 +1,7 @@
+{
+  "CP121": {
+    "motivo": "DESCARTADO por decision del usuario 19/11/2026 tras la respuesta de Desarrollo (H004): NO APLICA como defecto; en el sistema anterior (VB3) el aviso 'Seleccione un registro' tampoco aparece cuando hay resultados en pantalla porque la primera fila queda seleccionada al consultar, y la nueva plataforma se comporta igual. Se cierra como no ejecutable por interfaz.",
+    "fecha_verificacion": "2026-11-19",
+    "referencia": ""
+  }
+}

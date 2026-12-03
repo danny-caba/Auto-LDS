@@ -1,0 +1,16 @@
+{
+  "requerimiento": "PR000349-SP19",
+  "fecha": "2026-12-01T08:49:18.911345",
+  "entradas_consultadas": [
+    "CONO-0013",
+    "CONO-0015",
+    "CONO-0017",
+    "CONO-0018",
+    "CONO-0021"
+  ],
+  "entradas_aplicadas": [
+    "CONO-0018",
+    "CONO-0021"
+  ],
+  "entradas_descartadas": {}
+}

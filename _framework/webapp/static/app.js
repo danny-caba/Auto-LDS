@@ -380,7 +380,7 @@ document.getElementById("reporte-boton").addEventListener("click", () => {
   if (proyecto) cargarReporte(proyecto);
 });
 
-const CLASE_ESTADO = { "OK": "estado-OK", "FALLIDO": "estado-FALLIDO", "NO OK": "estado-NOOK", "SIN CORRER": "estado-SINCORRER", "DECLINADO": "estado-DECLINADO" };
+const CLASE_ESTADO = { "OK": "estado-OK", "FALLIDO": "estado-FALLIDO", "NO OK": "estado-NOOK", "SIN CORRER": "estado-SINCORRER", "DECLINADO": "estado-DECLINADO", "BLOQUEADO": "estado-BLOQUEADO" };
 
 async function cargarReporte(proyecto) {
   const cont = document.getElementById("reporte-contenido");
@@ -402,6 +402,7 @@ function renderizarReporte(datos) {
       <td class="estado-OK">${r.ok}</td>
       <td class="estado-NOOK">${r.no_ok}</td>
       <td class="estado-FALLIDO">${r.fallido}</td>
+      <td class="estado-BLOQUEADO">${r.bloqueado ?? 0}</td>
       <td class="estado-SINCORRER">${r.sin_correr}</td>
       <td>${r.total}</td>
       <td>${r.pct_ok !== null ? r.pct_ok + "%" : "-"}</td>
@@ -416,6 +417,7 @@ function renderizarReporte(datos) {
       <td class="estado-OK">${t.ok}</td>
       <td class="estado-NOOK">${t.no_ok}</td>
       <td class="estado-FALLIDO">${t.fallido}</td>
+      <td class="estado-BLOQUEADO">${t.bloqueado ?? 0}</td>
       <td class="estado-SINCORRER">${t.sin_correr}</td>
       <td>${t.total}</td>
       <td>${t.pct_ok !== null ? t.pct_ok + "%" : "-"}</td>
@@ -433,7 +435,7 @@ function renderizarReporte(datos) {
       const partes = [rfActual];
       if (info.nombre) partes.push(info.nombre);
       if (info.ventana) partes.push(`(ventana: ${info.ventana})`);
-      encabezado = `<tr class="rf-header"><td colspan="7">${_escapeHtml(partes.join(" - "))}</td></tr>`;
+      encabezado = `<tr class="rf-header"><td colspan="10">${_escapeHtml(partes.join(" - "))}</td></tr>`;
     }
     const clase = CLASE_ESTADO[d.resultado] || "estado-NOOK";
     const faltaEvidencia = d.resultado === "OK" && (!d.tiene_video || !d.tiene_word);
@@ -446,6 +448,7 @@ function renderizarReporte(datos) {
       <td class="${clase}">${d.resultado}</td>
       <td>${d.ultima_corrida || ""}</td>
       <td>${d.detalle || ""}</td>
+      <td><strong>${d.hallazgos || ""}</strong></td>
       <td>${d.motivo_confirmado || ""}</td>
       ${celdaVideo}
       ${celdaWord}
@@ -456,12 +459,12 @@ function renderizarReporte(datos) {
     <p><em>Generado: ${new Date(datos.generado).toLocaleString()}</em></p>
     <h3>Resumen por RF</h3>
     <table class="reporte">
-      <thead><tr><th>RF</th><th>Nombre</th><th>Ventana</th><th>OK</th><th>NO OK</th><th>Fallido</th><th>Sin correr</th><th>Total</th><th>% OK</th></tr></thead>
+      <thead><tr><th>RF</th><th>Nombre</th><th>Ventana</th><th>OK</th><th>NO OK</th><th>Fallido</th><th>Bloqueado</th><th>Sin correr</th><th>Total</th><th>% OK</th></tr></thead>
       <tbody>${filasResumen}${filaTotal}</tbody>
     </table>
     <h3>Detalle por caso</h3>
     <table class="reporte">
-      <thead><tr><th>CP</th><th>CU</th><th>Nombre</th><th>Resultado</th><th>Última corrida</th><th>Detalle</th><th>Motivo confirmado</th><th>Video</th><th>Word</th></tr></thead>
+      <thead><tr><th>CP</th><th>CU</th><th>Nombre</th><th>Resultado</th><th>Última corrida</th><th>Detalle</th><th>Hallazgos</th><th>Motivo confirmado</th><th>Video</th><th>Word</th></tr></thead>
       <tbody>${filasDetalle}</tbody>
     </table>
   `;

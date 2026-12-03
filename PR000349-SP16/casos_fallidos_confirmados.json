@@ -1,0 +1,7 @@
+{
+  "CP051": {
+    "motivo": "HALLAZGO CONFIRMADO 20/11/2026 (error del servidor, no de la automatizacion ni de los datos): al confirmar 'Seguro de grabar la información contenida en el archivo excel ?' el servicio responde HTTP 500 (no 404 ni 503; el endpoint existe) con 'Error, No se pudo grabar los documentos asociados al contraste en esta fecha'. Detalle tecnico: 'Salida del proceso: /usr/lib/pa20_64/dld.sl: Unable to find library libifsql.sl. sh: Killed' - el proceso de servidor (mm_selec.exe, lanzado por api/alchemy/registrar-documentos-alchemy) no encuentra la libreria cliente de Informix en el servidor HP-UX (SHLIB_PATH/INFORMIXDIR). Se reprodujo 2 veces con el mismo resultado. Ninguna tabla de dbtecnica cambio (17 tablas de carga comparadas antes/despues) y no se registro nada en Alchemy. Datos de prueba revertidos. Requiere correccion de configuracion del servidor antes de poder verificar el resultado esperado.",
+    "fecha_verificacion": "2026-11-20",
+    "evidencia": "CP051/CP051_08_mensaje_resultado_del_grabado.png y CP051_09_mensaje_detallado_del_error.png + CP051_video.webm"
+  }
+}

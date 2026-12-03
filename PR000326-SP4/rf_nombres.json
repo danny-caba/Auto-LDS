@@ -1,0 +1,26 @@
+{
+  "RF-01": {
+    "nombre": "Registro de Reconsideración de Reclamo",
+    "ventana": "Registro de Reconsideración"
+  },
+  "RF-02": {
+    "nombre": "Registro de Apelación de Reclamo",
+    "ventana": "Registro de Apelación"
+  },
+  "RF-03": {
+    "nombre": "Registro de Cargo de Notificación de Apelación",
+    "ventana": "Cargo de Notificación de Apelación"
+  },
+  "RF-04": {
+    "nombre": "Registro de Ingreso de Reclamos a la Instancia Judicial",
+    "ventana": "Ingreso a Instancia Judicial"
+  },
+  "RF-05": {
+    "nombre": "Registro de Reclamo para Audiencia Especial",
+    "ventana": "Audiencia Especial"
+  },
+  "RF-06": {
+    "nombre": "Selección de Parámetros, Visualización y Exportación del Resumen de Reclamos Comerciales",
+    "ventana": "Resumen de Reclamos Comerciales"
+  }
+}

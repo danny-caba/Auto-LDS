@@ -63,6 +63,7 @@ MATRIZ = json.loads((BASE / "matriz_casos.json").read_text(encoding="utf-8"))
 REPORTES_DIR = BASE / "reportes"
 CASOS_FALLIDOS_PATH = BASE / "casos_fallidos_confirmados.json"
 CASOS_DECLINADOS_PATH = BASE / "casos_declinados.json"
+CASOS_BLOQUEADOS_PATH = BASE / "casos_bloqueados.json"
 RF_NOMBRES_PATH = BASE / "rf_nombres.json"
 
 VERDE = PatternFill(start_color="C6EFCE", end_color="C6EFCE", fill_type="solid")
@@ -70,6 +71,7 @@ ROJO = PatternFill(start_color="FFC7CE", end_color="FFC7CE", fill_type="solid")
 AMARILLO = PatternFill(start_color="FFEB9C", end_color="FFEB9C", fill_type="solid")
 GRIS_CLARO = PatternFill(start_color="F2F2F2", end_color="F2F2F2", fill_type="solid")
 AZUL_CLARO = PatternFill(start_color="EAF1F8", end_color="EAF1F8", fill_type="solid")
+NARANJA = PatternFill(start_color="F8CBAD", end_color="F8CBAD", fill_type="solid")
 AZUL_HEADER = PatternFill(start_color="1F4E78", end_color="1F4E78", fill_type="solid")
 GRIS_RF = PatternFill(start_color="D9D9D9", end_color="D9D9D9", fill_type="solid")
 FUENTE_HEADER = Font(color="FFFFFF", bold=True)
@@ -89,6 +91,12 @@ def cargar_casos_fallidos_confirmados():
     return {k: v for k, v in datos.items() if not k.startswith("_")}
 
 
+def _hallazgos(info):
+    """Hallazgo principal + adicionales de un caso Fallido confirmado, ej. 'H010, H006'."""
+    hs = [info.get("hallazgo")] + list(info.get("hallazgos_adicionales", []))
+    return ", ".join(h for h in hs if h)
+
+
 def cargar_casos_declinados():
     """CP -> dict(motivo, fecha_verificacion, referencia) para los casos
     que NUNCA se corrieron pero ya quedaron cerrados con una
@@ -97,6 +105,18 @@ def cargar_casos_declinados():
     if not CASOS_DECLINADOS_PATH.exists():
         return {}
     datos = json.loads(CASOS_DECLINADOS_PATH.read_text(encoding="utf-8"))
+    return {k: v for k, v in datos.items() if not k.startswith("_")}
+
+
+def cargar_casos_bloqueados():
+    """CP -> dict(motivo, hallazgo, fecha_verificacion) para los casos que NO se pueden
+    correr porque un hallazgo de OTRO caso los bloquea (ej. el alta no graba y el caso
+    necesita suministros ingresados). Se muestran como "BLOQUEADO" con su motivo y el
+    hallazgo que los bloquea; en el resumen se cuentan en su propia columna "Bloqueado".
+    Devuelve {} si casos_bloqueados.json no existe (opcional)."""
+    if not CASOS_BLOQUEADOS_PATH.exists():
+        return {}
+    datos = json.loads(CASOS_BLOQUEADOS_PATH.read_text(encoding="utf-8"))
     return {k: v for k, v in datos.items() if not k.startswith("_")}
 
 
@@ -152,7 +172,7 @@ def recolectar_resultados(confirmados):
     return resultados
 
 
-def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None):
+def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None, bloqueados=None):
     """Calcula el resumen por RF + detalle por caso a partir de
     `resultados` (ver recolectar_resultados()) y `confirmados` (ver
     cargar_casos_fallidos_confirmados()), en un dict plano JSON-friendly
@@ -163,6 +183,7 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None):
     del resumen siguen tratandolos como "sin correr"."""
     rf_nombres = rf_nombres or {}
     declinados = declinados or {}
+    bloqueados = bloqueados or {}
     conteos = {}
     for cp, v in MATRIZ.items():
         rf = v["rf"]
@@ -172,12 +193,17 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None):
         # manda sobre el CSV (19/11/2026, CP121 de PR000349-SP10).
         if cp in declinados and estado == "NO OK":
             estado = "SIN CORRER"
-        conteos.setdefault(rf, {"OK": 0, "NO OK": 0, "FALLIDO": 0, "SIN CORRER": 0, "OTRO": 0})
-        clave = estado if estado in ("OK", "NO OK", "FALLIDO", "SIN CORRER") else "OTRO"
+        # Un caso sin correr (o NO OK por revisar) bloqueado por el hallazgo de otro caso
+        # (casos_bloqueados.json) se cuenta aparte en el resumen (02/12/2026, PR000349-SP19).
+        # Nunca tapa un OK ni un FALLIDO confirmado.
+        if estado in ("SIN CORRER", "NO OK") and cp in bloqueados:
+            estado = "BLOQUEADO"
+        conteos.setdefault(rf, {"OK": 0, "NO OK": 0, "FALLIDO": 0, "BLOQUEADO": 0, "SIN CORRER": 0, "OTRO": 0})
+        clave = estado if estado in ("OK", "NO OK", "FALLIDO", "BLOQUEADO", "SIN CORRER") else "OTRO"
         conteos[rf][clave] += 1
 
     resumen = []
-    total = {"OK": 0, "NO OK": 0, "FALLIDO": 0, "SIN CORRER": 0, "OTRO": 0}
+    total = {"OK": 0, "NO OK": 0, "FALLIDO": 0, "BLOQUEADO": 0, "SIN CORRER": 0, "OTRO": 0}
     for rf in sorted(conteos):
         c = conteos[rf]
         n_total = sum(c.values())
@@ -186,7 +212,7 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None):
         resumen.append({
             "rf": rf, "nombre": info_rf.get("nombre", ""), "ventana": info_rf.get("ventana", ""),
             "ok": c["OK"], "no_ok": c["NO OK"] + c["OTRO"],
-            "fallido": c["FALLIDO"], "sin_correr": c["SIN CORRER"],
+            "fallido": c["FALLIDO"], "bloqueado": c["BLOQUEADO"], "sin_correr": c["SIN CORRER"],
             "total": n_total, "pct_ok": pct,
         })
         for k in total:
@@ -196,22 +222,30 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None):
     pct_general = round(total["OK"] / n_general * 100) if n_general else None
     total_row = {
         "ok": total["OK"], "no_ok": total["NO OK"] + total["OTRO"],
-        "fallido": total["FALLIDO"], "sin_correr": total["SIN CORRER"],
+        "fallido": total["FALLIDO"], "bloqueado": total["BLOQUEADO"], "sin_correr": total["SIN CORRER"],
         "total": n_general, "pct_ok": pct_general,
     }
 
     detalle = []
-    for cp in sorted(MATRIZ, key=lambda k: int(re.sub(r"\D", "", k) or 0)):
+    # Agrupado por RF (aunque los CP no sean consecutivos), luego por numero de CP
+    def _clave_rf(k):
+        rf = str(MATRIZ[k].get("rf", ""))
+        return (int(re.sub(r"\D", "", rf) or 0), rf, int(re.sub(r"\D", "", k) or 0))
+    for cp in sorted(MATRIZ, key=_clave_rf):
         v = MATRIZ[cp]
         estado, detalle_txt, archivo, ts = resultados.get(cp, ("SIN CORRER", "", "", ""))
         if cp in declinados and estado == "NO OK":
             estado = "SIN CORRER"
         ts_legible = f"{ts[:4]}-{ts[4:6]}-{ts[6:8]} {ts[9:11]}:{ts[11:13]}" if len(ts) >= 13 else ""
         estado_mostrado = "DECLINADO" if (estado == "SIN CORRER" and cp in declinados) else estado
+        if estado in ("SIN CORRER", "NO OK") and cp in bloqueados:
+            estado_mostrado = "BLOQUEADO"
         if estado == "FALLIDO":
             motivo = confirmados.get(cp, {}).get("motivo", "")
         elif estado_mostrado == "DECLINADO":
             motivo = declinados.get(cp, {}).get("motivo", "")
+        elif estado_mostrado == "BLOQUEADO":
+            motivo = bloqueados.get(cp, {}).get("motivo", "")
         else:
             motivo = ""
         # Evidencia estandar (CPxxx/CPxxx_video.webm) o, si el caso se corrio en variantes (ej. CP028-A..D, una por rol) o con videos
@@ -222,6 +256,8 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None):
             "cp": cp, "rf": v["rf"], "cu": v.get("cu", "-"), "nombre": v["name"],
             "resultado": estado_mostrado, "ultima_corrida": ts_legible,
             "detalle": detalle_txt, "motivo_confirmado": motivo,
+            "hallazgos": (_hallazgos(confirmados.get(cp, {})) if estado == "FALLIDO"
+                          else _hallazgos(bloqueados.get(cp, {})) if estado_mostrado == "BLOQUEADO" else ""),
             "tiene_video": tiene_video, "tiene_word": tiene_word,
         })
 
@@ -238,7 +274,7 @@ def construir_workbook(datos):
     resumen["A1"].font = Font(bold=True, size=14)
     resumen.append([f"Generado: {datetime.now().strftime('%d/%m/%Y %H:%M')}"])
     resumen.append([])
-    resumen.append(["RF", "Nombre", "Ventana", "OK", "NO OK", "Fallido", "Sin correr", "Total", "% OK"])
+    resumen.append(["RF", "Nombre", "Ventana", "OK", "NO OK", "Fallido", "Bloqueado", "Sin correr", "Total", "% OK"])
     for c in resumen[4]:
         c.font = FUENTE_HEADER
         c.fill = AZUL_HEADER
@@ -247,21 +283,21 @@ def construir_workbook(datos):
         pct = f"{fila_rf['pct_ok']}%" if fila_rf["pct_ok"] is not None else "-"
         resumen.append([
             fila_rf["rf"], fila_rf.get("nombre", ""), fila_rf.get("ventana", ""),
-            fila_rf["ok"], fila_rf["no_ok"], fila_rf["fallido"], fila_rf["sin_correr"], fila_rf["total"], pct,
+            fila_rf["ok"], fila_rf["no_ok"], fila_rf["fallido"], fila_rf["bloqueado"], fila_rf["sin_correr"], fila_rf["total"], pct,
         ])
 
     t = datos["total"]
     pct_general = f"{t['pct_ok']}%" if t["pct_ok"] is not None else "-"
-    resumen.append(["TOTAL", "", "", t["ok"], t["no_ok"], t["fallido"], t["sin_correr"], t["total"], pct_general])
+    resumen.append(["TOTAL", "", "", t["ok"], t["no_ok"], t["fallido"], t["bloqueado"], t["sin_correr"], t["total"], pct_general])
     for c in resumen[resumen.max_row]:
         c.font = Font(bold=True)
         c.fill = GRIS_RF
 
-    for i, a in enumerate([10, 42, 32, 8, 8, 10, 12, 8, 8], start=1):
+    for i, a in enumerate([10, 42, 32, 8, 8, 10, 11, 12, 8, 8], start=1):
         resumen.column_dimensions[get_column_letter(i)].width = a
 
     detalle = wb.create_sheet("Detalle por caso")
-    detalle.append(["CP", "RF", "CU", "Nombre del caso", "Resultado", "Última corrida", "Detalle", "Motivo (Fallido/Declinado)", "Video", "Word"])
+    detalle.append(["CP", "RF", "CU", "Nombre del caso", "Resultado", "Última corrida", "Detalle", "Hallazgos", "Motivo (Fallido/Declinado/Bloqueado)", "Video", "Word"])
     for c in detalle[1]:
         c.font = FUENTE_HEADER
         c.fill = AZUL_HEADER
@@ -269,7 +305,7 @@ def construir_workbook(datos):
     info_por_rf = {f["rf"]: f for f in datos["resumen"]}
     fila = 2
     rf_actual = None
-    fill_por_estado = {"OK": VERDE, "FALLIDO": ROJO, "NO OK": AMARILLO, "SIN CORRER": GRIS_CLARO, "DECLINADO": AZUL_CLARO}
+    fill_por_estado = {"OK": VERDE, "FALLIDO": ROJO, "NO OK": AMARILLO, "SIN CORRER": GRIS_CLARO, "DECLINADO": AZUL_CLARO, "BLOQUEADO": NARANJA}
     for d in datos["detalle"]:
         if d["rf"] != rf_actual:
             rf_actual = d["rf"]
@@ -279,8 +315,8 @@ def construir_workbook(datos):
                 partes.append(info["nombre"])
             if info.get("ventana"):
                 partes.append(f"(ventana: {info['ventana']})")
-            detalle.append([" - ".join(partes), "", "", "", "", "", "", "", "", ""])
-            detalle.merge_cells(start_row=fila, start_column=1, end_row=fila, end_column=10)
+            detalle.append([" - ".join(partes), "", "", "", "", "", "", "", "", "", ""])
+            detalle.merge_cells(start_row=fila, start_column=1, end_row=fila, end_column=11)
             for c in detalle[fila]:
                 c.fill = GRIS_RF
                 c.font = FUENTE_RF
@@ -288,7 +324,7 @@ def construir_workbook(datos):
 
         video_txt = "✓" if d.get("tiene_video") else ""
         word_txt = "✓" if d.get("tiene_word") else ""
-        detalle.append([d["cp"], d["rf"], d["cu"], d["nombre"], d["resultado"], d["ultima_corrida"], d["detalle"], d["motivo_confirmado"], video_txt, word_txt])
+        detalle.append([d["cp"], d["rf"], d["cu"], d["nombre"], d["resultado"], d["ultima_corrida"], d["detalle"], d.get("hallazgos", ""), d["motivo_confirmado"], video_txt, word_txt])
         celda_estado = detalle.cell(row=fila, column=5)
         celda_estado.fill = fill_por_estado.get(d["resultado"], AMARILLO)
         celda_estado.font = Font(bold=True)
@@ -298,15 +334,15 @@ def construir_workbook(datos):
         # 15/11/2026: 104 casos OK quedaron sin video por una corrida sin ese flag).
         if d["resultado"] == "OK":
             if not d.get("tiene_video"):
-                detalle.cell(row=fila, column=9).fill = AMARILLO
-            if not d.get("tiene_word"):
                 detalle.cell(row=fila, column=10).fill = AMARILLO
-        for col in range(1, 11):
+            if not d.get("tiene_word"):
+                detalle.cell(row=fila, column=11).fill = AMARILLO
+        for col in range(1, 12):
             detalle.cell(row=fila, column=col).border = BORDE
-            detalle.cell(row=fila, column=col).alignment = Alignment(vertical="top", wrap_text=(col in (4, 7, 8)), horizontal=("center" if col in (9, 10) else None))
+            detalle.cell(row=fila, column=col).alignment = Alignment(vertical="top", wrap_text=(col in (4, 7, 8, 9)), horizontal=("center" if col in (10, 11) else None))
         fila += 1
 
-    for i, a in enumerate([8, 8, 8, 42, 12, 16, 60, 60, 8, 8], start=1):
+    for i, a in enumerate([8, 8, 8, 42, 12, 16, 60, 14, 60, 8, 8], start=1):
         detalle.column_dimensions[get_column_letter(i)].width = a
     detalle.freeze_panes = "A2"
 
@@ -316,9 +352,10 @@ def construir_workbook(datos):
 def main():
     confirmados = cargar_casos_fallidos_confirmados()
     declinados = cargar_casos_declinados()
+    bloqueados = cargar_casos_bloqueados()
     rf_nombres = cargar_rf_nombres()
     resultados = recolectar_resultados(confirmados)
-    datos = construir_datos(resultados, confirmados, rf_nombres, declinados)
+    datos = construir_datos(resultados, confirmados, rf_nombres, declinados, bloqueados)
     wb = construir_workbook(datos)
 
     REPORTES_DIR.mkdir(exist_ok=True)
@@ -337,6 +374,9 @@ def main():
     if declinados:
         marcados_declinado = sum(1 for d in datos["detalle"] if d["resultado"] == "DECLINADO")
         print(f"  ({marcados_declinado} caso(s) marcados como Declinado via casos_declinados.json)")
+    if bloqueados:
+        n_bloq = sum(1 for d in datos["detalle"] if d["resultado"] == "BLOQUEADO")
+        print(f"  ({n_bloq} caso(s) marcados como Bloqueado via casos_bloqueados.json)")
     if datos["sin_correr"]:
         print(f"  ({len(datos['sin_correr'])} caso(s) nunca aparecieron en ningun CSV: {', '.join(datos['sin_correr'])})")
 

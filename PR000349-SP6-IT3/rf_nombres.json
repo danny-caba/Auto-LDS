@@ -1,0 +1,34 @@
+{
+  "RF-01": {
+    "nombre": "Plan de Encargos",
+    "ventana": "Administración De Planes De Encargo"
+  },
+  "RF-02": {
+    "nombre": "Tipo de Cambio",
+    "ventana": "Administración De Tipos De Cambio"
+  },
+  "RF-03": {
+    "nombre": "Mantenimiento de Seguros de Encargo",
+    "ventana": "Mantenimiento De Seguros De Encargo"
+  },
+  "RF-04": {
+    "nombre": "Mantenimiento de Promotores",
+    "ventana": "Mantenimiento De Promotores"
+  },
+  "RF-05": {
+    "nombre": "Niveles de Promotor",
+    "ventana": "Niveles De Promotor"
+  },
+  "RF-06": {
+    "nombre": "Parámetros de Encargo",
+    "ventana": "Parámetros De Encargo"
+  },
+  "RF-07": {
+    "nombre": "Comisión de Encargos de Cobranza",
+    "ventana": "Comisión De Encargos De Cobranza"
+  },
+  "RF-08": {
+    "nombre": "Consulta de Catastro de Conexiones Eléctricas",
+    "ventana": "Consulta De Catastro De Conexiones Eléctricas"
+  }
+}

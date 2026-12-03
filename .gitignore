@@ -31,14 +31,20 @@ MS*/*
 !PR*/*.py
 !PR*/matriz_casos.json
 !PR*/casos_fallidos_confirmados.json
+!PR*/casos_declinados.json
+!PR*/casos_bloqueados.json
 !PR*/rf_nombres.json
 !IP*/*.py
 !IP*/matriz_casos.json
 !IP*/casos_fallidos_confirmados.json
+!IP*/casos_declinados.json
+!IP*/casos_bloqueados.json
 !IP*/rf_nombres.json
 !MS*/*.py
 !MS*/matriz_casos.json
 !MS*/casos_fallidos_confirmados.json
+!MS*/casos_declinados.json
+!MS*/casos_bloqueados.json
 !MS*/rf_nombres.json
 
 # Dentro de _framework y de cada PR*: cache/generados/config local, nunca
@@ -51,6 +57,7 @@ _framework/.claude/
 # Webapp local (_framework/webapp/): staging de archivos subidos por el
 # usuario via la pagina, runtime-only, nunca codigo fuente.
 _framework/webapp/_uploads/
+_framework/webapp/server.log
 
 # Conexion directa a Informix (host/puerto/usuario/password con acceso
 # de ESCRITURA real a la BD de Pruebas) - SIEMPRE local, nunca a GitHub

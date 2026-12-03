@@ -1,0 +1,143 @@
+{
+  "_nota": "Casos que no se pueden correr (o validar del todo) porque un hallazgo de otro caso los bloquea. 'hallazgo' es el que bloquea. H018 = el alta de suministros no graba (CP034). H020 = el registro de ejecucion no graba (CP045). H021 = la validacion de la carga de mantenimientos desde Excel responde 500 (CP056). H022 = la carga de suministros desde Excel no funciona: Validar 500 y Cargar 400 por idValidacion (CP068).",
+  "CP027": {
+    "motivo": "BLOQUEADO por H018 (CP034): el caso necesita un suministro en estado I (Ingresado) en una solicitud correctiva, y los ingresados solo se crean con el alta ('Agregar' > 'Grabar'), que no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'). La solicitud de prueba 1933575 solo tiene suministros en A (360) y D (4). Ademas, en estado ingresado el caso elimina de verdad.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H018"
+  },
+  "CP028": {
+    "motivo": "BLOQUEADO por H018 (CP034): el caso necesita al menos 2 suministros en estado I (Ingresado) en una solicitud correctiva para asignarlos, y los ingresados solo se crean con el alta ('Agregar' > 'Grabar'), que no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'). La solicitud de prueba 1933575 solo tiene suministros en A (360) y D (4). Al confirmar, el caso cambia datos reales (pasan a Asignado con supervisor).",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H018"
+  },
+  "CP040": {
+    "motivo": "BLOQUEADO por H018 (CP034): el alta de suministros no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'). El caso es una variante del alta (reposicion por antiguedad que pide confirmacion antes de continuar): su resultado final (alta completada al confirmar / nada registrado al no confirmar) no se puede verificar mientras el alta no grabe.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H018"
+  },
+  "CP041": {
+    "motivo": "BLOQUEADO por H018 (CP034): el alta de suministros no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'). El caso es una variante del alta (reposicion por hurto: tarifa no disponible y cliente que asume el costo, con alta permitida): no se puede verificar que el alta se complete mientras el alta no grabe.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H018"
+  },
+  "CP043": {
+    "motivo": "BLOQUEADO por H018 (CP034): el alta de suministros no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'). El caso modifica un suministro existente (cambio de contratista y conservacion del codigo de solucion de atencion); necesita un suministro en estado I creado por el alta, y la solicitud 1933575 solo tiene suministros en A y D.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H018"
+  },
+  "CP036": {
+    "motivo": "BLOQUEADO por H018 (CP034), decision QA 02/12/2026 (a probar mejor en la proxima iteracion): el alta no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'), asi que no se puede evaluar el control del servidor. Corrida 01/12 (solicitud 1933575, suministro 158124 con la actividad 073 en su historico): RN-88 OK ('La Actividad 073 ya se encuentra seleccionada.', no envia). RN-89: la pantalla no avisa al salir de la actividad ni al grabar y envia RegistrarSuministro directamente; queda por confirmar si el control existe en el servidor. La matriz espera el mensaje para varias actividades ('Existen actividades anteriormente registradas...'); con una sola la EF indica 'La Actividad <act> ha sido registrada anteriormente...'.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H018"
+  },
+  "CP037": {
+    "motivo": "BLOQUEADO por H018 (CP034), decision QA 02/12/2026 (a probar mejor en la proxima iteracion): el alta no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'), asi que no se puede evaluar el control del servidor. Corrida 01/12 (suministro 1816799, asignado en la solicitud 1933575): la pantalla no lista la orden vigente del suministro ni bloquea el alta; envia el grabado. Queda por confirmar si el servidor lo rechaza.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H018"
+  },
+  "CP038": {
+    "motivo": "BLOQUEADO por H018 (CP034), decision QA 02/12/2026 (a probar mejor en la proxima iteracion): el alta no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'), asi que no se puede evaluar el control del servidor. Corrida 01/12: con fecha de recepcion futura la pantalla envia el alta (la fecha de manana pasa la validacion del navegador por el desfase UTC/Lima) y no muestra 'La Fecha de Recepcion no puede ser mayor a la fecha actual (<fecha>).'; en la exploracion se vio 'La Fecha de Recepcion no puede ser futura.' (texto distinto de la matriz). Queda por confirmar el control del servidor.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H018"
+  },
+  "CP039": {
+    "motivo": "BLOQUEADO por H018 (CP034), decision QA 02/12/2026 (a probar mejor en la proxima iteracion): el alta no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'), asi que no se puede evaluar el control del servidor. Corrida 01/12: sin medidor y sin calificacion la pantalla envia el grabado (los avisos no bloquean); cliente BT6 sin medidor (1417957): ObtenerClienteSuministro responde 404 'no existe en cliente' y no se muestra el aviso. Queda por confirmar el control del servidor.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H018"
+  },
+  "CP053": {
+    "motivo": "BLOQUEADO por H020 (CP045): el registro de ejecucion ('Actualizar Mantenimiento' > 'Grabar') no graba (RegistrarEjecucionMantenimiento responde 400 'Falta ingresar Suministro.'; el cuerpo no lleva suministro ni secuencia). El caso necesita que el grabado de la ejecucion se permita con un medidor encontrado distinto, y verificar el mensaje de lectura menor o igual a la ultima registrada.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H020"
+  },
+  "CP054": {
+    "motivo": "BLOQUEADO por H020 (CP045): el registro de ejecucion ('Actualizar Mantenimiento' > 'Grabar') no graba (RegistrarEjecucionMantenimiento responde 400 'Falta ingresar Suministro.'; el cuerpo no lleva suministro ni secuencia). El caso necesita grabar la ejecucion para comprobar que lo registrado (finalizacion o no del SAS/SAES relacionado) coincide con el aviso mostrado. Falta ademas ubicar un suministro asignado con SAS/SAES relacionado vigente.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H020"
+  },
+  "CP055": {
+    "motivo": "BLOQUEADO por H020 (CP045): el registro de ejecucion ('Actualizar Mantenimiento' > 'Grabar') no graba (RegistrarEjecucionMantenimiento responde 400 'Falta ingresar Suministro.'; el cuerpo no lleva suministro ni secuencia). El caso recupera el documento del suministro desde Actualizar Mantenimiento. Falta ademas un suministro asignado con documento en el repositorio y otro sin archivo asociado.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H020"
+  },
+  "CP057": {
+    "motivo": "BLOQUEADO por H021 (CP056), decision QA 02/12/2026: 'Validar' de la carga de mantenimientos desde Excel responde HTTP 500 'Error al procesar la carga de mantenimientos.' con cualquier archivo con filas, y 'Cargar' exige el idValidacion de una validacion exitosa (400 'The idValidacion field is required.'). Corrida 01/12 (3 filas inconsistentes: suministro 9999999, fecha de ejecucion 31/12/2099, solicitud 123): la validacion responde el mismo 500 en vez de 'El Archivo Excel tiene informacion inconsistente. Revise Log.'; no se puede verificar el log de errores.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H021"
+  },
+  "CP058": {
+    "motivo": "BLOQUEADO por H021 (CP056), decision QA 02/12/2026: 'Validar' de la carga de mantenimientos desde Excel responde HTTP 500 'Error al procesar la carga de mantenimientos.' con cualquier archivo con filas, y 'Cargar' exige el idValidacion de una validacion exitosa (400 'The idValidacion field is required.'). El caso ejecuta la carga tras una validacion exitosa ('Se proceso satisfactoriamente la informacion de N suministros'); sin validacion no hay carga.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H021"
+  },
+  "CP060": {
+    "motivo": "BLOQUEADO por H021 (CP056), decision QA 02/12/2026: 'Validar' de la carga de mantenimientos desde Excel responde HTTP 500 'Error al procesar la carga de mantenimientos.' con cualquier archivo con filas, y 'Cargar' exige el idValidacion de una validacion exitosa (400 'The idValidacion field is required.'). El caso carga un archivo sin validacion previa (esperado: se procesa sin revalidar); hoy 'Cargar' sin validacion responde 400 por falta de idValidacion, y el flujo con validacion tampoco funciona. A revisar en la proxima iteracion si el 400 es un hallazgo propio.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H021"
+  },
+  "CP061": {
+    "motivo": "BLOQUEADO por H021 (CP056), decision QA 02/12/2026: 'Validar' de la carga de mantenimientos desde Excel responde HTTP 500 'Error al procesar la carga de mantenimientos.' con cualquier archivo con filas, y 'Cargar' exige el idValidacion de una validacion exitosa (400 'The idValidacion field is required.'). El caso actualiza por carga un suministro ya incluido en el mantenimiento; requiere validar y cargar.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H021"
+  },
+  "CP062": {
+    "motivo": "BLOQUEADO por H021 (CP056), decision QA 02/12/2026: 'Validar' de la carga de mantenimientos desde Excel responde HTTP 500 'Error al procesar la carga de mantenimientos.' con cualquier archivo con filas, y 'Cargar' exige el idValidacion de una validacion exitosa (400 'The idValidacion field is required.'). El caso carga una fila con condicion de devolucion (queda D con motivo de desestimacion); requiere validar y cargar.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H021"
+  },
+  "CP063": {
+    "motivo": "BLOQUEADO por H021 (CP056), decision QA 02/12/2026: 'Validar' de la carga de mantenimientos desde Excel responde HTTP 500 'Error al procesar la carga de mantenimientos.' con cualquier archivo con filas, y 'Cargar' exige el idValidacion de una validacion exitosa (400 'The idValidacion field is required.'). El caso carga una fila con condicion de otro contratista (queda E); requiere validar y cargar.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H021"
+  },
+  "CP064": {
+    "motivo": "BLOQUEADO por H021 (CP056), decision QA 02/12/2026: 'Validar' de la carga de mantenimientos desde Excel responde HTTP 500 'Error al procesar la carga de mantenimientos.' con cualquier archivo con filas, y 'Cargar' exige el idValidacion de una validacion exitosa (400 'The idValidacion field is required.'). El caso verifica la consolidacion y el reordenamiento de actividades al cargar; requiere validar y cargar.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H021"
+  },
+  "CP065": {
+    "motivo": "BLOQUEADO por H021 (CP056), decision QA 02/12/2026: 'Validar' de la carga de mantenimientos desde Excel responde HTTP 500 'Error al procesar la carga de mantenimientos.' con cualquier archivo con filas, y 'Cargar' exige el idValidacion de una validacion exitosa (400 'The idValidacion field is required.'). El caso verifica que una fila BT6 sin medidor se informe como mensaje y no se rechace en la validacion; la validacion responde 500.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H021"
+  },
+  "CP070": {
+    "motivo": "BLOQUEADO por H022 (CP068), decision QA 02/12/2026: en la carga de suministros desde Excel, 'Validar' responde HTTP 500 'Error al procesar la carga de suministros.' y 'Cargar' responde HTTP 400 por falta de idValidacion, asi que ninguna carga se realiza. Corrida 01/12 (2 validos, 1 inexistente y 1 sin calificacion): Validar 500 y Cargar 400; no se puede verificar que se incorporen solo las filas validas ni el registro de las invalidas.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H022"
+  },
+  "CP071": {
+    "motivo": "BLOQUEADO por H022 (CP068), decision QA 02/12/2026: en la carga de suministros desde Excel, 'Validar' responde HTTP 500 'Error al procesar la carga de suministros.' y 'Cargar' responde HTTP 400 por falta de idValidacion, asi que ninguna carga se realiza. Corrida 01/12 (suministro ya agregado a la solicitud): Validar 500 y Cargar 400; no se puede verificar que no se duplique ni que la fila quede como invalida.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H022"
+  },
+  "CP072": {
+    "motivo": "BLOQUEADO por H022 (CP068), decision QA 02/12/2026: en la carga de suministros desde Excel, 'Validar' responde HTTP 500 'Error al procesar la carga de suministros.' y 'Cargar' responde HTTP 400 por falta de idValidacion, asi que ninguna carga se realiza. Corrida 01/12: el caso es justamente la carga sin validacion previa (esperado: procesa el archivo tal como esta); 'Cargar' responde 400 'One or more validation errors occurred.' por idValidacion obligatorio. A revisar en la proxima iteracion si es un hallazgo propio.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H022"
+  },
+  "CP073": {
+    "motivo": "BLOQUEADO por H022 (CP068), decision QA 02/12/2026: en la carga de suministros desde Excel, 'Validar' responde HTTP 500 'Error al procesar la carga de suministros.' y 'Cargar' responde HTTP 400 por falta de idValidacion, asi que ninguna carga se realiza. Corrida 01/12 (una fila con subtipo y actividades y otra sin ellos): Validar 500 y Cargar 400; no se puede verificar lo registrado.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H022"
+  },
+  "CP075": {
+    "motivo": "BLOQUEADO por H022 (CP068), decision QA 02/12/2026: en la carga de suministros desde Excel, 'Validar' responde HTTP 500 'Error al procesar la carga de suministros.' y 'Cargar' responde HTTP 400 por falta de idValidacion, asi que ninguna carga se realiza. El caso verifica que se proponga el ultimo archivo usado en la misma solicitud; necesita una carga realizada.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H022"
+  },
+  "CP076": {
+    "motivo": "BLOQUEADO por H022 (CP068), decision QA 02/12/2026: en la carga de suministros desde Excel, 'Validar' responde HTTP 500 'Error al procesar la carga de suministros.' y 'Cargar' responde HTTP 400 por falta de idValidacion, asi que ninguna carga se realiza. El caso verifica que, para un usuario sin perfil de administracion, el boton de validacion no se habilite y la carga directa siga disponible; la carga directa no funciona (400). Falta ademas una cuenta de consulta sin perfil de administracion.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H022"
+  },
+  "CP077": {
+    "motivo": "BLOQUEADO por H022 (CP068), decision QA 02/12/2026: en la carga de suministros desde Excel, 'Validar' responde HTTP 500 'Error al procesar la carga de suministros.' y 'Cargar' responde HTTP 400 por falta de idValidacion, asi que ninguna carga se realiza. El caso verifica que la pantalla se restablezca para iniciar un proceso nuevo tras una carga; necesita una carga realizada.",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H022"
+  },
+  "CP095": {
+    "motivo": "BLOQUEADO por H020 (CP045), decision QA 02/12/2026: el caso necesita un suministro ejecutado de una solicitud correctiva con medidor, marca, fase y lectura encontrados en campo (numero_medidor_e, marca_medidor_e, fase_e, lectura_medidor_e) distintos y distinguibles. En la base no existe ninguno con los cuatro datos (en 3910217 los ejecutados tienen ceros), y la unica forma de generarlo es registrar la ejecucion ('Actualizar Mantenimiento' > 'Grabar'), que no graba (RegistrarEjecucionMantenimiento responde 400 'Falta ingresar Suministro.').",
+    "fecha_verificacion": "2026-12-02",
+    "hallazgo": "H020"
+  }
+}

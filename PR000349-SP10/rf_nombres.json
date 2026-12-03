@@ -1,0 +1,38 @@
+{
+  "RF-01": {
+    "nombre": "Modificación de Antigüedad de Saldo",
+    "ventana": "Antigüedad de Saldo"
+  },
+  "RF-02": {
+    "nombre": "Bloqueo de Reconexión por Reposición",
+    "ventana": "Bloqueo de Reposición"
+  },
+  "RF-03": {
+    "nombre": "Asignación de Rutas a Clientes",
+    "ventana": "Asignación de Rutas"
+  },
+  "RF-04": {
+    "nombre": "Cambio de Sucursal de Clientes",
+    "ventana": "Cambio de Sucursal"
+  },
+  "RF-05": {
+    "nombre": "Reincorporación de Clientes Retirados",
+    "ventana": "Asignación de Clientes Reincorporados"
+  },
+  "RF-06": {
+    "nombre": "Consulta de Modificaciones y Refacturaciones",
+    "ventana": "Consulta Histórica de Modificaciones y Refacturaciones"
+  },
+  "RF-07": {
+    "nombre": "Mantenimiento de Empleados con Descuento",
+    "ventana": "Mantenimiento de Empleados con Descuento"
+  },
+  "RF-08": {
+    "nombre": "Modificación de Fecha de Contrato",
+    "ventana": "Fecha de Contrato"
+  },
+  "RF-09": {
+    "nombre": "Modificación de Dirección de Reparto",
+    "ventana": "Modificación de Direcciones"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "CP006": {
+    "motivo": "El detalle abierto desde el listado de reclamos NO tiene el boton 'Volver al listado' (ni en el DOM ni en pantalla); RN-06 y CP006 lo exigen.",
+    "fecha_verificacion": "2026-11-30",
+    "evidencia": "CP006/CP006_error.png; suministro 1939, reclamo RE003064-WEB-2026 (listado de 2 reclamos)"
+  },
+  "CP025": {
+    "motivo": "Sin boton 'Volver al listado' en el detalle: no se puede completar el flujo de persistencia del listado (RNF-5).",
+    "fecha_verificacion": "2026-11-30",
+    "evidencia": "CP025/CP025_error.png; mismo defecto que CP006"
+  },
+  "CP012": {
+    "motivo": "Tipo Cita muestra 'UNICA' en citaciones de PRIMERA INSTANCIA (RE006745-ESC-2026, cita 1); RN-12 dice que solo la primera cita de Reconsideracion es UNICA y el resto ESPECIAL. Ademas la 2da cita muestra fecha invalida '31/12/0'.",
+    "fecha_verificacion": "2026-11-30",
+    "evidencia": "reportes/logs/CP012.log. Falta un reclamo con Reconsideracion para contrastar; confirmar con Desarrollo."
+  },
+  "CP013": {
+    "motivo": "Tipo Audiencia muestra 'UNICA' para instancia PRIMERA INSTANCIA (RE006774-WEB-2026); RN-13 dice ESPECIAL en toda instancia distinta de Reconsideracion.",
+    "fecha_verificacion": "2026-11-30",
+    "evidencia": "reportes/logs/CP013.log. Resultado (S -> Sin Conciliacion) y formato de hora 12 h si cumplen."
+  }
+}

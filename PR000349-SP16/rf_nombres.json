@@ -1,0 +1,18 @@
+{
+  "RF-01": {
+    "nombre": "Procesos de Cálculo de Ruta Óptima",
+    "ventana": "Procesos de Cálculo de Ruta Optima"
+  },
+  "RF-02": {
+    "nombre": "Consulta de Resultados de Proceso de Ruta Óptima",
+    "ventana": "Consulta de Resultados de Proceso de Ruta Optima"
+  },
+  "RF-03": {
+    "nombre": "Supervisión de Contrastes",
+    "ventana": "Generación de formato de supervisión"
+  },
+  "RF-04": {
+    "nombre": "Registro de Documentos en Alchemy",
+    "ventana": "Registro de Información en Alchemy"
+  }
+}

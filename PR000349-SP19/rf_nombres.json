@@ -1,0 +1,38 @@
+{
+  "RF-01": {
+    "nombre": "Consulta de mantenimientos de conexion de cliente",
+    "ventana": "Comercial > Consulta De Mantenimientos De Conexion De Cliente"
+  },
+  "RF-02": {
+    "nombre": "Consulta general de mantenimientos de conexion de cliente",
+    "ventana": "Comercial > Consulta General De Mantenimientos De Conexion De Cliente"
+  },
+  "RF-03": {
+    "nombre": "Suministros para mantenimiento (solicitud)",
+    "ventana": "Comercial > Suministros Para Mantenimiento Correctivo/Preventivo"
+  },
+  "RF-04": {
+    "nombre": "Alta y modificacion de suministro",
+    "ventana": "Suministros Para Mantenimiento > Agregar"
+  },
+  "RF-06": {
+    "nombre": "Carga de mantenimientos desde Excel",
+    "ventana": "Suministros Para Mantenimiento > Cargar Mant. de Excel"
+  },
+  "RF-07": {
+    "nombre": "Carga de suministros desde Excel",
+    "ventana": "Suministros Para Mantenimiento > Cargar Sum. de Excel"
+  },
+  "RF-09": {
+    "nombre": "Exportar suministros a Excel (contratista)",
+    "ventana": "Suministros Para Mantenimiento > Exportar Suministros"
+  },
+  "RF-05": {
+    "nombre": "Registro de la ejecucion de suministros",
+    "ventana": "Suministros Para Mantenimiento > Actualizar Mantenimiento"
+  },
+  "RF-08": {
+    "nombre": "Transferencia de suministros",
+    "ventana": "Suministros Para Mantenimiento > Transferir"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "CP004": {
+    "motivo": "H001: la grilla de Consulta de Mantenimientos de Conexion no esta ordenada por Fecha Asignacion descendente (suministro 158124: 9 saltos fuera de orden; la fecha mas reciente 25/11/2022 aparece en 2da posicion). El servicio ObtenerMantenimientos ya la entrega desordenada.",
+    "fecha_verificacion": "2026-12-01",
+    "evidencia": "CP004/CP004_03_grilla_suministro_158124.png (la columna Fecha Asignacion queda fuera de pantalla; recapturar), reportes/logs/CP004.log",
+    "hallazgo": "H001"
+  },
+  "CP005": {
+    "motivo": "H002: en la grilla de Consulta de Mantenimientos de Conexion la columna Tipo Mantenimiento sale vacia en las 35 filas del suministro 158124; el servicio ObtenerMantenimientos devuelve tipoMant=null. En el detalle (Consultar) de la OT 3940768 el Tipo si se ve (C=Correctivo) y en BD es C/P.",
+    "fecha_verificacion": "2026-12-01",
+    "evidencia": "CP005/ (capturas y video), reportes/logs/CP005.log",
+    "hallazgo": "H002"
+  },
+  "CP007": {
+    "motivo": "H003: el buscador de suministros (boton ?) de Consulta de Mantenimientos de Conexion lanza al abrir una busqueda sin filtros (Sqlgui/Ejecutar BUSCAR_SUMINISTRO con numero_cliente, nombre y direccion = '%'), el servidor responde HTTP 504 a los 60 s, muestra 'No existen registros' y el buscador se cierra, impidiendo buscar por nombre o direccion.",
+    "fecha_verificacion": "2026-12-01",
+    "evidencia": "CP007/ (capturas y video), reportes/logs/CP007.log",
+    "hallazgo": "H003"
+  },
+  "CP011": {
+    "motivo": "H004: en la pestana Documentos de Consulta de Mantenimientos de Conexion (suministro 169515) no existe el boton 'Ver' para previsualizar el documento, y 'Bajar Docs. Elect...' no descarga: ObtenerDocumento responde HTTP 503 y la pantalla muestra 'No se pudo recuperar el documento. Intente nuevamente o comuniquese con el administrador.' (3 suministros probados).",
+    "fecha_verificacion": "2026-12-01",
+    "evidencia": "CP011/ (capturas y video), reportes/logs/CP011.log",
+    "hallazgo": "H004"
+  },
+  "CP096": {
+    "motivo": "H005: al leer el suministro 158124 la pantalla marca nombre y direccion (arco_nombre/arco_direccion) y envia un evento por campo a arco/registrar-acceso, pero el servicio responde HTTP 200 con codigo -1 'No se pudo contactar el servicio de auditoria.': la auditoria no queda registrada. Posible problema de ambiente (servicio de auditoria).",
+    "fecha_verificacion": "2026-12-01",
+    "evidencia": "CP096/ (capturas y video), reportes/logs/CP096.log",
+    "hallazgo": "H005"
+  },
+  "CP012": {
+    "motivo": "H010: en la grilla de RESULTADOS de Consulta General de Mantenimientos de Conexion la columna Nro. Solicitud se muestra cortada ('39367...' en vez de 3936733) y no hay tooltip con el valor completo, por lo que el numero de solicitud no puede leerse en pantalla. | Tambien H006: orden por Fecha Asignacion no descendente, Estado sin codigo y Tipo Mantenimiento sin descripcion.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP012/visual/H010_nro_solicitud_cortado.png; CP012/ (capturas, video, CP012_resultado.xlsx), reportes/logs/CP012.log",
+    "hallazgo": "H010",
+    "hallazgos_adicionales": [
+      "H006"
+    ]
+  },
+  "CP016": {
+    "motivo": "H007: en Consulta General de Mantenimientos de Conexion, 'A Excel' no muestra advertencia previa (no se puede cancelar) y, en la replica manual del 02/12/2026, la descarga del Excel responde HTTP 500. En la corrida automatica del 01/12/2026 (02/03-06/03/2026) la descarga si funciono con 2100 de 2100 registros: el error es intermitente o depende del rango.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP016/ (capturas, video, CP016_resultado.xlsx de la corrida del 01/12), reportes/logs/CP016.log; error 500 observado en replica manual",
+    "hallazgo": "H007"
+  },
+  "CP017": {
+    "motivo": "H008: en Consulta General de Mantenimientos de Conexion no existe el boton 'Consultar' (barra: Leer, Siguientes, A Excel, Cancelar); el detalle solo se abre con doble clic en la fila. Sin ese boton no se puede probar el mensaje 'Falta seleccionar registro.' al pulsarlo sin fila marcada. El detalle por doble clic si abre en solo lectura, solo con 'Salir'.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP017/ (capturas y video), reportes/logs/CP017.log",
+    "hallazgo": "H008"
+  },
+  "CP018": {
+    "motivo": "H009: en el detalle de un movimiento DEVUELTO de Consulta General de Mantenimientos de Conexion (solicitud 3936625, rango 02/03-06/03/2026) el rotulo Fecha Devolucion sale vacio, cuando debe mostrar la fecha de ejecucion (23/04/2026, que la grilla si muestra). No existe el rotulo 'fecha y hora de finalizacion' en el detalle. Area Responsable si muestra el area solicitante (MEDIDORES).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP018/ (capturas y video), reportes/logs/CP018.log",
+    "hallazgo": "H009"
+  },
+  "CP019": {
+    "motivo": "H011: en Consulta General de Mantenimientos de Conexion, al marcar 'Filtrar por Extrator ODT' la pareja de Recepcion no se limpia (el EF CU-15 dice que se limpian las cuatro parejas); la consulta en modo ODT (ObtenerMantenimientosOdt) responde HTTP 500 'Error al consultar el modo ODT.'; la fecha de ultima ejecucion muestra 'sin registro' en vez de vacio (EF flujo 2b); y el rotulo dice 'Extrator' en vez de 'Extractor' (el EF la llama marca 'Extraer ODT'; el manual declara esa grafia intencional, se mantiene por decision de QA para que desarrollo confirme). Al desmarcar, el campo se oculta y las fechas se habilitan (OK).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP019/ (capturas y video), reportes/logs/CP019.log",
+    "hallazgo": "H011"
+  },
+  "CP097": {
+    "motivo": "H012: en Consulta General de Mantenimientos de Conexion no se puede verificar el marcado arco_nombre/arco_direccion en los resultados del buscador de suministro: al abrir el '?' lanza una busqueda sin filtros que responde HTTP 504, muestra 'No existen registros.' y se cierra. En la grilla el marcado si cumple (40 marcas / 20 filas; 80 / 40 tras Siguientes; mismo rango y paginacion que CP012). Ademas arco/registrar-acceso responde codigo -1 'No se pudo contactar el servicio de auditoria.'.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP097/CP097_05_buscador_de_suministro.png, CP097/ (capturas y video), reportes/logs/CP097.log",
+    "hallazgo": "H012"
+  },
+  "CP014": {
+    "motivo": "H013: en Consulta General de Mantenimientos de Conexion no existe la lista de actividades (marca, codigo, descripcion) que segun EF (CU-11, RN-27/28/29) debe recargarse al informar el Tipo/Sub Tipo Mant. Con Tipo Mant. = C=Correctivo no aparece ninguna lista, por lo que no se puede marcar una actividad ni probar que el resultado se acote a ella o que sin marcas no se acote. El filtro por tipo si funciona (rango 02/03-06/03/2026: HTTP 200, 1354 de 2100 registros). El manual de usuario tampoco describe esa lista (solo columnas Actividad Realizada 1-4 en la grilla).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP014/CP014_03_tipo_correctivo_sin_lista_de_actividades.png, CP014/ (capturas y video), reportes/logs/CP014.log",
+    "hallazgo": "H013"
+  },
+  "CP013": {
+    "motivo": "H014: en Consulta General de Mantenimientos de Conexion el criterio Tarifa SI filtra (rango 02/03-06/03/2026 con BT5: 2040 de 2100 registros), cuando el EF (RN-47, comportamiento heredado) y la matriz esperan que devuelva el resultado vacio. Ademas no existe en pantalla el criterio 'calificacion del mantenimiento', por lo que esa parte no se puede probar. Area Resp., Contratista y fechas de Devolucion si se aceptan sin alterar el resultado (2100 vs 2100). Discrepancia a confirmar con desarrollo: cambio intencional (corregir EF) o revertir.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP013/CP013_05_con_tarifa_bt5.png, CP013/CP013_04_con_area_contratista_devolucion.png, CP013/ (capturas y video), reportes/logs/CP013.log",
+    "hallazgo": "H014"
+  },
+  "CP022": {
+    "motivo": "H015: en Suministros para Mantenimiento Correctivo, al leer la solicitud correctiva 3818880 (motivo 305, sin actividad operativa: cod_actoper = 0) la pantalla muestra '00000=Sin Asignar' pero no avisa 'No pudo encontrar la Actividad Operativa para la SST: 3818880...' (RN-53); 'Agregar' abre el formulario de alta con Grabar habilitado en vez de bloquearlo (RN-51, condicionado a que el sistema exija actividad operativa: puede depender de un parametro); el boton 'Asociar Activ. Operativa' esta deshabilitado para esa solicitud. No verificable: que los suministros se muestren igual (la solicitud no tiene suministros).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP022/CP022_02_solicitud_sin_actividad_operativa.png, CP022/CP022_03_agregar_sin_actividad_operativa.png, CP022/ (capturas y video), reportes/logs/CP022.log",
+    "hallazgo": "H015"
+  },
+  "CP029": {
+    "motivo": "H016: en Suministros para Mantenimiento Preventivo (solicitud 3935720, motivo 304 PREVENTIVO), 'Exportar Suministros' no rechaza con 'Aún no implementado.' (RN-75; la ET indica 'Sólo Correctivo implementado'): abre la ventana Exportar Suministros con los 4 filtros sin rotulo de estado y el boton 'Exportar' deshabilitado sin ningun mensaje que lo explique; no se genera archivo. La parte de grilla vacia cumple en lo esencial: 'Exportar Suministros' y 'A Excel' estan deshabilitados (no se ve el mensaje de RN-72, pero no se genera archivo).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP029/CP029_05_preventivo_exportar.png, CP029/CP029_03_grilla_vacia.png, CP029/ (capturas y video), reportes/logs/CP029.log",
+    "hallazgo": "H016"
+  },
+  "CP098": {
+    "motivo": "H017: en Suministros para Mantenimiento Correctivo (solicitud 1933575, 50 filas en la primera pagina) la grilla marca de mas: 150 elementos con data-campo-web (arco_nombre 50 + arco_direccion 50 + arco_telefono 50). Segun EF (CP098: nombre y direccion) y ET (claves arco_nombre y arco_direccion) corresponden 100; arco_telefono no esta definido en ningun documento y RN-215 indica que marcar de mas incumple CA-01. arco_nombre si esta en las 50 filas. Ademas, registrar-acceso responde codigo -1 'No se pudo contactar el servicio de auditoria' (mismo sintoma que H005/CP096). La matriz solo menciona arco_nombre y declara el caso no ejecutable hasta el pendiente 34 del ET, que ya esta resuelto (el nombre se muestra y se marca).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP098/CP098_03_grilla_con_marcas.png, CP098/ (capturas y video), reportes/logs/CP098.log",
+    "hallazgo": "H017"
+  },
+  "CP034": {
+    "motivo": "H018: en Suministros para Mantenimiento Correctivo el alta de suministro no graba. Con la solicitud correctiva 1933575, suministro 150003 (tambien 150010), area M, orden IP, contratista TECSUR, fecha de recepcion de hoy y actividades 073 y 079, 'Grabar' envia POST RegistrarSuministro con 'suministro':'150003' informado (igual que SuministroDto de la ET) y el backend responde 400 'Falta ingresar Suministro.'. Ademas: (a) sin actividades muestra 'Debe registrar al menos una Actividad.' en vez de 'Falta seleccionar al menos una Actividad.' (RN-87), aunque no graba; (b) 'Grabar' no pide confirmacion (RN-91); (c) 'Fecha Recepcion' se ve vacia al abrir y si no se escribe el grabado falla con 'One or more validation errors occurred.' (en ingles). No verificable mientras no grabe: estado I, secuencia, rol, fecha y la gestion de adjuntos (5 mensajes). No se escribio nada en la base.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP034/CP034_05_grabar_sin_actividades.png, CP034/CP034_07_grabar_alta.png, CP034/ (capturas y video), reportes/logs/CP034.log",
+    "hallazgo": "H018"
+  },
+  "CP042": {
+    "motivo": "H019: en Suministros para Mantenimiento Correctivo > Agregar (solicitud 1933575), el buscador '?' de suministro lanza al abrir una busqueda sin filtros (sqlgui BUSCAR_CLIENTE con numero_cliente/nombre/direccion = '%') que responde HTTP 504, muestra 'No existen registros.' y no lista nada. No se puede verificar que liste solo suministros con medidor instalado, la busqueda por numero/nombre/direccion ni que al elegir una fila se complete el campo y se disparen las validaciones. Mismo comportamiento del servicio sqlgui que H003 (CP007) y H012 (CP097).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP042/CP042_04_buscador_de_suministro.png, CP042/ (capturas y video), reportes/logs/CP042.log",
+    "hallazgo": "H019"
+  },
+  "CP045": {
+    "motivo": "H020: en Suministros para Mantenimiento Correctivo > Actualizar Mantenimiento (solicitud 1933575, suministro 1844032 en estado A), 'Grabar' con resultado Ejecutado y actividades 001 (2) y 073 (1) envia POST RegistrarEjecucionMantenimiento sin suministro, solicitud ni secuencia en el cuerpo (la ET define RegistrarEjecucionMantenimiento(suministro, secuencia, dto)) y el backend responde 400 'Falta ingresar Suministro.': la ejecucion no se registra (no pasa a E, sin auditoria ni filas en mm_clientes_mant). Ademas 'Grabar' no pide confirmacion (la matriz dice 'Grabar y confirmar'). OK: sin actividades muestra 'Falta seleccionar al menos una Actividad.' y no graba. No se escribio nada en la base (1844032 sigue en A).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP045/CP045_04_grabar_sin_actividades.png, CP045/CP045_06_grabar_ejecucion.png, CP045/ (capturas y video), reportes/logs/CP045.log",
+    "hallazgo": "H020"
+  },
+  "CP056": {
+    "motivo": "H021: en Suministros para Mantenimiento Correctivo > Cargar Mant. de Excel (solicitud 1933575), 'Validar' con la plantilla generada por la propia pantalla (55 columnas) y 1 fila (suministro 1816799 asignado, Actualizar a = Ejecutado, actividad 073, Cant FTE 1, fecha de ejecucion de hoy) hace que ValidarArchivoMantenimientos responda HTTP 500 {'mensaje':'Error al procesar la carga de mantenimientos.','detalle':''} y la pantalla muestra 'Error de servicio: El servicio no responde. Intente nuevamente en unos minutos.'. No se informa cuantos suministros son validos, no se genera el registro ni se ofrece continuar. Mismo 500 con 1 a 4 filas y fechas como texto o numero; con la plantilla vacia responde 400 'No se encontraron registros para la validacion' (el archivo se lee). Salvedad: la fila no llevaba todas las columnas (area, tipo de orden, contratista vacios), pero un dato incompleto deberia dar 'informacion inconsistente', no 500. Base sin cambios.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP056/CP056_04_resultado_validacion.png, CP056/CP056_archivo.xlsx, CP056/CP056_plantilla.xlsx, CP056/ (capturas y video), reportes/logs/CP056.log",
+    "hallazgo": "H021"
+  },
+  "CP068": {
+    "motivo": "H022: en Suministros para Mantenimiento Correctivo > Cargar Sum. de Excel (solicitud 1933575), con la plantilla de suministros generada por la propia pantalla (18 columnas) y 2 filas validas (150003 y 150012; area M, orden IP, fecha de recepcion de hoy, actividad 073, contratista TECSUR): 'Validar' hace que ValidarArchivoSuministros responda HTTP 500 'Error al procesar la carga de suministros.' (la pantalla muestra 'El servicio no responde...') y 'Cargar' hace que RegistrarCargaSuministros responda HTTP 400 'One or more validation errors occurred.' (idValidacion obligatorio, mensaje en ingles); la matriz espera que 'Cargar y confirmar' incorpore los suministros en estado I con 'La carga de informacion fue realizada satisfactoriamente.'. OK: sin archivo, Validar y Cargar muestran 'Falta ingresar Archivo.' y no envian nada. Mismo 500 que H021 pero en el servicio de carga de suministros. Base sin cambios.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP068/CP068_04_validar_sin_archivo.png, CP068/CP068_05_resultado_validacion.png, CP068/CP068_06_resultado_carga.png, CP068/CP068_archivo.xlsx, CP068/ (capturas y video), reportes/logs/CP068.log",
+    "hallazgo": "H022"
+  },
+  "CP085": {
+    "motivo": "H023: en Suministros para Mantenimiento Correctivo > Transferir (origen 3910217, Casos = TRANSFERIBLES, suministro 2101140/1, destino 1933575), con la observacion escrita en 3 lineas con espacios en los bordes, la peticion RegistrarTransferencia lleva la observacion tal como se escribio ('linea uno   \n  linea dos \n linea tres': la pantalla solo recorta los bordes) y el backend responde HTTP 500 'Error al procesar la transferencia de suministros.': la transferencia no se realiza y no se puede verificar que lo grabado quede en una sola linea. OK: el destino corto 35724 se completa a '0035724' y la confirmacion muestra la observacion en una linea. Con observacion de una sola linea la transferencia si funciona (CP078/CP079). Detalle visual: la confirmacion muestra 'Nro. Solicitud Destino: ?' en el encabezado. Base sin cambios (2101140 sigue en 3910217).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP085/CP085_03_confirmacion_normalizada.png, CP085/CP085_04_transferencia_realizada.png, CP085/ (capturas y video), reportes/logs/CP085.log",
+    "hallazgo": "H023"
+  },
+  "CP086": {
+    "motivo": "H024: en Suministros para Mantenimiento Correctivo > Transferir (origen 3910217, Casos = TRANSFERIBLES, suministro 2101225/1), el buscador '?' de 'Nro. Solicitud Destino' lanza al abrir una busqueda sin filtros (sqlgui BUSCAR_SOLICITUD con nro_solicitud/desc_motivo/dir_obra = '%') que responde HTTP 200 pero la pantalla muestra 'No existen registros.' y no lista nada, aunque existen solicitudes correctivas que cumplen el filtro (ej. 1933575, centro 60137, motivo 305). No verificable: que al elegir una el destino quede con 7 digitos. OK: al cerrar sin elegir el campo queda como estaba. Observacion: los parametros enviados no incluyen el cod_sscc 90200 ni el motivo 005 del gate de la matriz. No se registro el cuerpo de la respuesta (0 filas del servicio o filas no mostradas: por confirmar).",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP086/CP086_03_buscador_de_solicitudes.png, CP086/ (capturas y video), reportes/logs/CP086.log",
+    "hallazgo": "H024"
+  },
+  "CP090": {
+    "motivo": "H025: en Suministros para Mantenimiento Correctivo > Exportar Suministros (solicitud 3910217, solo estado Ejecutados), el archivo Programacion_3910217.xlsx trae los 272 suministros ejecutados pero con las cantidades informadas: Cantidad FTE 1 = 1 y Cantidad FTE 2 = 79 en las 272 filas (FTE 3 y 4 vacias). Segun RN-210 'Las cantidades solo se exportan si el estado del suministro no es ejecutado' y la matriz espera las columnas de cantidad sin valor. Los valores exportados son los reales de pr_mant_conexion (cant_fte_1 = 1.0, cant_fte_2 = 79.0, verificado por consulta): el archivo no trae datos errados, los exporta cuando no deberia. OK: incluye los 272 ejecutados con sus datos. Solo lectura, base sin cambios.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP090/CP090_04_exportado.png, CP090/CP090_ejecutados.xlsx, CP090/ (capturas y video), reportes/logs/CP090.log",
+    "hallazgo": "H025"
+  },
+  "CP091": {
+    "motivo": "H026: en Suministros para Mantenimiento Correctivo > Exportar Suministros (solicitud 3910217, estado Ejecutados), el archivo trae las 8 columnas de actividades (Actividad 1-4 Prog. y Actividad 1-4 Real.) con valores que coinciden con pr_mant_conexion (Prog. 001/073, Real. 001/079), pero cada actividad sale solo con su codigo ('001', '073', '079') en lugar de 'codigo=descripcion' como exige RN-209 ('Las actividades se exportan como codigo=descripcion, tanto las programadas como las reales'). Solo lectura, base sin cambios.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP091/CP091_01_login.png, CP091/CP091_02_solicitud_con_ejecutados.png, CP091/CP091_03_modal_exportar.png, CP091/CP091_04_exportado.png, CP091/CP091_ejecutados.xlsx, CP091/ (capturas y video), reportes/logs/CP091.log",
+    "hallazgo": "H026"
+  },
+  "CP093": {
+    "motivo": "H027: en Suministros para Mantenimiento Correctivo > Exportar Suministros, el archivo generado no protege la hoja 'Suministros' (sin sheetProtection: cualquier celda, incluidas las de datos de la empresa, se puede modificar) ni deja desbloqueadas las columnas de programacion del contratista (ningun estilo con locked='0'); solo la hoja 'Opciones' esta protegida. Incumple RN-214 (las celdas se desbloquean y se vuelven a bloquear de forma selectiva: solo quedan editables las columnas que completa el contratista y la hoja se protege). Mismo resultado con 3910217/Ejecutados (corrida 01/12) y con 1933575/Asignados (dato de la matriz, archivo de CP087 del 02/12). Solo lectura, base sin cambios.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP093/CP093_ejecutados.xlsx, CP087/CP087_asignados.xlsx, CP093/CP093_04_exportado.png, CP093/ (capturas y video), reportes/logs/CP093.log",
+    "hallazgo": "H027"
+  },
+  "CP094": {
+    "motivo": "H028: en Suministros para Mantenimiento Correctivo, el archivo exportado con 'Exportar Suministros' (Programacion_3910217.xlsx el 01/12; tambien Programacion_1933575.xlsx el 02/12 en CP087) no queda registrado como ultimo archivo usado de la carga de mantenimientos (RN-212): ObtenerUltimoArchivo sigue devolviendo 'C:\\DOCUME~1\\EMPGHU~1\\R9EXPOS.XLS' del 04/11/2026, usuario JCBF (ruta de la aplicacion de escritorio), y 'Cargar Mant. de Excel' propone ese archivo viejo. La parte 'ofrecer abrir el archivo' no aplica en la version web (criterio QA de CP087). Solo lectura, base sin cambios.",
+    "fecha_verificacion": "2026-12-02",
+    "evidencia": "CP094/CP094_04_exportado.png, CP094/CP094_05_ultimo_archivo.png, CP094/CP094_ejecutados.xlsx, CP094/ (capturas y video), reportes/logs/CP094.log",
+    "hallazgo": "H028"
+  }
+}

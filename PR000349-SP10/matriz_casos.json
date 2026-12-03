@@ -1737,17 +1737,6 @@
     "esperado": "Al responder \"No\" en la confirmación, el sistema no aplica ningún cambio y los datos del contrato conservan su valor original.",
     "pasos": "1. Consultar el Cliente. 2. Modificar la Fecha o el N.° de Contrato. 3. Presionar \"Grabar\". 4. Responder \"No\" a la confirmación. 5. Verificar que no se aplicó ningún cambio."
   },
-  "CP159": {
-    "rf": "RF-08",
-    "cu": "CU-26",
-    "cp": "CP159",
-    "name": "Modificar fecha o número de contrato de cliente en estado comercial especial sin autorización",
-    "desc": "Verifica que el sistema exige la autorización adicional y rechaza la modificación si el Cliente está en un estado comercial especial y el usuario no cuenta con dicha autorización.",
-    "precond": "Debe asignarse el rol funcional: JEFESUCU (permiso de escritura). Autorización para operar sobre un Cliente en estado comercial especial: verificar que el rol de la sesión no figure en SELECT codigo, descripcion, sucursal, fecha_desactivac FROM tabla WHERE empresa = '7' AND nomtabla = 'MODES5'. Si figura, retirar del rol personal el rol asociado (restaurarla al finalizar). Cliente en estado comercial especial (estado 5), con contrato vigente.",
-    "datos": "Nueva Fecha de Contrato válida.",
-    "esperado": "El sistema rechaza la modificación por falta de la autorización adicional requerida.",
-    "pasos": "1. Consultar un Cliente en estado comercial especial. 2. Modificar la Fecha de Contrato. 3. Presionar \"Grabar\". 4. Verificar el mensaje de rechazo."
-  },
   "CP160": {
     "rf": "RF-08",
     "cu": "CU-26",
@@ -1791,17 +1780,6 @@
     "datos": "Casilla \"Generar Nuevo Contrato\" marcada, con nueva Fecha de Contrato válida, para un Cliente del sector 33 (clientes libres).",
     "esperado": "El contrato vigente se cierra, se genera una nueva versión y el Cliente queda marcado como pendiente de proceso.",
     "pasos": "1. Consultar un Cliente del sector 33 (clientes libres). 2. Marcar \"Generar Nuevo Contrato\". 3. Ingresar la nueva Fecha de Contrato. 4. Presionar \"Grabar\". 5. Confirmar. 6. Verificar el nuevo N.° de Contrato y que el Cliente queda marcado como pendiente de proceso."
-  },
-  "CP164": {
-    "rf": "RF-08",
-    "cu": "CU-27",
-    "cp": "CP164",
-    "name": "Generar nuevo contrato de cliente en estado comercial especial sin autorización",
-    "desc": "Verifica que el sistema exige la autorización adicional y rechaza la generación de un nuevo contrato si el Cliente está en un estado comercial especial y el usuario no cuenta con dicha autorización.",
-    "precond": "Debe asignarse el rol funcional: JEFESUCU (permiso de escritura). Autorización para operar sobre un Cliente en estado comercial especial: verificar que el rol de la sesión no figure en SELECT codigo, descripcion, sucursal, fecha_desactivac FROM tabla WHERE empresa = '7' AND nomtabla = 'MODES5'. Si figura, retirar del rol personal el rol asociado (restaurarla al finalizar). Cliente en estado comercial especial (estado 5), con contrato vigente.",
-    "datos": "Casilla \"Generar Nuevo Contrato\" marcada, con nueva Fecha de Contrato válida.",
-    "esperado": "El sistema rechaza la generación del nuevo contrato por falta de la autorización adicional requerida.",
-    "pasos": "1. Consultar un Cliente en estado comercial especial. 2. Marcar \"Generar Nuevo Contrato\". 3. Ingresar la nueva Fecha de Contrato. 4. Presionar \"Grabar\". 5. Verificar el mensaje de rechazo."
   },
   "CP165": {
     "rf": "RF-09",

@@ -1,0 +1,26 @@
+{
+  "RF-01": {
+    "nombre": "Información FONAVI",
+    "ventana": "Información Fonavi"
+  },
+  "RF-02": {
+    "nombre": "Mantenedor de Orden de Pagos",
+    "ventana": "Mantenedor De Orden De Pagos"
+  },
+  "RF-03": {
+    "nombre": "Consulta de Cobranza Externa",
+    "ventana": "Consulta De Cobranza Externa"
+  },
+  "RF-04": {
+    "nombre": "Mantenimiento de Proyectos de Encargos",
+    "ventana": "Mantenimiento De Proyectos De Encargos"
+  },
+  "RF-05": {
+    "nombre": "Importación de Base Semestral de Medidores",
+    "ventana": "Base Semestral De Medidores"
+  },
+  "RF-06": {
+    "nombre": "Consulta y Extracción de Base Semestral",
+    "ventana": "Consulta Y Extracción De Base Semestral"
+  }
+}
