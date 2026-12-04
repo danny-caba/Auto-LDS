@@ -238,6 +238,19 @@ verlos corriendo de verdad (headed) al menos una vez:
    roles, textos exactos de botones) para los casos que vas a automatizar.
 4. Guardar capturas de esta exploración en `PR0000NN\_exploracion\` — sirve
    de referencia si algo cambia después.
+5. **Campos de auditoría (OBLIGATORIO desde 03/12/2026, todos los
+   proyectos):** para cada pantalla que escribe datos (alta, modificación,
+   baja), ubicar su tabla real en BD (capturar el request del API con
+   `context.on("response", ...)` y buscar la tabla por los valores, ej.
+   Tipo de Cambio de PR000349-SP6 vive en `clientes.tabla` con
+   `nomtabla='TIPCAM'`) y listar sus columnas de auditoría
+   (`fecha_creacion/usuario_crea`, `fecha_modificacion/usuario_modifica`,
+   `fecha_eliminacion`, `rol_modif`, `fec_crea`, etc.). En cada caso que
+   escribe: query antes/después con `_framework/informix_db.py` y assert de
+   que esos campos se llenen/actualicen (fecha de hoy, usuario de la
+   cuenta usada), además del dato funcional. Motivo: en PR000349-SP6 RF-02
+   el Modificar guardaba el valor pero dejaba `fecha_modificacion` en
+   NULL, y los casos pasaban OK porque solo miraban la grilla.
 
 Usa un script descartable tipo `_exploracion/explore_app.py` (Playwright
 headed, capturas en cada paso) para esto — no hace falta que sea elegante,
