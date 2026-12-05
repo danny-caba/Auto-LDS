@@ -1,0 +1,20 @@
+{
+  "requerimiento": "PR000379",
+  "fecha": "2026-12-04T20:17:00.598069",
+  "entradas_consultadas": [
+    "CONO-0010",
+    "CONO-0011",
+    "CONO-0016",
+    "CONO-0018",
+    "CONO-0015"
+  ],
+  "entradas_aplicadas": [
+    "CONO-0010",
+    "CONO-0018"
+  ],
+  "entradas_descartadas": {
+    "CONO-0015": "el batch es de solo lectura; no hay altas/bajas que confirmar",
+    "CONO-0016": "no aplica aun: sin casos de error de backend definidos",
+    "CONO-0011": "la grilla de ODT aun no se recorre"
+  }
+}

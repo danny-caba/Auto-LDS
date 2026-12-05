@@ -1,0 +1,79 @@
+{
+  "CP-01": {
+    "rf": "RF-01",
+    "cu": "CU-01",
+    "cp": "CP-01",
+    "name": "Validar limpieza de caracteres",
+    "desc": "Limpieza sin reemplazo, conservación de espacios internos y recorte de extremos; no modificar datos de origen.",
+    "precond": "Suministros elegibles con nombre/dirección y cambios registrados cuando corresponda.",
+    "datos": "• Suministro 105712 – Nombre: JUAN @PEREZ# S.A.C.\n• Suministro 399054 – Dirección: AV. LOS SAUCES 123 - (SAN JUAN) / 2DO; PISO\n• Suministro 604965 – Nombre: MUÑOZ ÁVILA O'HIGGINS\n• Suministro 666017 – Nombre: LUIS ´HERRERA¨ °RAMOS\n• Suministro 594963 – Nombre: PEREZ<TAB>GOMEZ (tabulador real).\n• Suministro 604965 – Dirección: AV<TAB>LIMA (tabulador real).\n• Suministro 399054 – Nombre: [ JUAN  PEREZ ]\n• Suministro 105712 – Dirección: [   AV LOS OLIVOS 456   ]\n• Suministro 594963 – Dirección: [      ] (solo espacios).",
+    "esperado": "• JUAN PEREZ SAC\n• AV LOS SAUCES 123 - SAN JUAN  2DO PISO\n• MUÑOZ ÁVILA OHIGGINS\n• LUIS HERRERA RAMOS\n• PEREZGOMEZ\n• AVLIMA\n• [JUAN  PEREZ]\n• [AV LOS OLIVOS 456]\n• Campo vacío",
+    "pasos": "1. Consultar las tablas cliente y modif, según corresponda, y registrar la evidencia de los datos preparados.\n2. Ingresar a Web LDS con el rol EXPLFACT y seleccionar la ODT «REPORTE PARA EL ANEXO 4 - OSINERGMIN».\n3. Ingresar los parámetros correspondientes a los datos de prueba y ejecutar el proceso.\n4. Verificar la correcta finalización del proceso y descargar el reporte generado.\n5. Validar las columnas 8 y 9 del reporte, verificando la eliminación de caracteres especiales, tabulaciones y espacios en los extremos, así como la conservación de espacios internos y la publicación de campos vacíos, según corresponda."
+  },
+  "CP-02": {
+    "rf": "RF-02",
+    "cu": "CU-01",
+    "cp": "CP-02",
+    "name": "Validar la publicación de la fecha de instalación",
+    "desc": "Validar fecha determinada por cascada, F2 y excepción BT6/BT8.",
+    "precond": "Suministros elegibles; verificar fuentes de fecha y tecni.fecha_conexion.",
+    "datos": "• Suministro 105712 – Tarifa BT5A; fecha de instalación 20/06/1950; F2 03/08/1955.\n• Suministro 594963 – Tarifa BT5A; fecha de instalación 01/01/1949; F2 17/11/1950.\n• Suministro 604965 – Tarifa BT5A; fecha de instalación 31/12/1949; F2 nula.\n• Suministro 666017 – Tarifa BT5A; fecha de instalación 31/12/1949; F2 30/12/1949.\n• Suministro 1573157 – Tarifa BT6; fecha de instalación válida 21/10/2009.\n• Suministro 399054 – Tarifa BT8; fecha de instalación 31/12/1949; F2 03/08/1955.",
+    "esperado": "• 20/06/1950; no consultar F2.\n• 17/11/1950.\n• Campo vacío.\n• 30/12/1949; publicar la fecha recuperada mediante F2.\n• Campo vacío; tarifa BT6, no consultar F2.\n• Campo vacío; tarifa BT8, no consultar F2.",
+    "pasos": "1. Consultar las fechas de instalación, fechas de conexión (F2) y tarifas de los suministros, registrando la evidencia de los datos preparados.\n2. Ingresar a Web LDS con el rol EXPLFACT y seleccionar la ODT «REPORTE PARA EL ANEXO 4 - OSINERGMIN».\n3. Ingresar los parámetros correspondientes a los datos de prueba y ejecutar el proceso.\n4. Verificar la correcta finalización del proceso y descargar el reporte generado.\n5. Validar la columna 10 del reporte, verificando la conservación de fechas válidas, la recuperación de fechas mediante F2, la publicación de campos vacíos y las excepciones correspondientes a las tarifas BT6 y BT8, comprobando mediante evidencia técnica que la consulta F2 se realice únicamente cuando corresponda."
+  },
+  "CP-03": {
+    "rf": "RF-03",
+    "cu": "CU-01",
+    "cp": "CP-03",
+    "name": "Validar la asignación del código de tarifa",
+    "desc": "EF 12.6: CP-03 / RN-03 / CA-03.\nValidar BT5F según clave facturada y catálogo vigente; conservar comportamiento de demás tarifas.",
+    "precond": "Facturación y catálogo fac_numero_tarifa disponibles para el período.",
+    "datos": "• Suministro 1437500 – Tarifa BT5F; clave 0027; código vigente 87.\n• Suministro 4000462 – Tarifa BT5F; clave 0000; sin código vigente.\n• Suministro 105712 – Tarifa BT5A; clave 0023; código vigente 28.\n• Suministro 720255 – Tarifa BT5A; clave 0000; sin código correspondiente.",
+    "esperado": "• Código de catálogo correspondiente (dos caracteres)\n• Campo vacío; sin asignación fija de 87\n• Código habitual según catálogo\n• Campo vacío",
+    "pasos": "1. Consultar las tablas hisfac, hisde y fac_numero_tarifa, registrando la evidencia de los datos preparados y los códigos de tarifa correspondientes.\n2. Ingresar a Web LDS con el rol EXPLFACT y seleccionar la ODT «REPORTE PARA EL ANEXO 4 - OSINERGMIN».\n3. Ingresar los parámetros correspondientes a los datos de prueba y ejecutar el proceso.\n4. Verificar la correcta finalización del proceso y descargar el reporte generado.\n5. Validar la columna 5 del reporte, verificando la asignación del código de tarifa según el catálogo vigente y la publicación del campo vacío cuando no exista un código correspondiente, sin excluir el suministro del reporte."
+  },
+  "CP-04": {
+    "rf": "RF-04",
+    "cu": "CU-01",
+    "cp": "CP-04",
+    "name": "Validar consumo promedio histórico",
+    "desc": "Hasta seis facturaciones N previas, suma activo y HP, sin prorrateo, divisor real y corte por tarifa base.",
+    "precond": "Suministros elegibles no BT5CA, histórico verificable y ordenado del más reciente al más antiguo.",
+    "datos": "• Suministro 741235 – Seis facturaciones N con consumo activo 100 y HP 20 cada una; séptima facturación N más antigua con consumo 700; misma tarifa base.\n• Suministro 2273681 – Dos facturaciones N con consumos de 100 y 101 (HP 0); dos facturaciones con claves * y U de 900 cada una; misma tarifa base.\n• Suministro 4027042 – Dos facturaciones N con consumos de 100 y 300 (HP 0); una de ellas comprende un periodo de 64 días; misma tarifa base BT2.\n• Suministro 813807 – Facturaciones N ordenadas de más reciente a más antigua: BT5B 100, BT5F 200, BT4 900 y BT5B 500; HP 0.",
+    "esperado": "• 120.00; considerar únicamente las seis facturaciones normales más recientes, excluyendo la séptima.\n• 100.50; utilizar divisor 2 y excluir las facturaciones con claves distintas de N.\n• 200.00; considerar íntegramente los consumos históricos, sin aplicar prorrateo.\n• 150.00; detener el cálculo ante el cambio de tarifa base BT5 a BT4, sin retomar las facturaciones anteriores.",
+    "pasos": "1. Consultar las tablas hisfac e hisco, registrando la evidencia de las facturaciones históricas, claves de lectura, tarifas, periodos de lectura y consumos correspondientes.\n2. Ingresar a Web LDS con el rol EXPLFACT y seleccionar la ODT «REPORTE PARA EL ANEXO 4 - OSINERGMIN».\n3. Ingresar los parámetros correspondientes a los datos de prueba y ejecutar el proceso.\n4. Verificar la correcta finalización del proceso y descargar el reporte generado.\n5. Validar la columna 17 del reporte, verificando el cálculo del consumo promedio histórico, considerando hasta seis facturaciones normales, la suma del consumo activo y consumo en horas punta, el divisor según la cantidad de facturaciones consideradas, la ausencia de prorrateo y el corte por cambio de tarifa base. Contrastar los resultados con el cálculo manual."
+  },
+  "CP-05": {
+    "rf": "RF-04",
+    "cu": "CU-01",
+    "cp": "CP-05",
+    "name": "Validar exclusiones del reporte y del cálculo histórico",
+    "desc": "Validar sectores 20/33, remarcadores y selección exclusiva BT5CA.",
+    "precond": "Sectores y suministros identificados; indicador S/N según escenario.",
+    "datos": "• Suministro 1271921 – Sector 20, zona 225, tarifa BT5B; ejecución individual.\n• Suministro 4024986 – Sector 33, zona 25, tarifa MT1; ejecución individual.\n• Suministros 1271921 y 4024986 – Ejecución con sector 0 e indicador Solo AP = N.\n• Suministro 1992819 – Sector 3, zona 13, tarifa BT5B, con remarcadores S.\n• Suministro 1992820 – Sector 3, zona 13, tarifa BT5CA, sin remarcadores; ejecución con indicadores S y N.\n• Suministro 741537 – Sector 30, zona 165, tarifa BT5A, sin remarcadores; ejecución con indicadores S y N.",
+    "esperado": "• Sector 20 no permitido; no generar reporte para dicho sector.\n• Sector 33 no permitido; no generar reporte para dicho sector.\n• No procesar los sectores 20 y 33. Los suministros 1271921 y 4024986 no deberán aparecer en el reporte generado.\n• No publicar el suministro 1992819 ni realizar los cálculos correspondientes.\n• Con indicador S, publicar el suministro 1992820 con las columnas 17 y 18 iguales a 0.00. Con indicador N, no publicar el suministro.\n• Con indicador S, no publicar el suministro 741537. Con indicador N, publicar el suministro con un consumo promedio histórico de 90.00 (columna 17) y un porcentaje de incremento de 22.22 (columna 18).",
+    "pasos": "1. Consultar y registrar los datos correspondientes a cada escenario.\n2. Ingresar a Web LDS con el rol EXPLFACT y seleccionar la ODT «REPORTE PARA EL ANEXO 4 - OSINERGMIN».\n3. Ingresar los parámetros correspondientes a los datos de prueba y ejecutar el proceso (parámetros referenciales).\n4. Verificar el resultado de la ejecución y descargar los reportes generados, cuando corresponda.\n5. Validar las restricciones por sector, la inclusión o exclusión de suministros según la tarifa, remarcadores e indicador Solo AP, así como los valores de las columnas 17 y 18 del reporte, según corresponda."
+  },
+  "CP-06": {
+    "rf": "RF-04",
+    "cu": "CU-01",
+    "cp": "CP-06",
+    "name": "Validar ausencia de consumos normales",
+    "desc": "Validar primera facturación y ausencia de facturaciones N previas.",
+    "precond": "Suministros elegibles no BT5CA, con facturación actual.",
+    "datos": "• Suministro 2175115 – Primera facturación, correlativo 1, sin historial previo; consumo activo actual de 1381.60.\n• Suministro 2249158 – Correlativo actual 4; consumo activo actual de 150.00; tres facturaciones históricas con clave *, sin facturaciones normales previas.",
+    "esperado": "• Columnas 17 y 18 = 0.00; sin historial previo.\n• Columnas 17 y 18 = 0.00; excluir las facturaciones históricas con claves distintas de N.",
+    "pasos": "1. Consultar las tablas hisfac e hisco, registrando la evidencia de la ausencia de facturaciones históricas o de la existencia de facturaciones previas únicamente con claves distintas de N, según corresponda.\n2. Ingresar a Web LDS con el rol EXPLFACT y seleccionar la ODT «REPORTE PARA EL ANEXO 4 - OSINERGMIN».\n3. Ingresar los parámetros correspondientes a los datos de prueba y ejecutar el proceso.\n4. Verificar la correcta finalización del proceso y descargar el reporte generado.\n5. Validar las columnas 17 y 18 del reporte, verificando que el consumo promedio histórico y el porcentaje de incremento sean 0.00 ante la ausencia de facturaciones normales históricas."
+  },
+  "CP-07": {
+    "rf": "RF-05",
+    "cu": "CU-01",
+    "cp": "CP-07",
+    "name": "Validar porcentaje de incremento",
+    "desc": "Consumo actual solo activo; nulos/ausencia, negativos y promedio cero; dos decimales sin símbolo.",
+    "precond": "Suministros elegibles no BT5CA con promedio histórico verificable.",
+    "datos": "•  Suministro 741537 – Consumo activo actual de 110.00, consumo HP de 40.00 y promedio histórico de 90.00.\n\n•  Suministro 741235 – Consumo activo actual de 80.00 y promedio histórico de 120.00.\n\n• Suministro 2249158 – Consumo activo actual de 150.00 y promedio histórico de 0.00.\n\n• Suministro 652310 – Sin registro de consumo actual en hisco y promedio histórico de 100.00.\n\n• Suministro 922539 – Consumo activo actual con valor centinela -1 y promedio histórico de 100.00.",
+    "esperado": "•  Col. 16 = 110.00; Col. 17 = 90.00; Col. 18 = 22.22. El consumo HP actual no interviene en el cálculo.\n\n• Col. 16 = 80.00; Col. 17 = 120.00; Col. 18 = 0.00.\n\n• Col. 16 = 150.00; Col. 17 = 0.00; Col. 18 = 0.00.\n\n• Col. 16 = 0.00; Col. 17 = 100.00; Col. 18 = 0.00.\n\n• Col. 16 vacía; Col. 17 = 100.00; Col. 18 = 0.00.\n\nLos valores numéricos deben presentarse con dos decimales y el porcentaje de incremento sin el símbolo %.",
+    "pasos": "1. Preparar y registrar datos de cada escenario.\n2. Ingresar a Web LDS con rol EXPLFACT y ODT «REPORTE PARA EL ANEXO 4 - OSINERGMIN».\n3. Ejecutar con parámetros correspondientes a cada escenario.\n4. Verificar la correcta finalización del proceso y descargar el reporte generado.\n5. Consultar hisco del período y validar promedio; calcular variación; contrastar columnas 16, 17 y 18, dos decimales y ausencia de símbolo %."
+  }
+}

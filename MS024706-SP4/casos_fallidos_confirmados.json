@@ -1,0 +1,8 @@
+{
+  "CP-011": {
+    "motivo": "H001: en la Plantilla de Denuncia (Linea Etica) con el celular V-01 (987654321) y el suministro 4000462, el campo Telefono muestra 994069189, que es cliente.telefono del suministro. El servicio ObtenerAtencionDetalle devuelve contacto.telefonoFijo1=994069189 aunque el contacto vigente (RUBI MANRIQUE, id 25527406) tiene telef_predio vacio. La ET indica que Telefono sale de contacto.telefonoFijo1 (telef_predio) y que 'No se usa cliente.celular / cliente.telefono para esta seccion' -> esperado Telefono vacio. Con V-02 el reparto es correcto.",
+    "fecha_verificacion": "2026-12-04",
+    "evidencia": "CP-011/anotadas/ (4 capturas anotadas), CP-011/ (capturas, video y Word), reportes/logs/CP-011.log",
+    "hallazgo": "H001"
+  }
+}

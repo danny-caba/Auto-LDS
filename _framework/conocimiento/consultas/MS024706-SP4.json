@@ -1,0 +1,26 @@
+{
+  "requerimiento": "MS024706-SP4",
+  "fecha": "2026-12-04T16:47:00.049034",
+  "entradas_consultadas": [
+    "CONO-0020",
+    "CONO-0012",
+    "CONO-0014",
+    "CONO-0015",
+    "CONO-0016",
+    "CONO-0018",
+    "CONO-0010",
+    "CONO-0027"
+  ],
+  "entradas_aplicadas": [
+    "CONO-0012",
+    "CONO-0014",
+    "CONO-0016",
+    "CONO-0018"
+  ],
+  "entradas_descartadas": {
+    "CONO-0020": "Acceso Denegado del modulo MAC ya resuelto 22/09; DCABA_DW abre Atencion Integral MAC sin error (verificado 04/12)",
+    "CONO-0015": "Altas/bajas: el proyecto no escribe en BD (Plantilla Guardar es local del navegador, no se pulsa Registrar llamada)",
+    "CONO-0010": "Pantallas Angular nuevas, no legacy jQuery",
+    "CONO-0027": "No hay acciones restringidas por rol a validar en estos 18 CP"
+  }
+}

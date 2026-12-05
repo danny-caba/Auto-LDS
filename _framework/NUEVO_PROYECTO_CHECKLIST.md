@@ -974,6 +974,19 @@ con el motivo en su propia columna en "Detalle por caso"). Sin ese
 archivo el reporte sigue funcionando igual que antes, todo cae en
 "NO OK".
 
+**Capturas ANOTADAS para todo caso NO OK (OBLIGATORIO desde 04/12/2026,
+pedido de QA tras MS024706-SP4 CP-011):** antes de presentarle un NO OK a
+QA, reabrir la pantalla en solo lectura (script en `_exploracion\`) y
+generar en `CPxxx\anotadas\` capturas con el error marcado sobre la propia
+pantalla usando `_framework\anotar_evidencia.py` (`marcar`, `franja`,
+`limpiar`): ROJO = dato incorrecto, VERDE = lo que está bien, NARANJA =
+origen del dato. Orden: `01_ANTES_<origen del dato>`, `02_ANTES_<lo que
+debería usarse>`, `03_DESPUES_<pantalla con el error>`, `04_CONTRASTE_<camino
+que sí funciona>` (opcional). Cada franja dice qué se ve, qué se esperaba y
+cita la regla del EF/ET. Confirmar primero el origen real del dato (BD +
+respuesta del API), no solo lo que muestra la pantalla. Con esto QA valida
+NO OK → FALLIDO mucho más rápido, sin reproducir el caso.
+
 **No concluyas "defecto real de infraestructura, no transitorio" a partir
 de 2 fallos SEGUIDOS en la misma sesión corta de exploración.** Confirmado
 en vivo (PR000349-SP1, RF-09/RF-10 "Convenios de Pago"/"Aprobación de

@@ -1,0 +1,7 @@
+{
+  "RF-01": {"nombre": "Limpieza de caracteres especiales y tabulaciones (titular y dirección)", "ventana": "Explotación Odt - REPORTE PARA EL ANEXO 4 - OSINERGMIN (batch bs_anexo4_osinerg)"},
+  "RF-02": {"nombre": "Tratamiento de la fecha de instalación", "ventana": "Explotación Odt - REPORTE PARA EL ANEXO 4 - OSINERGMIN (batch bs_anexo4_osinerg)"},
+  "RF-03": {"nombre": "Adecuación de la obtención del código de tarifa", "ventana": "Explotación Odt - REPORTE PARA EL ANEXO 4 - OSINERGMIN (batch bs_anexo4_osinerg)"},
+  "RF-04": {"nombre": "Cálculo del consumo promedio histórico", "ventana": "Explotación Odt - REPORTE PARA EL ANEXO 4 - OSINERGMIN (batch bs_anexo4_osinerg)"},
+  "RF-05": {"nombre": "Cálculo del porcentaje de incremento", "ventana": "Explotación Odt - REPORTE PARA EL ANEXO 4 - OSINERGMIN (batch bs_anexo4_osinerg)"}
+}
