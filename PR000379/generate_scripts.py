@@ -366,7 +366,9 @@ fila("Indicador S: 1992819 con remarcadores S no se publica", "1992819" not in r
 fila(f"Indicador S: {otros} (no BT5CA) no se publica", otros not in rS, "no publicado" if otros not in rS else "PUBLICADO")
 tarifas_S = [x[1].strip() for x in bd("select numero_cliente, tarifa from cliente where numero_cliente in (" + ", ".join(rS) + ")")[1:]] if rS else []
 fila("Indicador S: todos los publicados son BT5CA (tarifa consultada en cliente)", bool(rS) and set(tarifas_S) == {"BT5CA"}, f"{len(rS)} fila(s): {sorted(set(tarifas_S))}")
-pg = mostrar_tabla(ctx, "CP-05 - Exclusiones del reporte y del calculo historico", ["Verificacion", "", "Obtenido", "Resultado"], filas, marcas)
+pg = mostrar_tabla(ctx, "CP-05 - Exclusiones del reporte y del calculo historico", ["Verificacion", "", "Obtenido", "Resultado"], filas, marcas,
+    franja_txt=f"Exclusiones: {sum(1 for x in filas if x[3] == 'OK')} de {len(filas)} verificaciones cumplen lo esperado" + ("" if all(x[3] == "OK" for x in filas) else " - HAY DIFERENCIAS"),
+    franja_color=VERDE if all(x[3] == "OK" for x in filas) else ROJO)
 capturar_paso(pg, "validacion_exclusiones", paso_excel=5)
 pg.close()
 malos = [x[0] for x in filas if x[3] != "OK"]

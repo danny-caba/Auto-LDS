@@ -337,3 +337,97 @@ def buscar_cliente(v, f, numero):
         except Exception:
             pass
     v.wait_for_timeout(3000)
+
+
+# ----------------------------------------------------------------------------------------------- capturas ANOTADAS en vivo
+# Desde 06/12/2026 el Word de evidencia lleva capturas ya anotadas: cada capturar_paso() dibuja, sobre la pantalla REAL
+# y antes del screenshot, recuadros (pestana activa, combos y campos del motivo, dialogos, mensajes, vista previa de la
+# plantilla, formulario del IVR) y una franja inferior con el texto del paso de la matriz + el estado de la pantalla.
+# Es mejor esfuerzo: si algo falla se toma la captura sin marcas. Guarda ademas _capturas.json (paso/estado por captura)
+# que usa generar_word_detallado.py. Copia autocontenida del criterio de _framework/anotar_evidencia.py.
+_JS_ANOTAR = """() => {
+  const vis = e => !!(e && (e.offsetWidth || e.offsetHeight) && getComputedStyle(e).visibility !== 'hidden');
+  const caja = (e, color, txt, pos) => {
+    const r = e.getBoundingClientRect();
+    const b = document.createElement('div'); b.className = '__qa_marca';
+    Object.assign(b.style, {position:'fixed', left:(r.left-3)+'px', top:(r.top-3)+'px', width:(r.width+6)+'px', height:(r.height+6)+'px',
+      border:'3px solid '+color, borderRadius:'5px', zIndex:2147483646, pointerEvents:'none', boxShadow:'0 0 8px '+color});
+    document.body.appendChild(b);
+    if (!txt) return;
+    const l = document.createElement('div'); l.className = '__qa_marca'; l.innerText = txt;
+    Object.assign(l.style, {position:'fixed', left:Math.max(4, r.left)+'px', top:Math.max(2, (pos === 'abajo' ? r.bottom + 6 : r.top - 30))+'px',
+      background:color, color:'#fff', font:'bold 13px Segoe UI, Arial', padding:'3px 8px', borderRadius:'5px', zIndex:2147483647,
+      maxWidth:'420px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis', pointerEvents:'none'});
+    document.body.appendChild(l);
+  };
+  const q = s => document.querySelector(s);
+  const sel = id => { const e = q(id); return e && e.selectedIndex >= 0 ? e.options[e.selectedIndex].text.trim() : ''; };
+  const est = {};
+  const plant = vis(q('#plantilla-vista-previa'));  // con la ventana de la plantilla abierta NO se marca lo que queda detras
+  const tab = q('.clasificacion__tab--activa');
+  if (!plant && vis(tab)) { caja(tab, '#1f4e78', 'Pestana activa', 'arriba'); est.pestana = tab.innerText.trim(); }
+  for (const id of ['#motivo-clasificacion', '#motivo-tipo', '#motivo-subtipo']) {
+    const e = q(id); if (!plant && vis(e)) { caja(e, '#1e7e34', '', 'arriba'); est[id.slice(8)] = sel(id); }
+  }
+  const d = q('#motivo-descripcion'); if (!plant && vis(d)) { caja(d, '#1e7e34', '', 'arriba'); est.descripcion = d.value.length + ' car.'; }
+  for (const id of ['#motivo-poste', '#motivo-poste-elemento']) { const e = q(id); if (!plant && vis(e)) { caja(e, '#e67e00', id === '#motivo-poste' ? 'Poste' : '', 'arriba'); if (id === '#motivo-poste') est.poste = e.value || '(vacio)'; } }
+  for (const id of ['#motivo-reiterativo', '#motivo-critico']) { const e = q(id); if (!plant && vis(e)) { est[id.slice(8)] = e.checked ? 'si' : 'no'; caja(e.closest('label') || e, '#1e7e34', '', 'arriba'); } }
+  for (const id of ['#opcionIvr', '#tipoOrigen', '#suministro', '#celular']) { const e = q(id); if (!plant && vis(e)) caja(e, '#1e7e34', id === '#celular' ? 'Datos del IVR' : '', 'arriba'); }
+  const vp = q('#plantilla-vista-previa'); if (vis(vp)) { caja(vp, '#1e7e34', 'Vista previa', 'arriba'); est.plantilla = 'abierta'; }
+  for (const id of ['#plantilla-telefono', '#plantilla-celular']) { const e = q(id); if (vis(e)) { caja(e, '#e67e00', id === '#plantilla-telefono' ? 'Telefono' : 'Celular', 'arriba'); est[id.slice(11)] = e.value || '(vacio)'; } }
+  let n = 0;
+  for (const e of document.querySelectorAll('div.overlay')) if (vis(e) && n < 2) { if (!plant) caja(e, '#e67e00', 'Dialogo', 'arriba'); est.dialogo = e.innerText.trim().split('\\n')[0].slice(0, 70); n++; }
+  const re = /poste no existe|no pudo validarse|no se pudo validar|copiado al portapapeles|obligatori|requerid|no es v.lid|inv.lid/i;
+  let m = 0;
+  for (const e of document.querySelectorAll('body *')) {
+    if (m >= 3) break;
+    if (e.children.length === 0 && !['OPTION', 'SCRIPT', 'STYLE', 'LABEL'].includes(e.tagName) && vis(e) && e.innerText && e.innerText.length < 170 && re.test(e.innerText) && !(e.closest('p') && e.closest('p').innerText.length > 120)) {
+      caja(e, '#d00000', 'Mensaje', 'arriba'); est.mensaje = e.innerText.trim().slice(0, 80); m++;
+    }
+  }
+  return est;
+}"""
+_JS_FRANJA_MAC = """([t, c]) => { const d = document.createElement('div'); d.className = '__qa_marca'; d.innerText = t;
+  Object.assign(d.style, {position:'fixed', left:'50%', transform:'translateX(-50%)', bottom:'10px', background:c, color:'#fff',
+    font:'bold 15px Segoe UI, Arial', padding:'8px 16px', borderRadius:'8px', zIndex:2147483647, maxWidth:'1450px', textAlign:'center',
+    whiteSpace:'pre-wrap', boxShadow:'0 2px 12px rgba(0,0,0,.4)'}); document.body.appendChild(d); }"""
+_JS_LIMPIAR_MAC = "() => document.querySelectorAll('.__qa_marca').forEach(e => e.remove())"
+try:
+    _capturar_paso_base = capturar_paso  # la definida en el CPxxx.py (al importar el modulo suelto no existe)
+except NameError:
+    _capturar_paso_base = None
+
+
+def capturar_paso(objetivo, descripcion, paso_excel=None):
+    """Version anotada de capturar_paso (ver bloque de arriba). Misma firma y mismo archivo .png de salida."""
+    estado, marcados = {}, []
+    try:
+        for fr in objetivo.frames:
+            if "atenintegral" in fr.url or "genesysdemoivr" in fr.url:
+                e = fr.evaluate(_JS_ANOTAR)
+                estado.update({k: v for k, v in (e or {}).items() if v not in ("", None)})
+                marcados.append(fr)
+        pasos = _parsear_pasos_excel(PASOS_CASO)
+        txt_paso = pasos.get(paso_excel, "") if paso_excel is not None else ""
+        resumen = " | ".join(f"{k}: {v}" for k, v in estado.items())
+        franja = (txt_paso[:230] + "\n" if txt_paso else "") + (resumen[:260] if resumen else descripcion.replace("_", " "))
+        objetivo.evaluate(_JS_FRANJA_MAC, [franja, "#1f4e78"])
+    except Exception as e:
+        print(f"  (aviso) anotacion omitida en {descripcion}: {str(e)[:80]}")
+        estado = estado or {}
+    try:
+        _capturar_paso_base(objetivo, descripcion, paso_excel=paso_excel)
+        try:  # sidecar para el Word detallado (paso, descripcion y estado de la pantalla en cada captura)
+            import json as _json
+            ruta = EVIDENCIA / "_capturas.json"
+            datos = _json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+            datos[ULTIMA_CAPTURA["nombre"]] = {"paso": paso_excel, "descripcion": descripcion, "estado": estado}
+            ruta.write_text(_json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            pass
+    finally:
+        for o in [objetivo] + marcados:
+            try:
+                o.evaluate(_JS_LIMPIAR_MAC)
+            except Exception:
+                pass

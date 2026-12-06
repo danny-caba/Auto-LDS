@@ -38,6 +38,55 @@ COL_SUMINISTRO, COL_TARIFA, COL_NOMBRE, COL_DIRECCION, COL_FECHA_INST = 1, 5, 8,
 COL_CONSUMO_ACT, COL_PROMEDIO, COL_PORCENTAJE = 16, 17, 18
 _ORDENES_VISTAS = {}
 
+# ---- Capturas ANOTADAS en vivo (copia de _framework/anotar_evidencia.py; el CPxxx.py debe ser autonomo) ----
+ROJO, VERDE, NARANJA, AZUL = "#d00000", "#1e7e34", "#e67e00", "#1f4e78"
+_JS_MARCAR = """([el, texto, color, pos]) => {
+  const r = el.getBoundingClientRect();
+  const b = document.createElement('div'); b.className = '__qa_marca';
+  Object.assign(b.style, {position:'fixed', left:(r.left-4)+'px', top:(r.top-4)+'px', width:(r.width+8)+'px', height:(r.height+8)+'px',
+    border:'4px solid '+color, borderRadius:'6px', zIndex:2147483646, pointerEvents:'none', boxShadow:'0 0 10px '+color});
+  document.body.appendChild(b);
+  if (!texto) return;
+  const l = document.createElement('div'); l.className = '__qa_marca'; l.innerText = texto;
+  const izq = pos === 'izq', arriba = pos === 'arriba', abajo = pos === 'abajo';
+  Object.assign(l.style, {position:'fixed', top:(arriba ? r.top - 46 : abajo ? r.bottom + 10 : r.top + r.height/2 - 18) + 'px',
+    left:(arriba || abajo) ? r.left + 'px' : (izq ? 'auto' : (r.right + 14) + 'px'), right: izq ? (window.innerWidth - r.left + 14) + 'px' : 'auto',
+    background:color, color:'#fff', font:'bold 15px Segoe UI, Arial', padding:'6px 10px', borderRadius:'6px', zIndex:2147483647,
+    maxWidth:'520px', whiteSpace:'pre-wrap', pointerEvents:'none'});
+  document.body.appendChild(l);
+}"""
+_JS_FRANJA = """([t, c]) => { const d = document.createElement('div'); d.className = '__qa_marca'; d.innerText = t;
+  Object.assign(d.style, {position:'fixed', left:'50%', transform:'translateX(-50%)', bottom:'12px', background:c, color:'#fff',
+    font:'bold 17px Segoe UI, Arial', padding:'10px 18px', borderRadius:'8px', zIndex:2147483647, maxWidth:'1400px', textAlign:'center',
+    boxShadow:'0 2px 12px rgba(0,0,0,.4)'}); document.body.appendChild(d); }"""
+_JS_LIMPIAR = "() => document.querySelectorAll('.__qa_marca').forEach(e => e.remove())"
+
+
+def capturar_anotada(objetivo, nombre, paso_excel, marcas=(), franja_txt="", franja_color=VERDE, frame=None):
+    """Dibuja (en vivo, sobre el DOM) recuadros/etiquetas y una franja explicativa, toma la captura y limpia.
+    marcas: [(locator, texto, color, pos)] ubicados en `frame` (por defecto `objetivo`). La anotacion NUNCA rompe el caso."""
+    frame = frame or objetivo
+    try:
+        for loc, texto, color, pos in marcas:
+            try:
+                if loc.count():
+                    frame.evaluate(_JS_MARCAR, [loc.first.element_handle(timeout=3000), texto, color, pos])
+            except Exception as e:
+                print(f"  (aviso) marca omitida en {nombre}: {str(e)[:80]}")
+        if franja_txt:
+            objetivo.evaluate(_JS_FRANJA, [franja_txt, franja_color])
+    except Exception as e:
+        print(f"  (aviso) anotacion omitida en {nombre}: {str(e)[:80]}")
+    try:
+        capturar_paso(objetivo, nombre, paso_excel=paso_excel)
+    finally:
+        for o in {id(objetivo): objetivo, id(frame): frame}.values():
+            try:
+                o.evaluate(_JS_LIMPIAR)
+            except Exception:
+                pass
+
+
 
 def abrir_explotacion_odt(page, paso_excel=None):
     """Abre Explotacion Odt (pestana nueva) y devuelve (app, frame)."""
@@ -65,7 +114,10 @@ def abrir_explotacion_odt(page, paso_excel=None):
             except Exception:
                 pass
     app.on("response", _registrar)
-    capturar_paso(app, "explotacion_odt", paso_excel=paso_excel)
+    capturar_anotada(app, "explotacion_odt", paso_excel, [
+        (f.locator("#ddlEstadoOrden"), "Pantalla Explotacion Odt (rol EXPLFACT)", AZUL, "der"),
+        (_boton(f, "Preparar Orden"), "1) Preparar Orden -> ODT del Anexo 4", NARANJA, "der"),
+    ], "Explotacion Odt abierta: desde 'Preparar Orden' se crea la ODT 'REPORTE PARA EL ANEXO 4 - OSINERGMIN'", AZUL, frame=f)
     return app, f
 
 
@@ -96,7 +148,15 @@ def lanzar_anexo4(app, f, sector, zona_ini, zona_fin, anho="2026", mes="06", pro
     modal = f.locator(".modal:visible").filter(has_text="Parámetros").last
     for campo, valor in (("SECTOR", sector), ("ZONA_INICIAL", zona_ini), ("ZONA_FINAL", zona_fin), ("ANHO", anho), ("MES", mes)):
         f.locator("#" + campo).fill(str(valor))
-    capturar_paso(app, f"parametros_{etiqueta or sector}", paso_excel=paso_excel)
+    capturar_anotada(app, f"parametros_{etiqueta or sector}", paso_excel, [
+        (f.locator("#SECTOR"), f"Sector {sector}", VERDE, "der"),
+        (f.locator("#ZONA_INICIAL"), f"Zona inicial {zona_ini}", VERDE, "der"),
+        (f.locator("#ZONA_FINAL"), f"Zona final {zona_fin}", VERDE, "der"),
+        (f.locator("#ANHO"), f"Anho {anho}", VERDE, "der"),
+        (f.locator("#MES"), f"Mes {mes}", VERDE, "der"),
+        (modal.get_by_text("Generar", exact=True), "2) Generar", NARANJA, "arriba"),
+    ], f"Parametros del batch: sector {sector}, zonas {zona_ini}-{zona_fin}, periodo {anho}-{mes}, "
+       + ("ALUMBRADO PUBLICO (indicador S)" if proceso == PROC_ALUMBRADO else "indicador N") + ", tipo PROGRAMADA (+2 min)", VERDE, frame=f)
     modal.get_by_text("Generar", exact=True).first.click()
     nro = ""
     for _ in range(30):
@@ -106,13 +166,15 @@ def lanzar_anexo4(app, f, sector, zona_ini, zona_fin, anho="2026", mes="06", pro
             break
     assert nro, "La ODT no devolvio numero de orden"
     print(f"  Orden {nro} PROGRAMADA {prog:%H:%M} | sector={sector} zonas={zona_ini}-{zona_fin} periodo={anho}{mes} proceso={proceso}")
-    capturar_paso(app, f"orden_{nro}_encolada", paso_excel=paso_excel)
+    capturar_anotada(app, f"orden_{nro}_encolada", paso_excel, [
+        (f.locator("#txtNroOrdenDetalle"), f"Orden {nro} creada", VERDE, "der"),
+    ], f"Orden {nro} PROGRAMADA a las {prog:%H:%M} y ENCOLADA (la cola de Pruebas solo procesa ordenes programadas)", VERDE, frame=f)
     _boton(f, "Regresar").click()
     app.wait_for_timeout(3000)
     return nro
 
 
-def esperar_orden(app, f, nro, timeout_s=900, paso_excel=None):
+def esperar_orden(app, f, nro, timeout_s=900, paso_excel=None, mal_esperado=False):
     """Filtra la orden como Finalizado hasta que tenga Estado BIEN/MAL. Devuelve el dict de ObtenerOrdenes."""
     fin = time.time() + timeout_s
     while time.time() < fin:
@@ -123,7 +185,14 @@ def esperar_orden(app, f, nro, timeout_s=900, paso_excel=None):
         o = _ORDENES_VISTAS.get(str(nro))
         if o and o.get("Estado") in ("BIEN", "MAL"):
             print(f"  Orden {nro}: {o.get('Estado')} ejecutada {o.get('FechaEjecucion')}")
-            capturar_paso(app, f"orden_{nro}_{o.get('Estado').lower()}", paso_excel=paso_excel)
+            fila_o = f.locator("table:visible tbody tr", has_text=str(nro))
+            if o.get("Estado") == "BIEN":
+                marcas_o, txt_o, col_o = [(fila_o, f"Orden {nro}: BIEN", VERDE, "arriba")], f"Orden {nro} finalizada con estado BIEN: el batch genero el reporte", VERDE
+            elif mal_esperado:
+                marcas_o, txt_o, col_o = [(fila_o, f"Orden {nro}: MAL (esperado)", NARANJA, "arriba")], f"Orden {nro} MAL, resultado ESPERADO: este sector no se puede ejecutar de forma individual", NARANJA
+            else:
+                marcas_o, txt_o, col_o = [(fila_o, f"Orden {nro}: MAL", ROJO, "arriba")], f"Orden {nro} finalizo MAL (no esperado)", ROJO
+            capturar_anotada(app, f"orden_{nro}_{o.get('Estado').lower()}", paso_excel, marcas_o, txt_o, col_o, frame=f)
             return o
         # Gotcha 04/12/2026: la orden aparece en "Finalizado" con FechaEjecucion (= INICIO) y Estado "" mientras
         # el batch SIGUE corriendo (sector 0 recorre todos los sectores: >15 min). NO darla por terminada ni descargar
@@ -149,11 +218,16 @@ def descargar_reporte(app, f, nro, destino_dir, paso_excel=None):
             break
         app.wait_for_timeout(3000)
     if not fila.count():
-        capturar_paso(app, f"listado_orden_{nro}_sin_archivo", paso_excel=paso_excel)
+        capturar_anotada(app, f"listado_orden_{nro}_sin_archivo", paso_excel, [
+            (modal, f"Sin archivo para la orden {nro}", NARANJA, "arriba"),
+        ], f"Ver Listados (EXPLFACT): la orden {nro} no genero archivo rep_anexo4_osinerg_*_{nro}.txt", NARANJA, frame=f)
         modal.get_by_text("Cerrar", exact=True).first.click()
         app.wait_for_timeout(1500)
         raise AssertionError(f"No aparece el archivo de la orden {nro} en Ver Listados (EXPLFACT)")
-    capturar_paso(app, f"listado_orden_{nro}", paso_excel=paso_excel)
+    capturar_anotada(app, f"listado_orden_{nro}", paso_excel, [
+        (fila, f"Reporte de la orden {nro}", VERDE, "arriba"),
+        (modal.get_by_text("Descargar", exact=True), "Descargar", NARANJA, "abajo"),
+    ], f"Ver Listados (EXPLFACT): archivo rep_anexo4_osinerg_*_{nro}.txt generado; se descarga para validar sus columnas", VERDE, frame=f)
     fila.first.locator("input[type=checkbox]").first.check()
     with app.expect_download(timeout=120000) as di:
         modal.get_by_text("Descargar", exact=True).first.click()
@@ -191,7 +265,7 @@ def bd(sql, base="clientes"):
     return [list(cols)] + [[("" if v is None else str(v)) for v in x] for x in rows] if cols else [[("" if v is None else str(v)) for v in x] for x in rows]
 
 
-def mostrar_tabla(context, titulo, cabecera, filas, marcas=None, nota="", sql=""):
+def mostrar_tabla(context, titulo, cabecera, filas, marcas=None, nota="", sql="", franja_txt="", franja_color=VERDE):
     """Abre una pestana con una tabla HTML (evidencia legible de BD o del reporte). marcas: {(fila_idx, col_idx): 'ok'|'error'|'info'}."""
     marcas = marcas or {}
     colores = {"ok": "#c8f7c5", "error": "#ffb3b3", "info": "#ffe0a3"}
@@ -213,6 +287,14 @@ def mostrar_tabla(context, titulo, cabecera, filas, marcas=None, nota="", sql=""
     pg = context.new_page()
     pg.set_content(doc)
     pg.wait_for_timeout(1500)
+    try:  # anotacion en vivo: la captura que se tome a continuacion ya sale marcada (el llamador cierra la pestana)
+        if sql:
+            pg.evaluate(_JS_MARCAR, [pg.locator(".sql").element_handle(), "Consulta SQL ejecutada en BD", NARANJA, "abajo"])
+        pg.evaluate(_JS_MARCAR, [pg.locator("table").element_handle(), "", AZUL, "der"])
+        if franja_txt:
+            pg.evaluate(_JS_FRANJA, [franja_txt, franja_color])
+    except Exception as e:
+        print(f"  (aviso) anotacion de tabla omitida: {str(e)[:80]}")
     return pg
 
 
@@ -220,7 +302,7 @@ def evidencia_bd(context, titulo, sql, nota="", paso_excel=None, nombre="bd", ba
     """Consulta (solo lectura) + tabla en pantalla + captura. Devuelve las filas (sin cabecera)."""
     res = bd(sql, base=base)
     cab, filas = res[0], res[1:]
-    pg = mostrar_tabla(context, titulo, cab, filas, nota=nota, sql=sql)
+    pg = mostrar_tabla(context, titulo, cab, filas, nota=nota, sql=sql, franja_txt=f"Datos de origen en BD ({len(filas)} fila(s)): referencia contra la que se valida el reporte", franja_color=NARANJA)
     capturar_paso(pg, nombre, paso_excel=paso_excel)
     pg.close()
     return filas
@@ -246,7 +328,8 @@ def verificar_columnas(context, titulo, reporte, esperados, paso_excel=None, nom
         marcas[(i, 4)] = "ok" if ok else "error"
         if not ok:
             difs.append(f"{sum_} col {c}: esperado {esp_txt!r}, obtenido {obtenido!r}")
-    pg = mostrar_tabla(context, titulo, ["Suministro", "Col", "Esperado", "Publicado en el reporte", "Resultado", "Regla"], filas, marcas, nota=nota)
+    pg = mostrar_tabla(context, titulo, ["Suministro", "Col", "Esperado", "Publicado en el reporte", "Resultado", "Regla"], filas, marcas, nota=nota,
+                       franja_txt=f"Validacion del reporte: {len(esperados) - len(difs)} de {len(esperados)} celdas coinciden con lo esperado" + (" - HAY DIFERENCIAS (rojo)" if difs else ""), franja_color=ROJO if difs else VERDE)
     capturar_paso(pg, nombre, paso_excel=paso_excel)
     pg.close()
     return difs
@@ -262,7 +345,7 @@ def correr_anexo4(app, f, corridas, destino_dir, paso_lanzar=None, paso_esperar=
         res[c["etiqueta"]] = dict(orden=nro)
     for c in corridas:
         r = res[c["etiqueta"]]
-        o = esperar_orden(app, f, r["orden"], timeout_s=c.get("timeout_s", 900), paso_excel=paso_esperar)
+        o = esperar_orden(app, f, r["orden"], timeout_s=c.get("timeout_s", 900), paso_excel=paso_esperar, mal_esperado=bool(c.get("descargar_siempre")))
         r["estado"] = o.get("Estado")
         r["ruta"], r["reporte"] = None, None
         if r["estado"] == "BIEN" or c.get("descargar_siempre"):
@@ -334,7 +417,8 @@ def evidencia_calculo(context, nc, anho="2026", mes="06", paso_excel=None, nota=
            f"{e['n']} facturacion(es) normal(es) usadas (verde), suma activo+HP = {e['total']} -> promedio esperado {e['c17']}"
            + (f"; CORTE por cambio de tarifa base en la fila roja" if e["corte"] is not None else "")
            + f"; porcentaje esperado {e['c18']}. {nota}")
-    pg = mostrar_tabla(context, f"Historial de facturacion - suministro {nc}", cab, filas[:hasta], marcas, nota=txt, sql=sql)
+    pg = mostrar_tabla(context, f"Historial de facturacion - suministro {nc}", cab, filas[:hasta], marcas, nota=txt, sql=sql,
+                       franja_txt=f"Suministro {nc}: verde = facturaciones usadas ({e['n']}), naranja = periodo actual, rojo = corte/exclusion -> promedio esperado {e['c17']}, porcentaje {e['c18']}", franja_color=VERDE)
     capturar_paso(pg, f"historial_{nc}", paso_excel=paso_excel)
     pg.close()
     return e
@@ -351,7 +435,9 @@ def ver_log_orden(app, f, nro, paso_excel=None):
     f.get_by_text("Datos de Resultado").first.click()
     app.wait_for_timeout(3000)
     txt = f.locator("#txtLog").input_value() if f.locator("#txtLog").count() else ""
-    capturar_paso(app, f"log_orden_{nro}", paso_excel=paso_excel)
+    capturar_anotada(app, f"log_orden_{nro}", paso_excel, [
+        (f.locator("#txtLog"), f"Log de la orden {nro}", NARANJA, "arriba"),
+    ], f"Log de la orden {nro}: explica por que no se genero reporte del sector", NARANJA, frame=f)
     _boton(f, "Regresar").click()
     app.wait_for_timeout(3000)
     return txt

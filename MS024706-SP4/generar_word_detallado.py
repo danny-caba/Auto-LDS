@@ -1,0 +1,104 @@
+"""
+generar_word_detallado.py - Word de EVIDENCIA DETALLADA por caso (MS024706-SP4, Atencion Integral MAC via Genesys Demo IVR).
+
+Arma CP-0XX/CP-0XX_Evidencia-Detallada.docx desde lo que ya esta en la carpeta del caso: capturas (ya ANOTADAS en vivo por
+capturar_paso), _capturas.json (paso y estado de pantalla de cada captura) y, si existe, CPxxx/anotadas/ + hallazgo confirmado.
+No ejecuta nada contra la aplicacion ni importa CPxxx.py (su rmtree borraria la evidencia).
+Uso:  python generar_word_detallado.py [CP-001 ...]
+"""
+import json, re, sys, datetime
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_framework"))
+from word_detallado import Doc, par, run, tabla
+
+RAIZ = Path(__file__).resolve().parent
+MATRIZ = json.load(open(RAIZ / "matriz_casos.json", encoding="utf-8"))
+RFN = json.load(open(RAIZ / "rf_nombres.json", encoding="utf-8"))
+FALLIDOS = json.load(open(RAIZ / "casos_fallidos_confirmados.json", encoding="utf-8")) if (RAIZ / "casos_fallidos_confirmados.json").exists() else {}
+ETQ = {"pestana": "Pestaña", "clasificacion": "Clasificación", "tipo": "Tipo", "subtipo": "Subtipo", "descripcion": "Descripción",
+       "poste": "Poste", "reiterativo": "Reiterativo", "critico": "Caso crítico", "plantilla": "Plantilla", "telefono": "Teléfono (plantilla)",
+       "celular": "Celular (plantilla)", "dialogo": "Diálogo", "mensaje": "Mensaje en pantalla"}
+
+
+def humanizar(d):
+    t = d.replace("_", " ").strip()
+    return t[:1].upper() + t[1:]
+
+
+def armar(cp):
+    carpeta = RAIZ / cp
+    m = MATRIZ[cp]
+    fall = FALLIDOS.get(cp)
+    pngs = sorted(carpeta.glob(f"{cp}_[0-9][0-9]_*.png"))
+    assert pngs, f"{cp}: sin capturas"
+    side = json.load(open(carpeta / "_capturas.json", encoding="utf-8")) if (carpeta / "_capturas.json").exists() else {}
+    anot = sorted((carpeta / "anotadas").glob("*.png")) if (carpeta / "anotadas").exists() else []
+    pasos = {}
+    for l in m["pasos"].splitlines():
+        mm = re.match(r"^(\d+)\.\s*(.+)$", l.strip())
+        if mm:
+            pasos[int(mm.group(1))] = l.strip()
+    resultado = ("FALLIDO - hallazgo " + fall["hallazgo"], "C00000") if fall else ("OK - el comportamiento coincide con lo esperado", "1E7E34")
+    corrida = datetime.datetime.fromtimestamp(max(p.stat().st_mtime for p in pngs)).strftime("%d/%m/%Y %H:%M")
+    d = Doc()
+    d.add(par(f"{cp} - {m['name']}", "Title"))
+    d.add(par(runs=run("Evidencia detallada  |  MS024706-SP4 - Atención Integral MAC (vía Genesys Demo IVR)", i=True, color="595959")))
+    d.add(tabla([
+        ["RF / CU", f"{m['rf']} - {RFN[m['rf']]['nombre']}  /  {m['cu']}"],
+        ["Descripción", m["desc"]],
+        ["Precondición", m["precond"]],
+        ["Ambiente / usuario", "Web LDS - Pruebas  |  DCABA_DW  |  Aplicaciones > Comercial > Genesys Demo Ivr (no escribe en BD)"],
+        ["Última corrida", corrida],
+        ["Resultado", resultado],
+    ], [2200, 8000], cabecera=False))
+
+    d.add(par("1. Objetivo y datos de prueba", "Heading1"))
+    d.add(par(runs=run("Objetivo: ", b=True) + run(m["desc"])))
+    d.add(par(runs=run("Datos de prueba (matriz)", b=True), keep=True))
+    for l in m["datos"].splitlines():
+        d.add(par(runs=run(l), ind=360))
+    d.add(par(runs=run("Resultado esperado (matriz)", b=True), keep=True))
+    for l in m["esperado"].splitlines():
+        d.add(par(runs=run(l), ind=360))
+    d.add(par(runs=run("Nota: ", b=True, color="2E75B6") + run("las capturas se tomaron con anotaciones en vivo: azul = pestaña activa; verde = campos y combos del caso; naranja = poste, teléfonos y diálogos; rojo = mensajes de la aplicación; la franja inferior repite el paso de la matriz y el estado de la pantalla.", i=True, size=19)))
+
+    d.add(par("2. Evidencia paso a paso", "Heading1"))
+    ultimo, n = object(), 0
+    finales = pngs[-1]
+    for p in pngs:
+        info = side.get(p.name, {})
+        paso = info.get("paso")
+        if paso != ultimo:
+            d.add(par(pasos.get(paso, "Acceso y estado del caso") if paso is not None else "Acceso y estado del caso", "Heading2"))
+            ultimo = paso
+        n += 1
+        desc = info.get("descripcion") or p.stem.split("_", 2)[2]
+        d.add(par(runs=run(f"Captura {n}: ", b=True, color="1F4E78") + run(humanizar(desc)), keep=True))
+        est = info.get("estado") or {}
+        if est:
+            d.add(par(runs=run("Estado de la pantalla: ", b=True, color="2E75B6", size=19)
+                      + run(" | ".join(f"{ETQ.get(k, k)}: {v}" for k, v in est.items()), i=True, size=19), keep=True))
+        d.imagen(p)
+
+    if fall:
+        d.add(par("3. Hallazgo " + fall["hallazgo"] + " - capturas anotadas del defecto", "Heading1"))
+        d.add(par(runs=run("Motivo: ", b=True, color="C00000") + run(fall["motivo"])))
+        d.add(par(runs=run("Verificado: ", b=True) + run(f"{fall['fecha_verificacion']} (QA). Evidencia: {fall['evidencia']}")))
+        for p in anot:
+            d.add(par(runs=run(p.stem.replace("_", " "), b=True, color="C00000"), keep=True))
+            d.imagen(p)
+    k = "4" if fall else "3"
+    d.add(par(f"{k}. Resultado esperado y conclusión", "Heading1"))
+    for l in m["esperado"].splitlines():
+        d.add(par(runs=run(l), ind=360))
+    d.add(par(runs=run("Conclusión: ", b=True, color=("C00000" if fall else "1E7E34")) + run(
+        (f"el caso NO cumple lo esperado: ver hallazgo {fall['hallazgo']}." if fall else
+         "la pantalla se comporta como indica la matriz en todos los pasos del caso. La prueba no registra llamadas ni escribe en BD."))))
+    destino = carpeta / f"{cp}_Evidencia-Detallada.docx"
+    d.guardar(destino)
+    print(f"{destino.name}: {n} capturas" + (f" + {len(anot)} anotadas" if fall else "") + f", {destino.stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    for cp in (sys.argv[1:] or sorted(MATRIZ)):
+        armar(cp)
