@@ -19,6 +19,8 @@ function mostrarVista(nombre) {
   if (nombre === "excel") cargarProyectosEnSelect("excel-proyecto", onCambioProyectoExcel);
   if (nombre === "ejecutar") cargarProyectosEnSelect("ejecutar-proyecto", onCambioProyectoEjecutar);
   if (nombre === "reporte") cargarProyectosEnSelect("reporte-proyecto");
+  if (nombre === "traza") cargarTrazabilidad();
+  if (nombre === "cobertura") cargarCobertura();
 }
 
 document.querySelectorAll(".tab-btn").forEach((b) => {
@@ -473,3 +475,177 @@ function renderizarReporte(datos) {
 // ---------- Arranque ----------
 
 mostrarVista("nuevo");
+
+
+// ---------- Trazabilidad ----------
+
+let trazaFilas = [];
+
+function esc(t) {
+  return String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+async function cargarTrazabilidad() {
+  try {
+    trazaFilas = (await apiGet("/api/trazabilidad")).filas;
+  } catch (e) {
+    document.getElementById("traza-contenido").textContent = `Error: ${e.message}`;
+    return;
+  }
+  const selRol = document.getElementById("traza-rol");
+  const actual = selRol.value;
+  const roles = [...new Set(trazaFilas.flatMap((f) => f.roles))].sort();
+  selRol.innerHTML = `<option value="">(todos)</option>` + roles.map((r) => `<option>${esc(r)}</option>`).join("");
+  selRol.value = roles.includes(actual) ? actual : "";
+  renderTrazabilidad();
+}
+
+function trazaIncompleta(f) {
+  return !f.ventana || !f.roles.length || !f.ventanas_asociadas.length;
+}
+
+function renderTrazabilidad() {
+  const texto = document.getElementById("traza-texto").value.trim().toLowerCase();
+  const rol = document.getElementById("traza-rol").value;
+  const soloInc = document.getElementById("traza-solo-incompletos").checked;
+  const modo = document.getElementById("traza-modo").value;
+  const filas = trazaFilas.filter((f) => {
+    if (rol && !f.roles.includes(rol)) return false;
+    if (soloInc && !trazaIncompleta(f)) return false;
+    if (!texto) return true;
+    const hay = [f.proyecto, f.rf, f.rf_nombre, f.ventana, ...f.ventanas_asociadas, ...f.roles].join(" ").toLowerCase();
+    return hay.includes(texto);
+  });
+  const sinVentana = trazaFilas.filter((f) => !f.ventana).length;
+  const sinRol = trazaFilas.filter((f) => !f.roles.length).length;
+  const sinAsoc = trazaFilas.filter((f) => !f.ventanas_asociadas.length).length;
+  document.getElementById("traza-resumen").textContent =
+    `${filas.length} de ${trazaFilas.length} filas — sin ventana: ${sinVentana}, sin rol: ${sinRol}, sin ventana asociada: ${sinAsoc}`;
+  document.getElementById("traza-contenido").innerHTML = modo === "rol" ? tablaPorRol(filas) : modo === "ventana" ? tablaPorVentana(filas) : tablaPorProyecto(filas);
+  document.querySelectorAll(".traza-editar").forEach((b) => b.addEventListener("click", () => editarTraza(b.dataset.i)));
+}
+
+function celdaLista(items, vacio) {
+  return items.length ? items.map((x) => `<span class="chip">${esc(x)}</span>`).join(" ") : `<span class="vacio">${vacio}</span>`;
+}
+
+function tablaPorProyecto(filas) {
+  const filasHtml = filas.map((f) => {
+    const i = trazaFilas.indexOf(f);
+    const origen = f.ventana_origen === "sin_detectar" ? "" : ` <small class="vacio">(${esc(f.ventana_origen)})</small>`;
+    return `<tr>
+      <td>${esc(f.proyecto)}</td>
+      <td>${esc(f.rf)}${f.rf_nombre ? `<br><small>${esc(f.rf_nombre)}</small>` : ""}</td>
+      <td>${f.ventana ? esc(f.ventana) + origen : '<span class="vacio">sin detectar</span>'}</td>
+      <td>${celdaLista(f.ventanas_asociadas, "pendiente de completar")}</td>
+      <td>${celdaLista(f.roles, "sin rol en la matriz")}</td>
+      <td>${f.cps}</td>
+      <td><button type="button" class="traza-editar" data-i="${i}">Editar</button></td>
+    </tr>`;
+  }).join("");
+  return `<table class="tabla"><thead><tr><th>Proyecto</th><th>RF</th><th>Ventana</th><th>Ventana asociada</th><th>Rol</th><th>CP</th><th></th></tr></thead><tbody>${filasHtml}</tbody></table>`;
+}
+
+function tablaPorVentana(filas) {
+  const grupos = {};
+  for (const f of filas) {
+    (grupos[f.ventana || "(sin detectar)"] = grupos[f.ventana || "(sin detectar)"] || []).push(f);
+  }
+  const html = Object.keys(grupos).sort().map((v) => {
+    const items = grupos[v];
+    const asoc = [...new Set(items.flatMap((f) => f.ventanas_asociadas))];
+    const roles = [...new Set(items.flatMap((f) => f.roles))].sort();
+    const usos = [...new Set(items.map((f) => `${f.proyecto} (${f.rf})`))];
+    const i = trazaFilas.indexOf(items[0]);
+    return `<tr><td><strong>${esc(v)}</strong></td><td>${celdaLista(asoc, "pendiente de completar")}</td><td>${celdaLista(roles, "sin rol en la matriz")}</td><td>${celdaLista(usos, "—")}</td><td><button type="button" class="traza-editar" data-i="${i}" title="Edita el primer proyecto/RF del grupo">Editar</button></td></tr>`;
+  }).join("");
+  return `<table class="tabla"><thead><tr><th>Ventana</th><th>Ventana asociada</th><th>Rol</th><th>Proyecto (RF)</th><th></th></tr></thead><tbody>${html}</tbody></table>`;
+}
+
+function tablaPorRol(filas) {
+  const porRol = {};
+  for (const f of filas) {
+    for (const r of f.roles.length ? f.roles : ["(sin rol)"]) {
+      (porRol[r] = porRol[r] || []).push(f);
+    }
+  }
+  const html = Object.keys(porRol).sort().map((r) => {
+    const items = porRol[r];
+    const ventanas = [...new Set(items.flatMap((f) => [f.ventana, ...f.ventanas_asociadas]).filter(Boolean))];
+    const proyectos = [...new Set(items.map((f) => `${f.proyecto} (${f.rf})`))];
+    return `<tr><td><strong>${esc(r)}</strong></td><td>${celdaLista(ventanas, "—")}</td><td>${celdaLista(proyectos, "—")}</td></tr>`;
+  }).join("");
+  return `<table class="tabla"><thead><tr><th>Rol</th><th>Ventanas (y asociadas)</th><th>Proyecto (RF)</th></tr></thead><tbody>${html}</tbody></table>`;
+}
+
+function editarTraza(i) {
+  const f = trazaFilas[i];
+  const ventana = prompt(`Ventana principal de ${f.proyecto} ${f.rf} (vacío = usar la detectada):`, f.ventana_origen === "manual" ? f.ventana : "");
+  if (ventana === null) return;
+  const asoc = prompt("Ventanas asociadas (separadas por ';'):", f.ventanas_asociadas.join("; "));
+  if (asoc === null) return;
+  const roles = prompt("Roles EXTRA a sumar a los detectados (separados por ';'):", "");
+  if (roles === null) return;
+  apiPost("/api/trazabilidad/manual", {
+    proyecto: f.proyecto, rf: f.rf, ventana,
+    ventanas_asociadas: asoc.split(";"), roles: roles.split(";"),
+  }).then(cargarTrazabilidad).catch((e) => alert(e.message));
+}
+
+["traza-texto", "traza-rol", "traza-solo-incompletos", "traza-modo"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", renderTrazabilidad);
+});
+
+
+// ---------- Cobertura de pantallas ----------
+
+let cobDatos = null;
+
+async function cargarCobertura() {
+  try {
+    cobDatos = await apiGet("/api/cobertura");
+  } catch (e) {
+    document.getElementById("cob-contenido").textContent = `Error: ${e.message}`;
+    return;
+  }
+  const r = cobDatos.resumen;
+  document.getElementById("cob-cuentas").textContent = cobDatos.cuentas.length
+    ? "Menú volcado de: " + cobDatos.cuentas.map((c) => `${c.cuenta} (${c.total} pantallas, ${c.fecha})`).join("; ")
+    : "No hay menú volcado todavía: correr _framework/volcar_menu_real.py";
+  const pct = (n) => (r.total ? Math.round((100 * n) / r.total) : 0);
+  document.getElementById("cob-barra").innerHTML =
+    `<span class="b-ok" style="width:${pct(r.cubierta)}%">${r.cubierta} cubiertas (${pct(r.cubierta)}%)</span>` +
+    `<span class="b-pos" style="width:${pct(r.posible)}%"></span>` +
+    `<span class="b-no" style="width:${pct(r.sin_probar)}%">${r.sin_probar} sin probar</span>`;
+  const sel = document.getElementById("cob-nivel");
+  const actual = sel.value;
+  const niveles = [...new Set(cobDatos.filas.map((f) => f.primer_nivel))].sort();
+  sel.innerHTML = `<option value="">(todos)</option>` + niveles.map((n) => `<option>${esc(n)}</option>`).join("");
+  sel.value = niveles.includes(actual) ? actual : "";
+  renderCobertura();
+}
+
+function renderCobertura() {
+  if (!cobDatos) return;
+  const texto = document.getElementById("cob-texto").value.trim().toLowerCase();
+  const nivel = document.getElementById("cob-nivel").value;
+  const estado = document.getElementById("cob-estado").value;
+  const filas = cobDatos.filas.filter((f) =>
+    (!nivel || f.primer_nivel === nivel) && (!estado || f.estado === estado) &&
+    (!texto || f.ruta.toLowerCase().includes(texto)));
+  document.getElementById("cob-resumen").textContent = `${filas.length} de ${cobDatos.filas.length} pantallas`;
+  const etq = { cubierta: "Cubierta", posible: "Posible", sin_probar: "Sin probar" };
+  document.getElementById("cob-contenido").innerHTML =
+    `<table class="tabla"><thead><tr><th>Ruta de menú</th><th>Estado</th><th>Proyecto (RF)</th></tr></thead><tbody>` +
+    filas.map((f) => `<tr><td>${esc(f.ruta)}</td><td><span class="est est-${f.estado}">${etq[f.estado]}</span></td><td>${celdaLista(f.proyectos, "—")}</td></tr>`).join("") +
+    `</tbody></table>`;
+  const h = cobDatos.huerfanas;
+  document.getElementById("cob-huerfanas").innerHTML = h.length
+    ? `<h3>En el Excel pero no en el menú volcado (${h.length})</h3><p class="nota">La cuenta usada no las ve o se renombraron.</p>` +
+      `<ul>${h.map((x) => `<li>${esc(x.primer_nivel)} &gt; ${esc(x.pantalla)} — ${esc(x.proyecto)} ${esc(x.rf)}</li>`).join("")}</ul>`
+    : "";
+}
+
+["cob-texto", "cob-nivel", "cob-estado"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", renderCobertura);
+});

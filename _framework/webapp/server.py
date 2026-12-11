@@ -31,6 +31,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import estado  # noqa: E402
 import multipart  # noqa: E402
 import procesos  # noqa: E402
+import cobertura  # noqa: E402
+import trazabilidad  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent.parent  # C:\AUTOMATIZACION_LDS
 WEBAPP_DIR = Path(__file__).resolve().parent
@@ -116,6 +118,12 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if ruta == "/api/proyectos":
                 self._get_proyectos()
+                return
+            if ruta == "/api/cobertura":
+                self._json(cobertura.construir())
+                return
+            if ruta == "/api/trazabilidad":
+                self._json(trazabilidad.construir())
                 return
             m = re.match(r"^/api/estado/([^/]+)$", ruta)
             if m:
@@ -239,6 +247,9 @@ class Handler(BaseHTTPRequestHandler):
             if ruta == "/api/proyectos/analizar":
                 self._post_analizar()
                 return
+            if ruta == "/api/trazabilidad/manual":
+                self._post_trazabilidad_manual()
+                return
             m = re.match(r"^/api/ejecutar/([^/]+)$", ruta)
             if m:
                 self._post_ejecutar(unquote(m.group(1)))
@@ -348,6 +359,30 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         self._json({"proyecto": proyecto, "fase": "explorando"}, 202)
+
+    def _post_trazabilidad_manual(self):
+        try:
+            datos = json.loads(self._leer_cuerpo() or b"{}")
+        except json.JSONDecodeError:
+            self._error_json(400, "Cuerpo JSON invalido")
+            return
+        proyecto = str(datos.get("proyecto", "")).strip()
+        rf = str(datos.get("rf", "")).strip()
+        try:
+            _validar_proyecto(proyecto)
+        except ValueError as e:
+            self._error_json(400, str(e))
+            return
+        if not rf:
+            self._error_json(400, "Falta el RF")
+            return
+        trazabilidad.guardar_manual(
+            proyecto, rf,
+            str(datos.get("ventana", "")),
+            [str(x) for x in datos.get("ventanas_asociadas", [])],
+            [str(x) for x in datos.get("roles", [])],
+        )
+        self._json({"ok": True})
 
     def _post_ejecutar(self, proyecto: str):
         try:

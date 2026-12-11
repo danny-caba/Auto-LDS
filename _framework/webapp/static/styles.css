@@ -140,3 +140,19 @@ tr.rf-header td { background: var(--gris); font-weight: bold; }
 
 .evidencia-si { text-align: center; font-weight: bold; color: var(--verde-txt); }
 .evidencia-falta { background: var(--amarillo); color: var(--amarillo-txt); font-weight: bold; text-align: center; }
+
+/* Trazabilidad */
+.traza-filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 8px; }
+.tabla { border-collapse: collapse; width: 100%; font-size: 13px; }
+.tabla th, .tabla td { border: 1px solid #ccd; padding: 4px 8px; text-align: left; vertical-align: top; }
+.tabla th { background: #eef; position: sticky; top: 0; }
+.chip { display: inline-block; background: #e3ecf7; border-radius: 10px; padding: 1px 8px; margin: 1px 2px; font-size: 12px; }
+.vacio { color: #999; font-style: italic; }
+.nota { color: #556; font-size: 13px; }
+
+/* Cobertura */
+.cob-barra { display: flex; height: 24px; margin: 8px 0; border-radius: 4px; overflow: hidden; background: #eee; font-size: 12px; line-height: 24px; color: #fff; }
+.cob-barra span { overflow: hidden; white-space: nowrap; padding-left: 6px; }
+.b-ok { background: #2e8b57; } .b-pos { background: #e0a030; } .b-no { background: #b0b4bc; color: #223; }
+.est { padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+.est-cubierta { background: #d7f0e0; } .est-posible { background: #fbe9c4; } .est-sin_probar { background: #e6e8ec; }

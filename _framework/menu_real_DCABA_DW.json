@@ -1,0 +1,1896 @@
+{
+ "cuenta": "DCABA_DW",
+ "fecha": "2026-12-07 10:49",
+ "total_pantallas": 401,
+ "arbol": [
+  {
+   "nombre": "Aplicaciones",
+   "hijos": [
+    {
+     "nombre": "Tecnico",
+     "hijos": [
+      {
+       "nombre": "Calidad De Alumbrado Público",
+       "hijos": [
+        {
+         "nombre": "Reporte Sed Con Ap Encendido De Día",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Gestión De Solicitudes Comerciales Y Técnicas",
+       "hijos": [
+        {
+         "nombre": "Medidores",
+         "hijos": [
+          {
+           "nombre": "Equivalencia Asesor Supervisor",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Atenciones Telefónicas",
+         "hijos": [
+          {
+           "nombre": "Listado Atenciones",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor Relación Contacto",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mant. Estados/Motivos Seguimiento",
+           "pantalla": true
+          },
+          {
+           "nombre": "Personas",
+           "pantalla": true
+          },
+          {
+           "nombre": "Registro De Atención",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Gestión De Interrupciones",
+       "hijos": [
+        {
+         "nombre": "Sgi",
+         "hijos": [
+          {
+           "nombre": "Siproman Reportes",
+           "pantalla": true
+          },
+          {
+           "nombre": "Siproman Mant. Parametros",
+           "pantalla": true
+          },
+          {
+           "nombre": "Siproman Gantt",
+           "pantalla": true
+          },
+          {
+           "nombre": "Siproman Mant. Fechas",
+           "pantalla": true
+          },
+          {
+           "nombre": "Siproman Dashboard",
+           "pantalla": true
+          },
+          {
+           "nombre": "Siproman Calendario",
+           "pantalla": true
+          },
+          {
+           "nombre": "Siproman Distribucion",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta De Interrupciones Eléctricas De Baja Tensión",
+           "pantalla": true
+          },
+          {
+           "nombre": "Notificación De Cortes Programados",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Mantenedor Para Tipos De Trabajo",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Proyectos Y Obras",
+       "hijos": [
+        {
+         "nombre": "Proyectos De Transmisión",
+         "hijos": [
+          {
+           "nombre": "Registro De Protocolos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Control De Protocolos",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Administracion De Almacen",
+         "hijos": [
+          {
+           "nombre": "Administracion De Almacen",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Proyectos De Distribución",
+         "hijos": [
+          {
+           "nombre": "Supervisión Sumt",
+           "pantalla": true
+          },
+          {
+           "nombre": "Referencia Clientes Lectura",
+           "pantalla": true
+          },
+          {
+           "nombre": "Devolución De Sst",
+           "pantalla": true
+          },
+          {
+           "nombre": "Evaluación Presupuestos Automáticos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Paralización De Sst",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Cuadrillas",
+           "pantalla": true
+          },
+          {
+           "nombre": "Vale De Recupero",
+           "pantalla": true
+          },
+          {
+           "nombre": "Aprobación De Modificación De Proyectado De Sst Desde Campo",
+           "pantalla": true
+          },
+          {
+           "nombre": "Liquidación De Sst",
+           "pantalla": true
+          },
+          {
+           "nombre": "Envío De Sst A Ts",
+           "pantalla": true
+          },
+          {
+           "nombre": "Correción De Fechas De Solicitudes",
+           "pantalla": true
+          },
+          {
+           "nombre": "Documentos De Sst",
+           "pantalla": true
+          },
+          {
+           "nombre": "Acta De Recepción De Sst",
+           "pantalla": true
+          },
+          {
+           "nombre": "Planificación De Obra",
+           "pantalla": true
+          },
+          {
+           "nombre": "Proceso Aprobacion Y Courier Masivo",
+           "pantalla": true
+          },
+          {
+           "nombre": "Facturación Tecsur",
+           "pantalla": true
+          },
+          {
+           "nombre": "Registro Solicitudes",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Bloqueo De Reconexion",
+       "pantalla": true
+      }
+     ]
+    },
+    {
+     "nombre": "Administrativo",
+     "hijos": [
+      {
+       "nombre": "Gestión De Presupuestos",
+       "hijos": [
+        {
+         "nombre": "Mantenedor De Dimensiones Sap",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Control De Documentos",
+       "hijos": [
+        {
+         "nombre": "Administrador",
+         "pantalla": true
+        },
+        {
+         "nombre": "Consulta De Documentos",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Adquisiciones",
+       "hijos": [
+        {
+         "nombre": "Actividades Previas A La Compra",
+         "pantalla": true
+        },
+        {
+         "nombre": "Actividades Previas A La Compra Del Sgca",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Acciones",
+       "hijos": [
+        {
+         "nombre": "Simulación De Maxímetros",
+         "pantalla": true
+        },
+        {
+         "nombre": "Consulta De Pago De Dividendos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Accionistas",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Recursos Físicos",
+       "hijos": [
+        {
+         "nombre": "Gestión De Stocks",
+         "hijos": [
+          {
+           "nombre": "Mantenimiento De Necesidades",
+           "pantalla": true
+          },
+          {
+           "nombre": "Pedidos De Compra",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Proveedores",
+       "hijos": [
+        {
+         "nombre": "Consulta De Documentos Por Pagar",
+         "pantalla": true
+        },
+        {
+         "nombre": "Digitación De Documentos Por Pagar",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Recursos Humanos",
+       "hijos": [
+        {
+         "nombre": "Personal",
+         "hijos": [
+          {
+           "nombre": "Transf. Tiempos Informados",
+           "pantalla": true
+          },
+          {
+           "nombre": "Apr. Tiempos Informados",
+           "pantalla": true
+          },
+          {
+           "nombre": "Dig. Tiempos Informados",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Tesorería",
+       "hijos": [
+        {
+         "nombre": "Vales Y Provisionales",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Transportes",
+       "hijos": [
+        {
+         "nombre": "Planillas De Transportes",
+         "hijos": [
+          {
+           "nombre": "Autorizador Comprobantes Transporte",
+           "pantalla": true
+          },
+          {
+           "nombre": "Digitación De Solicitudes De Pool",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Libro De Ventas",
+       "hijos": [
+        {
+         "nombre": "Ventas Manuales",
+         "hijos": [
+          {
+           "nombre": "Emisión Documentos Venta",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta Registro De Ventas",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor Productos",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Contabilidad",
+       "hijos": [
+        {
+         "nombre": "Oficialización De Comp. Contables",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Consulta De Cobranza Externa",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Sellos",
+       "pantalla": true
+      }
+     ]
+    },
+    {
+     "nombre": "Interno",
+     "hijos": [
+      {
+       "nombre": "Plataforma Web",
+       "hijos": [
+        {
+         "nombre": "Administración",
+         "hijos": [
+          {
+           "nombre": "Explotación Odt",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Gestión De Seguridad Xnear",
+       "hijos": [
+        {
+         "nombre": "Anulación De Clientes A Corte",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Actualización De Agenda De Facturación",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De La Configuración De Envío De E-Mails",
+       "pantalla": true
+      },
+      {
+       "nombre": "Administración De Cuadrillas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Administración De Contrastes Y Semestres",
+       "pantalla": true
+      },
+      {
+       "nombre": "Administración De Contratistas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenedor De Presupuesto De Ventas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Oficinas De La Cia",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenedor De Tablas Del Sistema Comercial",
+       "pantalla": true
+      },
+      {
+       "nombre": "Aplicación Web Mantenimiento De Tablas Por Sucursal",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenedor De Agenda",
+       "pantalla": true
+      },
+      {
+       "nombre": "Verificación De Lecturas De Reprogramación",
+       "pantalla": true
+      },
+      {
+       "nombre": "Asignación De Libros A Contratistas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Aplicación Web Mantenimiento De Centro De Servicio",
+       "pantalla": true
+      },
+      {
+       "nombre": "Corrección De Lecturas Maxímetros",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización Del Sistema Pac",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta Corrección Lecturas Maxímetros",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cargos De Reposición De Conexión",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Formas De Medida",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Tasas De Interés",
+       "pantalla": true
+      },
+      {
+       "nombre": "Relación Sucursal - Sector - Zona",
+       "pantalla": true
+      },
+      {
+       "nombre": "Aplicación Web Mantenimiento De Sucursales",
+       "pantalla": true
+      },
+      {
+       "nombre": "Relación Sucursal - Área",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Precios",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Agenda De Pagos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Listado De Tasas De Interés",
+       "pantalla": true
+      },
+      {
+       "nombre": "Listado De Tablas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Listado De Precios De Cargo",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Impuestos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Documentos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Corrección De Lecturas Ordinarias",
+       "pantalla": true
+      },
+      {
+       "nombre": "Corrección De Demandas Leídas Históricas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Conceptos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Agenda De Facturación",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Claves De Tarifas",
+       "pantalla": true
+      }
+     ]
+    },
+    {
+     "nombre": "Comercial",
+     "hijos": [
+      {
+       "nombre": "Intranet Comercial",
+       "hijos": [
+        {
+         "nombre": "Calendario Facturación",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Date Warehouse Comercial",
+       "hijos": [
+        {
+         "nombre": "Mantenedor De Datos De Ventas De Cuadro Producto",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Conceptos De Dashsboard De Cuadro Producto",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Oficina Virtual",
+       "hijos": [
+        {
+         "nombre": "Notificaciones Oficina Virtual",
+         "pantalla": true
+        },
+        {
+         "nombre": "Gestión Lecturas",
+         "pantalla": true
+        },
+        {
+         "nombre": "Administrador De Bloqueos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Administración De Cuentas",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Gestión De Saldos",
+       "hijos": [
+        {
+         "nombre": "Consulta De Saldo Del Clientes Libres",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Clientes Libres",
+       "hijos": [
+        {
+         "nombre": "Clientes Libres",
+         "hijos": [
+          {
+           "nombre": "Creación Suministro Inland",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Precio Coeficientes",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Factor Pérdida",
+           "pantalla": true
+          },
+          {
+           "nombre": "Emisión De Facturas Emidoc De Clientes Libres",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Mantenedor De Alícuotas De Alumbrado Público",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Reclamos Comerciales",
+       "hijos": [
+        {
+         "nombre": "Declaración De Improcedencia",
+         "pantalla": true
+        },
+        {
+         "nombre": "Consulta De Reclamos Suspendidos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Suspensión Cargo Y Reactivación De Reclamos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenimiento Del Catálogo De Proceso De Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Rubros",
+         "pantalla": true
+        },
+        {
+         "nombre": "Estadística Mensual De Reclamos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Asociación De Rubros Con Tipos Y Subtipos De Llamada",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Formas Y Tipos De Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Registro Y Anulación De Contraste De Medidor",
+         "pantalla": true
+        },
+        {
+         "nombre": "Resumen De Reclamos E Impugnaciones",
+         "pantalla": true
+        },
+        {
+         "nombre": "Reporte De Reclamos E Impugnaciones",
+         "pantalla": true
+        },
+        {
+         "nombre": "Bandeja De Evaluación Y Atención De Reclamos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Consulta De Datos Del Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Actualización De Datos Del Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Devolución De Reclamo A Instancia Anterior",
+         "pantalla": true
+        },
+        {
+         "nombre": "Consulta De Reclamos No Citados A Audiencia",
+         "pantalla": true
+        },
+        {
+         "nombre": "Consulta De Citación Pendiente De Cargo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Cargo De Notificacion De Admisibilidad",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mis Reclamos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor Gestión Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Acuerdos Del Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Resolución Del Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Gestión De Quejas",
+         "pantalla": true
+        },
+        {
+         "nombre": "Gestión De Reclamos Comerciales",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor Meses Covid",
+         "pantalla": true
+        },
+        {
+         "nombre": "Registro Reclamo Comercial Por Directiva",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Estación Por Tipo De Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Estaciones",
+         "pantalla": true
+        },
+        {
+         "nombre": "Generación De Resoluciones De Inadmisibilidad",
+         "pantalla": true
+        },
+        {
+         "nombre": "Búsqueda De Reclamos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Consulta Detalle Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Atención Rápida - Conciliación De Tres Dias",
+         "pantalla": true
+        },
+        {
+         "nombre": "Cargo De La Resolución De Inadmisibilidad",
+         "pantalla": true
+        },
+        {
+         "nombre": "Cargo De La Citación De Audiencia",
+         "pantalla": true
+        },
+        {
+         "nombre": "Asignacion De Reclamos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Cargo De Recepcion Osinerg",
+         "pantalla": true
+        },
+        {
+         "nombre": "Reasignación De Reclamos",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Usuarios",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Tipos De Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Ruta De Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Equipo Por Estación",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Requisitos Por Tipo De Reclamo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Registro Reclamos Comerciales",
+         "pantalla": true
+        },
+        {
+         "nombre": "Consulta De Notificación Pendiente De Cargo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Generacion De Notificaciones De Admisibilidad",
+         "pantalla": true
+        },
+        {
+         "nombre": "Agenda De Audiencias Y Emision De Citaciones",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Incorporación Y Modificación De Clientes",
+       "hijos": [
+        {
+         "nombre": "Gestión De Datos De Clientes",
+         "hijos": [
+          {
+           "nombre": "Mantenedor De Textos De Omisión Comercial",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Suministros Provisionales",
+           "pantalla": true
+          },
+          {
+           "nombre": "Administrador De Solicitudes",
+           "pantalla": true
+          },
+          {
+           "nombre": "Modificación De Tipo Caja De Medición",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Gestión De Retiros Y Castigos",
+         "hijos": [
+          {
+           "nombre": "Filtros De Retiro",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Activación De Clientes",
+         "hijos": [
+          {
+           "nombre": "Liquidación De Conexiones Beneficiarios Fise",
+           "pantalla": true
+          },
+          {
+           "nombre": "Instalacion De Equipos De Medida Indirecta",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta De Modificación De Solicitudes",
+           "pantalla": true
+          },
+          {
+           "nombre": "Listado De Órdenes",
+           "pantalla": true
+          },
+          {
+           "nombre": "Modificación De Datos De Activación Comercial",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Motivos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Tarifas Asociadas A Sectores",
+           "pantalla": true
+          },
+          {
+           "nombre": "Finalización De Puser",
+           "pantalla": true
+          },
+          {
+           "nombre": "Activación Comercial",
+           "pantalla": true
+          },
+          {
+           "nombre": "Pagos A Cuenta De Clientes Nuevos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Instalacion De Equipos De Medida Indirecta",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Cortes Y Reposición Del Servicio",
+       "hijos": [
+        {
+         "nombre": "Dashboard De Cortes Y Reconexiones",
+         "pantalla": true
+        },
+        {
+         "nombre": "Envíos Por Operador",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Situación Encontrada",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Acciones De Reconexiones",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenedor De Acciones De Cortes",
+         "pantalla": true
+        },
+        {
+         "nombre": "Seguimiento De Cortes Y Reconexiones",
+         "pantalla": true
+        },
+        {
+         "nombre": "Cortes Y Reconexiones De Clientes",
+         "pantalla": true
+        },
+        {
+         "nombre": "Solicitudes De Modificación De Corte Y Rcnx",
+         "pantalla": true
+        },
+        {
+         "nombre": "Cortes Y Reconexiones",
+         "pantalla": true
+        },
+        {
+         "nombre": "Gestión De Cortes No Efectuados Por Oposición",
+         "pantalla": true
+        },
+        {
+         "nombre": "Emisión De Órdenes Especiales De Corte",
+         "pantalla": true
+        },
+        {
+         "nombre": "Solicitud De Orden Especial De Reconexión",
+         "pantalla": true
+        },
+        {
+         "nombre": "Emisión De Órdenes Especiales De Reconexión",
+         "pantalla": true
+        },
+        {
+         "nombre": "Solicitud De Orden Especial De Corte",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Facturación",
+       "hijos": [
+        {
+         "nombre": "Facturación",
+         "hijos": [
+          {
+           "nombre": "Reporte De Solicitudes De Inspecciones",
+           "pantalla": true
+          },
+          {
+           "nombre": "Envío De Solicitudes De Inspecciones",
+           "pantalla": true
+          },
+          {
+           "nombre": "Ingreso De Solicitudes De Inspecciones",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Clientes Críticos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Liquidación De Promedios Fuera De Proceso De Facturación",
+           "pantalla": true
+          },
+          {
+           "nombre": "Resumen De Repartos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Seguimiento Operadores Reparto",
+           "pantalla": true
+          },
+          {
+           "nombre": "Administrador De Repartos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Gestión Facturación",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Contratistas",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Factor Fose",
+           "pantalla": true
+          },
+          {
+           "nombre": "Provisión De Fose",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Gestión De Lecturas",
+         "hijos": [
+          {
+           "nombre": "Plantilla De Asignación De Reparto",
+           "pantalla": true
+          },
+          {
+           "nombre": "Análisis De Lecturas Y Consumos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Criterios De Validación Lecturas Remotas",
+           "pantalla": true
+          },
+          {
+           "nombre": "Gestión De Anomalías",
+           "pantalla": true
+          },
+          {
+           "nombre": "Reporte De Lecturas",
+           "pantalla": true
+          },
+          {
+           "nombre": "Simulación De Maxímetros",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Refacturación",
+         "hijos": [
+          {
+           "nombre": "Ingreso De Refacturaciones Masivas De Clientes Libres",
+           "pantalla": true
+          },
+          {
+           "nombre": "Parámetros De Refacturaciones Automáticas",
+           "pantalla": true
+          },
+          {
+           "nombre": "Ingreso De Débitos Varios Individuales",
+           "pantalla": true
+          },
+          {
+           "nombre": "Informe De Débitos Varios",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta De Refacturaciones Procesadas",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenimiento De Tablas De Códigos De Refacturación",
+           "pantalla": true
+          },
+          {
+           "nombre": "Arreglos De Facturado",
+           "pantalla": true
+          },
+          {
+           "nombre": "Informe De Refacturaciones",
+           "pantalla": true
+          },
+          {
+           "nombre": "Traslados De Capital - Órdenes De Refacturación",
+           "pantalla": true
+          },
+          {
+           "nombre": "Informe De Refacturaciones A Ingresar",
+           "pantalla": true
+          },
+          {
+           "nombre": "Ingreso De Débitos Varios",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Configuración De Boletero Postal",
+         "pantalla": true
+        },
+        {
+         "nombre": "Serie De Recibo",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mensajes De Recibo De Clientes Ordinarios",
+         "pantalla": true
+        },
+        {
+         "nombre": "Ítems De Recibo",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Recaudación",
+       "hijos": [
+        {
+         "nombre": "Recaudación Externa",
+         "hijos": [
+          {
+           "nombre": "Simulación De Pagos Ws",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta De Pagos Presupuesto Ws",
+           "pantalla": true
+          },
+          {
+           "nombre": "Reporte De Pagos Con Tarjeta",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta De Pagos Ws",
+           "pantalla": true
+          },
+          {
+           "nombre": "Afiliación Individual De Clientes",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Facilidades De Pagos",
+         "hijos": [
+          {
+           "nombre": "Modificacion De Cantidad De Convenios Por Cliente",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Gastos Administrativos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Estadísticas De Convenios",
+           "pantalla": true
+          },
+          {
+           "nombre": "Atributos De Funcionario - Reclamo",
+           "pantalla": true
+          },
+          {
+           "nombre": "Atributos De Funcionario - Refacturaciones",
+           "pantalla": true
+          },
+          {
+           "nombre": "Mantenedor De Facilidades Por No Deuda",
+           "pantalla": true
+          },
+          {
+           "nombre": "Ingreso De Cnr Por Deuda De Servicios",
+           "pantalla": true
+          },
+          {
+           "nombre": "Actualizacion De Parametros De Convenios",
+           "pantalla": true
+          },
+          {
+           "nombre": "Actualizacion De Opciones De Convenio Por Deuda De Energía",
+           "pantalla": true
+          },
+          {
+           "nombre": "Ingreso De Convenios De Pago Por Trasacción Estrajudicial",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Pagos Centrales",
+         "hijos": [
+          {
+           "nombre": "Liquidación Del Igv",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta De Pagos Del Clientes Libres",
+           "pantalla": true
+          },
+          {
+           "nombre": "Recaudación - Refacturaciones Emidoc",
+           "pantalla": true
+          },
+          {
+           "nombre": "Validación De Pagos",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta De Pagos Ingresados Del Dia",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta De Pagos Anulados Del Día",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta De Lotes Trasmitidos",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Administrador",
+       "hijos": [
+        {
+         "nombre": "Contabilización Por Sap",
+         "pantalla": true
+        },
+        {
+         "nombre": "Mantenimiento De Datos Generales",
+         "pantalla": true
+        },
+        {
+         "nombre": "Actualización De Cajeros",
+         "pantalla": true
+        }
+       ]
+      },
+      {
+       "nombre": "Atención Integral Al Cliente",
+       "hijos": [
+        {
+         "nombre": "Atención Web",
+         "hijos": [
+          {
+           "nombre": "Cobranza Externa",
+           "pantalla": true
+          },
+          {
+           "nombre": "Gestión De Mantenador De Clases",
+           "pantalla": true
+          },
+          {
+           "nombre": "Gestión De Relación De Actividad Por División",
+           "pantalla": true
+          },
+          {
+           "nombre": "Gestión De Relación De Actividad Por Clase Y Categoría",
+           "pantalla": true
+          },
+          {
+           "nombre": "Consulta Clientes Resumen",
+           "pantalla": true
+          }
+         ]
+        },
+        {
+         "nombre": "Consulta De Clientes",
+         "hijos": [
+          {
+           "nombre": "Atención Integral",
+           "pantalla": true
+          },
+          {
+           "nombre": "Preparación De Parámetros Para Extractores De Clientes",
+           "pantalla": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nombre": "Mantenedor De Calificaciones De Conexión",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actividades De Reposición Por Antigüedad Vs. Correctivos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenedor De Macroactividades",
+       "pantalla": true
+      },
+      {
+       "nombre": "Genesys Demo Ivr",
+       "pantalla": true
+      },
+      {
+       "nombre": "Atención Integral Mac",
+       "pantalla": true
+      },
+      {
+       "nombre": "Administrador De Solicitudes De Trabajo",
+       "pantalla": true
+      },
+      {
+       "nombre": "Registro Y Mantenimiento De Deudores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cliente Web - Cargo Osinerg",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cliente Web Mantenedor Gestion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cliente Web Mantenedor Gestion Reclamo",
+       "pantalla": true
+      },
+      {
+       "nombre": "Resumen De Pedidos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Listado Pedidos Importantes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Asignacion De Usuarios",
+       "pantalla": true
+      },
+      {
+       "nombre": "Seguimiento De Clientes Mt",
+       "pantalla": true
+      },
+      {
+       "nombre": "Atenciones A Clientes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Atenciones Comerciales",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenedor De Cuentas Corporativas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Generacion De Folios De Supervision Y Calificacion De Contrastes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Registro De Documentos En Alchemy De Cargos De Aviso De Contraste",
+       "pantalla": true
+      },
+      {
+       "nombre": "Base Semestral De Medidores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenedor De Actividades",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Distritos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Antiguedad De Saldo",
+       "pantalla": true
+      },
+      {
+       "nombre": "Afiliaciones Por Promotores Especiales",
+       "pantalla": true
+      },
+      {
+       "nombre": "Niveles De Promotor",
+       "pantalla": true
+      },
+      {
+       "nombre": "Promocion De Afiliados",
+       "pantalla": true
+      },
+      {
+       "nombre": "Administración De Tipos De Cambio",
+       "pantalla": true
+      },
+      {
+       "nombre": "Administración De Planes De Encargo",
+       "pantalla": true
+      },
+      {
+       "nombre": "Correo De Contacto Del Cliente",
+       "pantalla": true
+      },
+      {
+       "nombre": "Estado Cnr Del Cliente",
+       "pantalla": true
+      },
+      {
+       "nombre": "Listados De Clientes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Proyectos De Encargos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Datos De Facturacion Y Tarifa (Reducido)",
+       "pantalla": true
+      },
+      {
+       "nombre": "Ingreso De Accion Realizada Para Ordenes De Reposicion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Ingreso De Accion Realizada - Ordenes Especiales De Corte",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Clientes Asociados A Una S.S.",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Potencia Conectada",
+       "pantalla": true
+      },
+      {
+       "nombre": "Instalacion Interactiva De Sellos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Tablas Generales",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Acciones En Reposición",
+       "pantalla": true
+      },
+      {
+       "nombre": "Listados De Facilidades De Pago Por Deuda De Energía",
+       "pantalla": true
+      },
+      {
+       "nombre": "Aplicación Web Parámetros De Instalación",
+       "pantalla": true
+      },
+      {
+       "nombre": "Aplicación Web Catastro De Inspector / Instalador / Cortador",
+       "pantalla": true
+      },
+      {
+       "nombre": "Reingreso De Medidores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Modificaciones Y Refacturaciones",
+       "pantalla": true
+      },
+      {
+       "nombre": "Creacion De Cajas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cambio De Sucursal De Clientes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Asignación De Rutas A Clientes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cambio De Estado De Libros De Corte",
+       "pantalla": true
+      },
+      {
+       "nombre": "Stock De Cajas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta General De Mantenimientos De Conexión De Cliente",
+       "pantalla": true
+      },
+      {
+       "nombre": "Tipo De Lecturas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Catastro De Conexiones Eléctricas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Resultados De Ruta Optima",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Suministros Seleccionados Y No Seleccionados",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenedor De Inspectores De Corte",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Contrastes Por Suministro",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Cuadratura De Sesion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Procesos De Calculo De Ruta Optima",
+       "pantalla": true
+      },
+      {
+       "nombre": "Suministros Para Mantenimiento Reposición Por Hurto",
+       "pantalla": true
+      },
+      {
+       "nombre": "Suministros Para Mantenimiento Reposición Por Antigüedad",
+       "pantalla": true
+      },
+      {
+       "nombre": "Suministros Para Mantenimiento Correctivo",
+       "pantalla": true
+      },
+      {
+       "nombre": "Suministros Para Mantenimiento Preventivo",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Mantenimientos De Conexión De Cliente",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta Y Extraccion De Base Semestral",
+       "pantalla": true
+      },
+      {
+       "nombre": "Validación De Excepción De Lecturas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Potencia Conectada",
+       "pantalla": true
+      },
+      {
+       "nombre": "Agenda De Reconexiones",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Cortes Y Reconexiones",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Marca De Medidores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cambio De Tarifa De Mantenimiento Y Reposicion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Constantes De Lectura De Medidores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Telefonos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Cortes Pendientes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Comisión De Encargos De Cobranza",
+       "pantalla": true
+      },
+      {
+       "nombre": "Reincorporacion De Clientes Retirados",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Solicitudes De Reposicion Pendientes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta Generica De Solicitudes De Reposicion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Fecha De Contrato",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Tipo De Conexion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Proveedores De Corte",
+       "pantalla": true
+      },
+      {
+       "nombre": "Parámetros De Encargo",
+       "pantalla": true
+      },
+      {
+       "nombre": "Anulacion De Facturas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Permiso Por Roles De Comprobantes De Pago",
+       "pantalla": true
+      },
+      {
+       "nombre": "Log De Carga De Datawarehouse",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Informes Dwh",
+       "pantalla": true
+      },
+      {
+       "nombre": "Informacion Fonavi",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Movimientos De Saldos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Negociación De La Deuda",
+       "pantalla": true
+      },
+      {
+       "nombre": "Investigacion De Clientes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Asignacion De Clientes A Carteras",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Carteras",
+       "pantalla": true
+      },
+      {
+       "nombre": "Traslado De Clientes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Emisión De Cartas Masivas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Resumen De Afiliacion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Sectores Y Claves Tarifa Asociadas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenedor De Estados De Comprobantes De Pago",
+       "pantalla": true
+      },
+      {
+       "nombre": "Encargos De Cobranza",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Promotores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Seguros De Encargo",
+       "pantalla": true
+      },
+      {
+       "nombre": "Aprobación De Informes Dwh",
+       "pantalla": true
+      },
+      {
+       "nombre": "Aprobación De Informes Dwh",
+       "pantalla": true
+      },
+      {
+       "nombre": "Auditoria De Afiliaciones",
+       "pantalla": true
+      },
+      {
+       "nombre": "Listado De Referencias De Lectura Y Reparto",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mensajes",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Pagos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cliente Alimentado En Mt Y Medido En Bt",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cliente Web Generacion De Notificaciones",
+       "pantalla": true
+      },
+      {
+       "nombre": "Calendario De Días No Laborables",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Potencias A Clientes Libres",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenedor De Orden De Pagos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Empleados Con Descuento",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Ordenes De Conexion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Potencia Vs. Corte Inicial",
+       "pantalla": true
+      },
+      {
+       "nombre": "Restaura Y Transfiere A Proceso",
+       "pantalla": true
+      },
+      {
+       "nombre": "Listados De Ingresos De Cnr Por Deuda De Servicios",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Clientes De Encargos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Proyectos De Encargos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Indicador De Intereses",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Indicador De Cambio Restringido",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Cambio De Rutas",
+       "pantalla": true
+      },
+      {
+       "nombre": "Definición De Áreas Zonales",
+       "pantalla": true
+      },
+      {
+       "nombre": "Ingreso De Libros De Corte",
+       "pantalla": true
+      },
+      {
+       "nombre": "Seleccion De Clientes Afectos A Corte",
+       "pantalla": true
+      },
+      {
+       "nombre": "Resumen Del Corte Del Dia",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualizacion Del Maestro De Totalizadores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion Cliente Vip",
+       "pantalla": true
+      },
+      {
+       "nombre": "Orientacion Calculo De Facturacion De Consumos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Orientador De Calculo De Intereses Y Moras",
+       "pantalla": true
+      },
+      {
+       "nombre": "Datos Generales Del Cliente",
+       "pantalla": true
+      },
+      {
+       "nombre": "Datos De Facturacion Y Tarifa",
+       "pantalla": true
+      },
+      {
+       "nombre": "Cambio Masivo De Calculo De Facturacion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Extractor De Medidores Instalados",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Modelos De Medidores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Acciones Realizadas De Corte",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Marcas Y Tipos De Medidores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Instaladores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Listados De Corte Y Reposicion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Direccion De Reparto",
+       "pantalla": true
+      },
+      {
+       "nombre": "Historia De Anomalias De Inspectores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Funcionamiento De Medidores Y Registradores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Modificacion De Potencias A Clientes Alp",
+       "pantalla": true
+      },
+      {
+       "nombre": "Estadisticas De Corte Y Reposicion",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Medidores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Mantenimiento De Medidores",
+       "pantalla": true
+      },
+      {
+       "nombre": "Actualización De Tabla De Decisiones",
+       "pantalla": true
+      },
+      {
+       "nombre": "Consulta De Cajas De Sellos",
+       "pantalla": true
+      },
+      {
+       "nombre": "Anulación De Cargos Por Corte",
+       "pantalla": true
+      },
+      {
+       "nombre": "Ingreso De Anomalias Por Inspector",
+       "pantalla": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
