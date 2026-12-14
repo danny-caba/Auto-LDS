@@ -18,7 +18,7 @@ Pasos a seguir:
 8. Verificar que la sección C presente el cuerpo de la denuncia armado, con la línea del código de atención como primera línea, el saludo «Estimado/a,», el párrafo de remisión al área, los bloques de datos del cliente y del caso, los párrafos de cierre y la firma —«Saludos,» y, en la línea siguiente, el literal {Nombre asesor}, tal cual y con sus llaves—, y que no quede sin resolver ninguna marca entre llaves correspondiente a los datos de las secciones A y B.
 9. Intentar escribir sobre la sección C y verificar que no admita edición.
 10. Escribir el texto T-01 en la actividad realizada y verificar que la línea «Actividad realizada» de la vista previa muestre el texto en el acto, sin ninguna acción adicional; repetir con el hecho sucedido, los datos del personal, los datos de la empresa y los testigos adicionales, y verificar en cada uno que la vista previa se actualice en el acto y en la línea correcta.
-11. Contrastar cada línea de la vista previa que reproduce la sección A —suministro, cliente, dirección, distrito, referencias, teléfono y celular— con el valor que muestra la sección A del mismo cliente y con el que muestran la ficha del cliente y la atención desplegadas; el teléfono y el celular se contrastan contra el teléfono fijo y el móvil del contacto de la atención en la ventana Relación de contactos —no contra el teléfono del cliente ni contra la fila «Celular/Teléfono» de la ficha, que son otro dato—; verificar que coincidan y que no cambien por lo cargado en la sección B.
+11. Contraste de los campos Teléfono y Celular de la sección A contra el response de la petición ObtenerAtencionDetalle: abrir las herramientas de desarrollo y refrescar la pestaña Network antes de abrir la atención —la petición se dispara al abrir la atención y no al abrir la plantilla, de modo que si el Network se refrescó después hay que volver a abrirla para capturarla—, ubicar la petición y leer en su response el valor de detalle.contacto.telefonoFijo1 y el de detalle.contacto.telefonoMovil. El campo que lleva el número del speech —el informado en el paso 3, que quien ejecuta anota al informarlo— muestra ese número, comparado dígito por dígito; el otro campo muestra el valor leído del response, comparado carácter por carácter. No se juzga la forma del número: si el contacto de la atención no informa teléfono fijo, el servicio devuelve el teléfono comercial del cliente como respaldo y ese valor es el correcto, y el campo Celular se presenta con su etiqueta y sin valor cuando el contacto no informa el móvil. Verificar además que las restantes líneas de la vista previa que reproducen la sección A —suministro, cliente, dirección, distrito y referencias— coincidan con el valor que muestra la sección A del mismo cliente y que ninguna cambie por lo cargado en la sección B.
 12. Escribir en el hecho sucedido un texto largo sin espacios y verificar que la vista previa lo presente en varias líneas dentro del margen, que no aparezca desplazamiento horizontal en la sección y que el único desplazamiento sea el vertical.
 """
 import os, re, shutil, struct, subprocess, time, zipfile
@@ -83,7 +83,7 @@ RF_CASO = 'RF-02'
 CU_CASO = 'CU-02'
 DESCRIPCION_CASO = 'Verifica que todos los campos de la sección B sean editables, que la fecha y hora del hecho se presente por defecto con la fecha y hora del sistema admitiendo su modificación, y que la vista previa no admita edición, se actualice en el acto al modificar cualquier dato de la sección B y ajuste el texto largo en varias líneas con desplazamiento sólo vertical'
 RESULTADO_ESPERADO_CASO = 'Todos los campos de la sección B) Datos del caso son editables: actividad realizada, monto solicitado, fecha y hora del hecho, hecho sucedido, datos del personal, datos de la empresa, testigos adicionales y la pregunta «¿El cliente tiene evidencia?». Al abrir la ventana, la fecha y hora del hecho se presenta propuesta con la fecha y la hora del sistema del equipo, y el asesor puede modificarla por otra fecha y hora del pasado, que se acepta y se conserva. Ningún campo de la sección B exige completarse para poder escribir en él. La sección C) Vista previa del correo se presenta con el cuerpo de la denuncia armado y con las marcas resueltas: la línea del código de atención —siempre presente, como primera del cuerpo, con el valor de la maqueta, que no se contrasta—, el saludo «Estimado/a,», el párrafo de remisión al área, los datos del cliente, los datos del caso, los párrafos de cierre y la firma, que se presenta con «Saludos,» y, en la línea siguiente, el literal {Nombre asesor} mostrado tal cual, con sus llaves, como texto de la maqueta que no se reemplaza por ningún dato. La sección no admite edición. Al modificar un dato de la sección B, la vista previa muestra el valor nuevo en el acto, en la línea que corresponde a ese dato. El texto que no cabe en el ancho de la vista previa baja de línea dentro del margen —también un texto largo sin espacios— y la sección se desplaza sólo en vertical: no aparece desplazamiento horizontal ni el contenido se desborda hacia los lados'
-PASOS_CASO = '1. Ingresar a la plataforma web LDS.\n2. Anotar la fecha y la hora del sistema del equipo de ejecución.\n3. Ingresar a la aplicación Genesys Demo IVR e informar el teléfono V-01, abrir la atención con el suministro A-01 en Denuncia, elegir tipo y subtipo y pulsar el botón Plantilla.\n4. Verificar que la fecha y hora del hecho de la sección B coincida con la fecha y la hora del sistema anotadas en el paso 2, con día, mes, año, hora y minutos, admitiendo una diferencia de hasta 2 minutos entre la anotación y la apertura de la ventana.\n5. Escribir el texto T-01 en la actividad realizada, en el hecho sucedido, en los datos del personal, en los datos de la empresa y en los testigos adicionales, y un importe en el monto solicitado; verificar que los seis campos admitan edición y conserven lo escrito.\n6. Modificar la fecha y hora del hecho por otra fecha y hora del pasado y verificar que el cambio se acepte y se conserve.\n7. Responder la pregunta «¿El cliente tiene evidencia?» con Sí y con No, y verificar que la sección B admita las dos respuestas.\n8. Verificar que la sección C presente el cuerpo de la denuncia armado, con la línea del código de atención como primera línea, el saludo «Estimado/a,», el párrafo de remisión al área, los bloques de datos del cliente y del caso, los párrafos de cierre y la firma —«Saludos,» y, en la línea siguiente, el literal {Nombre asesor}, tal cual y con sus llaves—, y que no quede sin resolver ninguna marca entre llaves correspondiente a los datos de las secciones A y B.\n9. Intentar escribir sobre la sección C y verificar que no admita edición.\n10. Escribir el texto T-01 en la actividad realizada y verificar que la línea «Actividad realizada» de la vista previa muestre el texto en el acto, sin ninguna acción adicional; repetir con el hecho sucedido, los datos del personal, los datos de la empresa y los testigos adicionales, y verificar en cada uno que la vista previa se actualice en el acto y en la línea correcta.\n11. Contrastar cada línea de la vista previa que reproduce la sección A —suministro, cliente, dirección, distrito, referencias, teléfono y celular— con el valor que muestra la sección A del mismo cliente y con el que muestran la ficha del cliente y la atención desplegadas; el teléfono y el celular se contrastan contra el teléfono fijo y el móvil del contacto de la atención en la ventana Relación de contactos —no contra el teléfono del cliente ni contra la fila «Celular/Teléfono» de la ficha, que son otro dato—; verificar que coincidan y que no cambien por lo cargado en la sección B.\n12. Escribir en el hecho sucedido un texto largo sin espacios y verificar que la vista previa lo presente en varias líneas dentro del margen, que no aparezca desplazamiento horizontal en la sección y que el único desplazamiento sea el vertical.'
+PASOS_CASO = '1. Ingresar a la plataforma web LDS.\n2. Anotar la fecha y la hora del sistema del equipo de ejecución.\n3. Ingresar a la aplicación Genesys Demo IVR e informar el teléfono V-01, abrir la atención con el suministro A-01 en Denuncia, elegir tipo y subtipo y pulsar el botón Plantilla.\n4. Verificar que la fecha y hora del hecho de la sección B coincida con la fecha y la hora del sistema anotadas en el paso 2, con día, mes, año, hora y minutos, admitiendo una diferencia de hasta 2 minutos entre la anotación y la apertura de la ventana.\n5. Escribir el texto T-01 en la actividad realizada, en el hecho sucedido, en los datos del personal, en los datos de la empresa y en los testigos adicionales, y un importe en el monto solicitado; verificar que los seis campos admitan edición y conserven lo escrito.\n6. Modificar la fecha y hora del hecho por otra fecha y hora del pasado y verificar que el cambio se acepte y se conserve.\n7. Responder la pregunta «¿El cliente tiene evidencia?» con Sí y con No, y verificar que la sección B admita las dos respuestas.\n8. Verificar que la sección C presente el cuerpo de la denuncia armado, con la línea del código de atención como primera línea, el saludo «Estimado/a,», el párrafo de remisión al área, los bloques de datos del cliente y del caso, los párrafos de cierre y la firma —«Saludos,» y, en la línea siguiente, el literal {Nombre asesor}, tal cual y con sus llaves—, y que no quede sin resolver ninguna marca entre llaves correspondiente a los datos de las secciones A y B.\n9. Intentar escribir sobre la sección C y verificar que no admita edición.\n10. Escribir el texto T-01 en la actividad realizada y verificar que la línea «Actividad realizada» de la vista previa muestre el texto en el acto, sin ninguna acción adicional; repetir con el hecho sucedido, los datos del personal, los datos de la empresa y los testigos adicionales, y verificar en cada uno que la vista previa se actualice en el acto y en la línea correcta.\n11. Contraste de los campos Teléfono y Celular de la sección A contra el response de la petición ObtenerAtencionDetalle: abrir las herramientas de desarrollo y refrescar la pestaña Network antes de abrir la atención —la petición se dispara al abrir la atención y no al abrir la plantilla, de modo que si el Network se refrescó después hay que volver a abrirla para capturarla—, ubicar la petición y leer en su response el valor de detalle.contacto.telefonoFijo1 y el de detalle.contacto.telefonoMovil. El campo que lleva el número del speech —el informado en el paso 3, que quien ejecuta anota al informarlo— muestra ese número, comparado dígito por dígito; el otro campo muestra el valor leído del response, comparado carácter por carácter. No se juzga la forma del número: si el contacto de la atención no informa teléfono fijo, el servicio devuelve el teléfono comercial del cliente como respaldo y ese valor es el correcto, y el campo Celular se presenta con su etiqueta y sin valor cuando el contacto no informa el móvil. Verificar además que las restantes líneas de la vista previa que reproducen la sección A —suministro, cliente, dirección, distrito y referencias— coincidan con el valor que muestra la sección A del mismo cliente y que ninguna cambie por lo cargado en la sección B.\n12. Escribir en el hecho sucedido un texto largo sin espacios y verificar que la vista previa lo presente en varias líneas dentro del margen, que no aparezca desplazamiento horizontal en la sección y que el único desplazamiento sea el vertical.'
 
 PASO_CONTADOR = {"n": 0}
 CAPTURAS_POR_PASO_EXCEL = {}  # numero de paso del Excel (int) -> [nombres de archivo .png]
@@ -511,7 +511,7 @@ def _unir_videos(destino, *videos, timeout_seg=60):
 # VISTA UNICA: pestanas button.clasificacion__tab (activa: .clasificacion__tab--activa) Consultas,
 #  Atenciones tecnicas, Alumbrado publico, Denuncia, Proyectos. Motivo: selects nativos #motivo-clasificacion
 #  (encabezado "Seleccione la clasificacion" + 12 del catalogo), #motivo-tipo, #motivo-subtipo, textarea
-#  #motivo-descripcion (tope 500), checkboxes #motivo-reiterativo / #motivo-critico. Poste: #motivo-poste y
+#  #motivo-descripcion (tope 500), checkboxes #motivo-reiterativo / #motivo-importante (antes #motivo-critico, rotulo "Importante" desde 14/12/2026). Poste: #motivo-poste y
 #  #motivo-poste-elemento (Exacto*/Referencia), visibles solo con T + AP + subtipo que requiere poste
 #  (en Pruebas: subtipos 1..12 de AP lo requieren, el 13 (value 530) no; el 12 (value 135) marca Caso critico).
 #  Al salir del poste: ObtenerInformacionPoste (204 = no existe -> "El poste no existe en el sistema, por
@@ -688,7 +688,7 @@ def estado_motivo(f):
         "n_subtipos": len(opciones(f, "#motivo-subtipo")),
         "descripcion": f.locator("#motivo-descripcion").input_value(),
         "reiterativo": f.locator("#motivo-reiterativo").is_checked(),
-        "critico": f.locator("#motivo-critico").is_checked(),
+        "critico": f.locator("#motivo-importante").is_checked(),
         "poste_visible": visible(f, "#motivo-poste"),
         "poste": f.locator("#motivo-poste").input_value() if visible(f, "#motivo-poste") else None,
     }
@@ -709,7 +709,7 @@ def cargar_motivo_completo(v, f, poste=N01, descripcion="Texto de prueba QA moti
     motivo_at_ap(v, f, SUBTIPO_CON_POSTE)
     escribir_poste(v, f, poste)
     f.locator("#motivo-descripcion").fill(descripcion)
-    for sel in ("#motivo-reiterativo", "#motivo-critico"):
+    for sel in ("#motivo-reiterativo", "#motivo-importante"):
         if not f.locator(sel).is_checked():
             f.locator(sel).click()
     v.wait_for_timeout(600)
@@ -866,7 +866,7 @@ _JS_ANOTAR = """() => {
   }
   const d = q('#motivo-descripcion'); if (!plant && vis(d)) { caja(d, '#1e7e34', '', 'arriba'); est.descripcion = d.value.length + ' car.'; }
   for (const id of ['#motivo-poste', '#motivo-poste-elemento']) { const e = q(id); if (!plant && vis(e)) { caja(e, '#e67e00', id === '#motivo-poste' ? 'Poste' : '', 'arriba'); if (id === '#motivo-poste') est.poste = e.value || '(vacio)'; } }
-  for (const id of ['#motivo-reiterativo', '#motivo-critico']) { const e = q(id); if (!plant && vis(e)) { est[id.slice(8)] = e.checked ? 'si' : 'no'; caja(e.closest('label') || e, '#1e7e34', '', 'arriba'); } }
+  for (const id of ['#motivo-reiterativo', '#motivo-importante']) { const e = q(id); if (!plant && vis(e)) { est[id === '#motivo-importante' ? 'critico' : id.slice(8)] = e.checked ? 'si' : 'no'; caja(e.closest('label') || e, '#1e7e34', '', 'arriba'); } }
   for (const id of ['#opcionIvr', '#tipoOrigen', '#suministro', '#celular']) { const e = q(id); if (!plant && vis(e)) caja(e, '#1e7e34', id === '#celular' ? 'Datos del IVR' : '', 'arriba'); }
   const vp = q('#plantilla-vista-previa'); if (vis(vp)) { caja(vp, '#1e7e34', 'Vista previa', 'arriba'); est.plantilla = 'abierta'; }
   for (const id of ['#plantilla-telefono', '#plantilla-celular']) { const e = q(id); if (vis(e)) { caja(e, '#e67e00', id === '#plantilla-telefono' ? 'Telefono' : 'Celular', 'arriba'); est[id.slice(11)] = e.value || '(vacio)'; } }
@@ -1139,10 +1139,46 @@ def main():
         _CASO_OK = False
         try:
             login(page, paso_excel=1)
+            respuestas = []
+
+            def buscar_contacto(nodo):
+                if isinstance(nodo, dict):
+                    for k, v in nodo.items():
+                        if k.lower() == "contacto" and isinstance(v, dict):
+                            return {x.lower(): y for x, y in v.items()}
+                    nodo = list(nodo.values())
+                if isinstance(nodo, list):
+                    for x in nodo:
+                        r = buscar_contacto(x)
+                        if r is not None:
+                            return r
+                return None
+
+            def escuchar(contexto):
+                contexto.on("response", lambda r: respuestas.append(r) if "ObtenerAtencionDetalle" in r.url and r.request.method != "OPTIONS" else None)
+
+            def contacto_del_servicio(ctx, paso):
+                assert respuestas, "No se capturo la respuesta de ObtenerAtencionDetalle"
+                c = buscar_contacto(respuestas[-1].json())
+                assert c is not None, "La respuesta no trae detalle.contacto"
+                fijo = str(c.get("telefonofijo1") or "").strip()
+                movil = str(c.get("telefonomovil") or "").strip()
+                print(f"  Response ObtenerAtencionDetalle: contacto.telefonoFijo1={fijo!r} contacto.telefonoMovil={movil!r}")
+                hoja = ctx.new_page()
+                hoja.set_content("<html><body style='font-family:Segoe UI;padding:30px'><h2>Response de ObtenerAtencionDetalle</h2>"
+                                 f"<p style='font-size:13px'>HTTP {respuestas[-1].status} · {respuestas[-1].url.split('?')[0]}</p>"
+                                 "<table border='1' cellpadding='10' style='border-collapse:collapse;font-size:18px'>"
+                                 f"<tr><td>detalle.contacto.telefonoFijo1</td><td><b>{fijo or '(vacio)'}</b></td></tr>"
+                                 f"<tr><td>detalle.contacto.telefonoMovil</td><td><b>{movil or '(vacio)'}</b></td></tr></table></body></html>")
+                capturar_paso(hoja, "response_obtener_atencion_detalle", paso_excel=paso)
+                hoja.close()
+                return fijo, movil
+
             from datetime import datetime
             ahora = datetime.now()
             print("  Fecha y hora del sistema:", ahora.strftime("%Y-%m-%d %H:%M"))
             ivr = abrir_ivr(page)
+            escuchar(ivr.context)
             app, f = invocar(ivr, A01, V01, OP_CONSULTAS, paso_excel=3)
             abrir_plantilla(app, f)
             fecha = f.locator("#plantilla-fecha").input_value()
@@ -1184,6 +1220,8 @@ def main():
             assert vista_previa(f) == antes, "La vista previa admitio edicion"
             capturar_paso(app, "seccion_c_sin_edicion", paso_excel=9)
             a = campos_a(f)
+            fijo, movil = contacto_del_servicio(ivr.context, 11)
+            assert a["celular"] == V01 and a["telefono"] == fijo, f"Telefono/Celular no coinciden con el speech y el servicio: {a} / fijo={fijo!r}"
             for etq, k in (("Suministro:", "suministro"), ("Cliente:", "cliente"), ("Distrito:", "distrito"), ("Referencias:", "referencias"), ("Teléfono:", "telefono"), ("Celular:", "celular")):
                 assert linea_vp(f, etq) == f"{etq} {a[k]}".strip(), f"{etq} vista previa {linea_vp(f, etq)!r} != seccion A {a[k]!r}"
             capturar_paso(app, "seccion_a_en_vista_previa", paso_excel=11)

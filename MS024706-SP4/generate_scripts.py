@@ -371,7 +371,7 @@ capturar_paso(app, "resto_operativo", paso_excel=13)
 CUERPOS["CP-005"] = '''
 ivr = abrir_ivr(page)
 app, f = invocar(ivr, A01, V01, OP_CONSULTAS, paso_excel=2)
-R, C = f.locator("#motivo-reiterativo"), f.locator("#motivo-critico")
+R, C = f.locator("#motivo-reiterativo"), f.locator("#motivo-importante")
 assert not R.is_checked() and not C.is_checked() and R.is_enabled() and C.is_enabled(), "Casillas no desmarcadas/habilitadas al abrir"
 capturar_paso(app, "casillas_al_abrir", paso_excel=3)
 R.click(); app.wait_for_timeout(400)
@@ -538,6 +538,8 @@ app, f = invocar(ivr, A01, V01, OP_AT, paso_excel=3)
 motivo_at_ap(app, f, SUBTIPO_CON_POSTE)
 assert visible(f, "#motivo-poste") and visible(f, "#motivo-poste-elemento"), "No se muestran poste y tipo de elemento"
 capturar_paso(app, "campos_poste_y_elemento", paso_excel=4)
+rotulos = f.locator("#motivo-poste, #motivo-poste-elemento").evaluate_all("els => els.map(e => e.labels && e.labels[0] ? e.labels[0].innerText.trim() : '')")
+print("  Rotulos de poste y tipo de elemento (EF v2: ambos con asterisco):", rotulos)
 ops = opciones(f, "#motivo-poste-elemento")
 print("  Tipo de elemento:", ops, "seleccionado:", texto_sel(f, "#motivo-poste-elemento"))
 assert ops == ["Exacto", "Referencia"], f"Opciones de tipo de elemento: {ops}"
@@ -566,15 +568,20 @@ elegir(app, f, "#motivo-poste-elemento", label="Referencia")
 escribir_poste(app, f, N01)
 assert p.input_value() == N01, "Con Referencia el valor no se conservo"
 capturar_paso(app, "referencia_valor_conservado", paso_excel=11)
-app.route("**/ObtenerInformacionPoste**", lambda r: r.abort())
-escribir_poste(app, f, N01)
-aviso = textos_visibles(f, "valid|verific|no se pudo|no pudo")
-print("  DEGRADACION (ObtenerInformacionPoste bloqueado): aviso=", aviso, "valor=", repr(p.input_value()))
-capturar_paso(app, "degradacion_informacion_poste", paso_excel=13)
-assert p.input_value() == N01, "En la degradacion el numero no se conservo"
-assert MSG_POSTE_NO_EXISTE not in aviso, "En la degradacion se mostro el mensaje de poste inexistente"
-assert [a for a in aviso if "no pudo" in a.lower() or "no se pudo" in a.lower()], f"No aparecio aviso de no validacion: {aviso}"
-app.unroute("**/ObtenerInformacionPoste**")
+def error_500(ruta):
+    origen = ruta.request.headers.get("origin", "*")
+    ruta.fulfill(status=500, body="error simulado", headers={"Access-Control-Allow-Origin": origen, "Access-Control-Allow-Credentials": "true"})
+AVISO = "No se pudo validar el número de poste. Puede continuar con el número informado."
+for causa, manejador in (("sin_respuesta", lambda r: r.abort()), ("error_http_500", error_500)):
+    app.route("**/ObtenerInformacionPoste**", manejador)
+    escribir_poste(app, f, N01)
+    aviso = textos_visibles(f, "valid|verific|no se pudo|no pudo")
+    print(f"  DEGRADACION {causa} (ObtenerInformacionPoste): aviso=", aviso, "valor=", repr(p.input_value()))
+    capturar_paso(app, f"degradacion_informacion_poste_{causa}", paso_excel=13)
+    assert p.input_value() == N01, f"{causa}: el numero no se conservo"
+    assert MSG_POSTE_NO_EXISTE not in aviso, f"{causa}: se mostro el mensaje de poste inexistente"
+    assert AVISO in " ".join(aviso), f"{causa}: no aparecio el aviso literal de la EF: {aviso}"
+    app.unroute("**/ObtenerInformacionPoste**")
 escribir_poste(app, f, N01)
 assert p.input_value() == N01 and not textos_visibles(f, "no pudo validarse|poste no existe"), "Desbloqueado, N-01 no se acepta sin aviso"
 capturar_paso(app, "bloqueo_retirado_aceptado", paso_excel=15)
@@ -589,6 +596,7 @@ escribir_poste(app, f, N03)
 txt, btns = dialogo_abierto(f), botones_dialogo(f)
 print("  Dialogo con N-03:", repr(txt)); print("  Botones:", btns)
 assert "bloqueo" in txt.lower(), f"No aparecio el dialogo de bloqueo: {txt!r}"
+assert "El poste registra un bloqueo:" in txt and "¿Desea continuar con este poste?" in txt, f"El mensaje no sigue el formato de la EF: {txt!r}"
 assert sorted(btns) == ["No", "Sí"], f"Botones del dialogo: {btns}"
 assert "registr" not in txt.lower().replace("registra un bloqueo", ""), f"El mensaje menciona el registro del pedido: {txt!r}"
 capturar_paso(app, "dialogo_bloqueo", paso_excel=5)
@@ -603,16 +611,24 @@ capturar_paso(app, "respuesta_no_poste_descartado", paso_excel=8)
 f.locator("#motivo-reiterativo").click()
 assert f.locator("#motivo-reiterativo").is_checked() and not textos_visibles(f, "obligatori|requerid"), "La atencion quedo bloqueada"
 capturar_paso(app, "atencion_operativa", paso_excel=9)
-app.route("**/VerificarBloqueoDePoste**", lambda r: r.abort())
-escribir_poste(app, f, N03)
-txt_deg = dialogo_abierto(f)
-print("  DEGRADACION (VerificarBloqueoDePoste bloqueado): dialogo=", repr(txt_deg), "valor=", repr(p.input_value()), "avisos=", textos_visibles(f, "valid|bloqueo|no pudo"))
-capturar_paso(app, "degradacion_verificacion_bloqueo", paso_excel=11)
-assert "bloqueo" not in txt_deg.lower(), "En la degradacion se mostro la pregunta de bloqueo"
-assert p.input_value() == N03, "En la degradacion el poste no se conservo"
-app.unroute("**/VerificarBloqueoDePoste**")
+def error_500(ruta):
+    origen = ruta.request.headers.get("origin", "*")
+    ruta.fulfill(status=500, body="error simulado", headers={"Access-Control-Allow-Origin": origen, "Access-Control-Allow-Credentials": "true"})
+AVISO = "No se pudo verificar el bloqueo del número de poste. Puede continuar con el número informado."
+for causa, manejador in (("sin_respuesta", lambda r: r.abort()), ("error_http_500", error_500)):
+    app.route("**/VerificarBloqueoDePoste**", manejador)
+    escribir_poste(app, f, N03)
+    txt_deg = dialogo_abierto(f)
+    aviso = textos_visibles(f, "no se pudo|no pudo")
+    print(f"  DEGRADACION {causa} (VerificarBloqueoDePoste): dialogo=", repr(txt_deg), "valor=", repr(p.input_value()), "avisos=", aviso)
+    capturar_paso(app, f"degradacion_verificacion_bloqueo_{causa}", paso_excel=11)
+    assert "bloqueo" not in txt_deg.lower(), f"{causa}: se mostro la pregunta de bloqueo"
+    assert p.input_value() == N03, f"{causa}: el poste no se conservo"
+    assert AVISO in " ".join(aviso), f"{causa}: no aparecio el aviso literal de la EF: {aviso}"
+    app.unroute("**/VerificarBloqueoDePoste**")
 escribir_poste(app, f, N03)
 assert "bloqueo" in dialogo_abierto(f).lower(), "Retirado el bloqueo, la pregunta no volvio a presentarse"
+assert not textos_visibles(f, "no se pudo verificar"), "Retirado el bloqueo de la solicitud, el aviso sigue visible"
 capturar_paso(app, "bloqueo_retirado_pregunta_vuelve", paso_excel=12)
 pulsar_dialogo(app, f, "No")
 '''
@@ -651,17 +667,47 @@ assert pestana_activa(f) == "Denuncia" and f.evaluate("location.href") == url0, 
 capturar_paso(app, "clasificacion_corregida", paso_excel=10)
 '''
 
-CUERPOS["CP-011"] = '''
+RESPUESTA_DETALLE = '''
+respuestas = []
+
+def buscar_contacto(nodo):
+    if isinstance(nodo, dict):
+        for k, v in nodo.items():
+            if k.lower() == "contacto" and isinstance(v, dict):
+                return {x.lower(): y for x, y in v.items()}
+        nodo = list(nodo.values())
+    if isinstance(nodo, list):
+        for x in nodo:
+            r = buscar_contacto(x)
+            if r is not None:
+                return r
+    return None
+
+def escuchar(contexto):
+    contexto.on("response", lambda r: respuestas.append(r) if "ObtenerAtencionDetalle" in r.url and r.request.method != "OPTIONS" else None)
+
+def contacto_del_servicio(ctx, paso):
+    assert respuestas, "No se capturo la respuesta de ObtenerAtencionDetalle"
+    c = buscar_contacto(respuestas[-1].json())
+    assert c is not None, "La respuesta no trae detalle.contacto"
+    fijo = str(c.get("telefonofijo1") or "").strip()
+    movil = str(c.get("telefonomovil") or "").strip()
+    print(f"  Response ObtenerAtencionDetalle: contacto.telefonoFijo1={fijo!r} contacto.telefonoMovil={movil!r}")
+    hoja = ctx.new_page()
+    hoja.set_content("<html><body style='font-family:Segoe UI;padding:30px'><h2>Response de ObtenerAtencionDetalle</h2>"
+                     f"<p style='font-size:13px'>HTTP {respuestas[-1].status} · {respuestas[-1].url.split('?')[0]}</p>"
+                     "<table border='1' cellpadding='10' style='border-collapse:collapse;font-size:18px'>"
+                     f"<tr><td>detalle.contacto.telefonoFijo1</td><td><b>{fijo or '(vacio)'}</b></td></tr>"
+                     f"<tr><td>detalle.contacto.telefonoMovil</td><td><b>{movil or '(vacio)'}</b></td></tr></table></body></html>")
+    capturar_paso(hoja, "response_obtener_atencion_detalle", paso_excel=paso)
+    hoja.close()
+    return fijo, movil
+'''
+
+CUERPOS["CP-011"] = RESPUESTA_DETALLE + '''
 ivr = abrir_ivr(page)
+escuchar(ivr.context)
 app, f = invocar(ivr, A01, V01, OP_CONSULTAS, paso_excel=3)
-f.locator("button.lds-btn--outline").filter(has_text="Relación de contactos").first.click()
-app.wait_for_timeout(4000)
-modal = f.locator("app-relacion-contactos-modal")
-filas = modal.locator("tbody tr").all_inner_texts()
-print("  Relacion de contactos:", filas)
-capturar_paso(app, "relacion_de_contactos", paso_excel=2)
-modal.locator("button").filter(has_text="Cancelar").click(); app.wait_for_timeout(1000)
-ficha = f.locator("body").inner_text()[:2500]
 abrir_plantilla(app, f)
 assert TITULO_PLANTILLA in f.locator("#titulo-plantilla-denuncia").inner_text(), f"Titulo: {f.locator('#titulo-plantilla-denuncia').inner_text()!r}"
 for t in ("A) Datos del cliente", "B) Datos del caso", "C) Vista previa del correo"):
@@ -674,7 +720,29 @@ a = campos_a(f)
 print("  Seccion A con V-01:", a)
 capturar_paso(app, "ventana_con_v01", paso_excel=4)
 assert all(a[k] for k in ("suministro", "cliente", "direccion", "distrito")), f"Seccion A incompleta: {a}"
+fijo, movil = contacto_del_servicio(ivr.context, 9)
 assert a["suministro"] == A01 and a["celular"] == V01, f"Con V-01 el Celular deberia ser {V01}: {a}"
+assert a["telefono"] == fijo, f"El campo Telefono ({a['telefono']!r}) no coincide con contacto.telefonoFijo1 del servicio ({fijo!r})"
+assert list(a.values()).count(V01) == 1, f"El numero del speech aparece mas de una vez: {a}"
+capturar_paso(app, "telefono_coincide_con_el_servicio", paso_excel=9)
+
+def con_numero(numero, nombre, paso):
+    boton_ventana(f, "Cancelar").click(); app.wait_for_timeout(1200)
+    f.locator("#speech-celular").fill(numero); f.locator("#speech-nombre").click(); app.wait_for_timeout(800)
+    boton_plantilla(f).click(); app.wait_for_timeout(2000)
+    r = campos_a(f)
+    print(f"  Seccion A con speech {numero}:", r)
+    capturar_paso(app, nombre, paso_excel=paso)
+    assert list(r.values()).count(numero) == 1, f"El numero {numero} no aparece exactamente una vez: {r}"
+    return r
+
+a2 = con_numero(V03, "speech_corregido_celular", 10)
+assert a2["celular"] == V03 and a2["telefono"] == fijo, f"El numero corregido no prevalece: {a2}"
+b = con_numero(V02, "speech_numero_fijo", 11)
+assert b["telefono"] == V02, f"Con el fijo {V02} el Telefono deberia mostrarlo: {b}"
+assert b["celular"] == movil, f"El campo Celular ({b['celular']!r}) no coincide con contacto.telefonoMovil ({movil!r})"
+a = con_numero(V01, "vuelta_a_v01", 13)
+assert a["telefono"] == fijo and a["celular"] == V01, f"Al volver a V-01 el reparto cambio: {a}"
 for k in a:
     loc = f.locator(f"#plantilla-{k}")
     assert loc.evaluate("e => e.readOnly || e.disabled"), f"El campo {k} admite edicion"
@@ -682,34 +750,14 @@ capturar_paso(app, "seccion_a_solo_lectura", paso_excel=14)
 f.locator("#plantilla-actividad").fill("QA T-01 4321")
 assert campos_a(f) == a, "La seccion A cambio al escribir en B"
 capturar_paso(app, "seccion_a_estable_con_b", paso_excel=15)
-boton_ventana(f, "Cancelar").click(); app.wait_for_timeout(1200)
-f.locator("#speech-celular").fill(V03); f.locator("#speech-nombre").click(); app.wait_for_timeout(800)
-boton_plantilla(f).click(); app.wait_for_timeout(2000)
-a2 = campos_a(f)
-print("  Seccion A con speech corregido:", a2)
-assert a2["celular"] == V03 and a2["telefono"] == a["telefono"], f"El corregido no prevalece: {a2}"
-capturar_paso(app, "speech_corregido_prevalece", paso_excel=10)
-boton_ventana(f, "Cancelar").click(); app.wait_for_timeout(1000)
-app2, f2 = invocar(ivr, A01, V02, OP_CONSULTAS, paso_excel=11)
-app = app2
-abrir_plantilla(app, f2)
-b = campos_a(f2)
-print("  Seccion A con V-02:", b)
-capturar_paso(app, "ventana_con_v02", paso_excel=11)
-assert b["telefono"] == V02, f"Con V-02 el Telefono deberia ser {V02}: {b}"
-assert b["celular"] != V02, f"El numero V-02 aparece en los dos campos: {b}"
-moviles = re.findall(r"\\b9\\d{8}\\b", " ".join(filas))
-print("  Moviles de contactos:", moviles)
-print(f"  OBSERVACION: con V-01 el Telefono mostro {a['telefono']!r}; el contacto no tiene telefono fijo en 'Relacion de contactos'.")
-assert a["telefono"] not in moviles and not re.fullmatch(r"9\\d{8}", a["telefono"] or ""), f"Con V-01 el campo Telefono muestra un celular ({a['telefono']!r}) y no el fijo del contacto"
-capturar_paso(app, "reparto_de_telefonos", paso_excel=12)
 '''
 
-CUERPOS["CP-012"] = '''
+CUERPOS["CP-012"] = RESPUESTA_DETALLE + '''
 from datetime import datetime
 ahora = datetime.now()
 print("  Fecha y hora del sistema:", ahora.strftime("%Y-%m-%d %H:%M"))
 ivr = abrir_ivr(page)
+escuchar(ivr.context)
 app, f = invocar(ivr, A01, V01, OP_CONSULTAS, paso_excel=3)
 abrir_plantilla(app, f)
 fecha = f.locator("#plantilla-fecha").input_value()
@@ -751,6 +799,8 @@ app.keyboard.type("XYZ")
 assert vista_previa(f) == antes, "La vista previa admitio edicion"
 capturar_paso(app, "seccion_c_sin_edicion", paso_excel=9)
 a = campos_a(f)
+fijo, movil = contacto_del_servicio(ivr.context, 11)
+assert a["celular"] == V01 and a["telefono"] == fijo, f"Telefono/Celular no coinciden con el speech y el servicio: {a} / fijo={fijo!r}"
 for etq, k in (("Suministro:", "suministro"), ("Cliente:", "cliente"), ("Distrito:", "distrito"), ("Referencias:", "referencias"), ("Teléfono:", "telefono"), ("Celular:", "celular")):
     assert linea_vp(f, etq) == f"{etq} {a[k]}".strip(), f"{etq} vista previa {linea_vp(f, etq)!r} != seccion A {a[k]!r}"
 capturar_paso(app, "seccion_a_en_vista_previa", paso_excel=11)

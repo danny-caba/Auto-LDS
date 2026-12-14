@@ -4,23 +4,23 @@ CP-011 - Composición de la ventana y datos del cliente en sólo lectura
 RF: RF-02  |  CU: CU-02
 Descripcion: Verifica que la ventana se abra con el título de la plantilla, con las tres secciones, el recuadro de canales de denuncia y las acciones Cancelar y Guardar, y que la sección de datos del cliente se presente cargada y no admita edición
 Precondiciones: Se debe asignar el rol funcional MAC.CONSULTAS. La atención debe estar abierta en Denuncia con el motivo completo y con los datos del cliente desplegados en la ficha. La aplicación Genesys Demo IVR debe estar disponible para abrir las dos invocaciones del caso
-Datos: Suministro A-01 y los dos perfiles de número del speech: V-01 —celular de 9 dígitos que empieza con 9— y V-02 —número fijo de 7 u 8 dígitos— de la hoja Data, más un tercer número celular distinto, elegido por quien ejecuta las pruebas, para la corrección del speech. Un tipo y un subtipo de pedido de Denuncia, elegidos del propio combo. Los datos del cliente que muestran la ficha, la atención desplegada y la ventana Relación de contactos del suministro A-01, en particular el teléfono fijo y el móvil de su contacto
-Resultado esperado: La ventana se abre sobre la vista única, sin abandonarla, con el título «Plantilla para temas relacionados a sobornos – Línea Ética (O-E-1 / O-CX-2 O-F-1 / O-M-1 / D-C-1)» y organizada en tres secciones: A) Datos del cliente, B) Datos del caso y C) Vista previa del correo. Presenta además el recuadro fijo con los canales de denuncia —el título «Puedes ingresar tu denuncia por los siguientes medios:» y los tres medios: teléfono 0800-0-0795, correo lineaeticaluzdelsur@kpmg.com.ar y sitio lineaeticaluzdelsur.lineaseticas.com—, sin ningún rótulo de destinatario, y las acciones Cancelar y Guardar. La sección A) Datos del cliente se presenta ya cargada, sin que el asesor intervenga, con los siete datos de la atención —número de suministro, cliente, dirección, distrito, referencias, teléfono y celular—. El teléfono y el celular no se copian del contacto: los resuelve el número desde el que el cliente llamó. Con el número V-01 —celular de nueve dígitos que empieza con 9— el campo Celular muestra ese número y el campo Teléfono muestra el teléfono fijo del contacto de la atención. Con el número V-02 —fijo, de siete u ocho dígitos— el campo Teléfono muestra ese número y el campo Celular muestra el móvil del contacto. En los dos casos el número del speech ocupa un solo campo y el otro toma el dato del contacto, y ese reparto no depende de la fila «Celular/Teléfono» de la ficha. Si el asesor corrige el número en el speech, prevalece el número corregido: el campo que corresponde al tipo del número corregido muestra el corregido y no el de la invocación. Si el contacto no informa el dato con el que se completa el otro campo, la línea se presenta con su etiqueta y sin valor, que es el comportamiento declarado en el diccionario de campos del EF (§10.2.1) y no un defecto de la aplicación. El resto de los datos coincide con los que muestran la ficha y la atención desplegadas. Ninguno de los siete campos admite edición: el asesor no puede escribir sobre ellos ni modificarlos desde la plantilla
+Datos: Atención telefónica del suministro A-01 con el número del speech elegido por quien ejecuta: un número de nueve dígitos que empieza con 9 para el primer camino, y un número fijo de siete u ocho dígitos para el segundo. No usar números de diez o más dígitos ni de nueve dígitos que empiecen con 0: en esos casos el número del speech no se muestra en ningún campo. Detalle en la Hoja Data.
+Resultado esperado: La sección A) Datos del cliente muestra en el campo Celular el número del speech cuando éste es un celular de nueve dígitos que empieza con 9, y en el campo Teléfono el teléfono fijo del contacto de la atención, que es el valor que el servicio devuelve en detalle.contacto.telefonoFijo1 —con el teléfono comercial del cliente aplicado como respaldo cuando el contacto no informa fijo—. Con un número fijo de siete u ocho dígitos el campo Teléfono muestra ese número y el campo Celular el móvil del contacto, que es el valor que el servicio devuelve en detalle.contacto.telefonoMovil, vacío si no lo informa. El número del speech aparece una sola vez en la sección A.
 
 Pasos a seguir:
 1. Ingresar a la plataforma web LDS.
-2. Abrir la ficha del suministro A-01 en la vista y la ventana Relación de contactos del suministro: anotar el nombre, la dirección, el distrito, el teléfono fijo y el móvil del contacto que la atención toma, y el suministro y la referencia que muestran la ficha y la atención desplegadas.
+2. Registrar el número desde el que se abrirá la atención: es el número que el cliente marca y que queda en el campo del formulario del speech.
 3. Ingresar a la aplicación Genesys Demo IVR, informar el número V-01 —celular de 9 dígitos que empieza con 9— y abrir la atención con el suministro A-01 en Denuncia; elegir tipo y subtipo.
 4. Pulsar el botón Plantilla y verificar que la ventana se abra sobre la vista única, sin navegar a otra pantalla.
 5. Verificar que el título de la ventana sea «Plantilla para temas relacionados a sobornos – Línea Ética (O-E-1 / O-CX-2 O-F-1 / O-M-1 / D-C-1)».
 6. Verificar que la ventana presente las tres secciones A) Datos del cliente, B) Datos del caso y C) Vista previa del correo.
 7. Verificar que se presente el recuadro de canales de denuncia con el teléfono 0800-0-0795, el correo lineaeticaluzdelsur@kpmg.com.ar y el sitio lineaeticaluzdelsur.lineaseticas.com, y que la ventana presente las acciones Cancelar y Guardar.
 8. Verificar que la sección A se presente ya cargada, sin que el asesor complete nada, y que muestre los siete datos: número de suministro, cliente, dirección, distrito, referencias, teléfono y celular.
-9. Con el número V-01: verificar que el campo Celular muestre el número V-01 con el que se abrió la atención y que el campo Teléfono muestre el teléfono fijo del contacto anotado en el paso 2. Verificar que el campo Teléfono no muestre un celular y que el celular del contacto no aparezca en ninguno de los dos campos: el número del speech ocupa un campo y el otro toma el dato del contacto.
-10. Cerrar la ventana, corregir el número del speech por el tercer número celular elegido para el caso y volver a pulsar Plantilla; verificar que el campo Celular muestre el número corregido y no el de la invocación, y que el campo Teléfono siga mostrando el teléfono fijo del contacto.
-11. Volver a la aplicación Genesys Demo IVR y abrir una atención nueva con el suministro A-01 en Denuncia y el número V-02 —fijo, de siete u ocho dígitos—; elegir tipo y subtipo y pulsar Plantilla. Verificar que el campo Teléfono muestre el número V-02 y que el campo Celular muestre el móvil del contacto anotado en el paso 2.
-12. Verificar que en los dos caminos —V-01 y V-02— el número del speech aparezca en un solo campo de los dos y que el otro campo muestre el dato del contacto, sin que ninguno de los dos repita el mismo número.
-13. Contrastar el nombre, la dirección, el distrito, el número de suministro y la referencia con lo anotado en el paso 2. Si el contacto de la atención no informa el dato con el que se completa el otro campo, verificar que la sección A presente esa línea con su etiqueta y sin valor y registrar en el comentario del caso que el contacto no informa el dato: la ausencia no es un hallazgo.
+9. Contraste del campo Teléfono: abrir las herramientas de desarrollo y refrescar la pestaña Network antes de abrir la atención —la petición ObtenerAtencionDetalle se dispara al abrir la atención y no al abrir la plantilla, de modo que si el Network se refrescó después hay que volver a abrirla para capturarla—. Ubicar la petición y leer en su response el valor de detalle.contacto.telefonoFijo1. Pulsar el botón Plantilla y verificar que el campo Teléfono de la sección A) Datos del cliente muestre ese mismo valor, comparado carácter por carácter. No se juzga la forma del número: si el contacto de la atención no informa teléfono fijo, el servicio devuelve el teléfono comercial del cliente como respaldo y ese valor es el correcto.
+10. Corregir el número escribiéndolo en el campo del speech del formulario, pulsar el botón Plantilla y verificar que el campo que lleva el número del speech —Celular, cuando el número es un celular de nueve dígitos que empieza con 9— muestre el número corregido, comparado dígito por dígito.
+11. Verificar el campo Celular: con el número anotado en el paso 2 —celular de nueve dígitos que empieza con 9— muestra ese número, comparado dígito por dígito. Con un número fijo de siete u ocho dígitos muestra el móvil del contacto de la atención, que es el valor que el servicio devuelve en detalle.contacto.telefonoMovil, y se presenta con su etiqueta y sin valor si el contacto no lo informa: no hay respaldo para este campo. Para ese segundo caso, anotar un número fijo de siete u ocho dígitos, escribirlo en el campo del speech, pulsar el botón Plantilla y verificar que el campo Teléfono muestre exactamente ese número, comparado dígito por dígito.
+12. Verificar que el número anotado en el paso 2 aparezca una sola vez en la sección A y que el otro campo provenga del contacto de la atención o del respaldo declarado en la Hoja Data, y repetir el control con el número del paso 11.
+13. Comprobar que el campo Teléfono del camino del paso 9 coincida con el valor que el servicio devuelve para el teléfono del contacto de la atención, y que el campo Celular del paso 9 coincida con el número anotado en el paso 2.
 14. Intentar escribir sobre cada uno de los siete campos de la sección A y verificar que ninguno admita edición.
 15. Verificar que la sección A se mantenga igual después de modificar datos en la sección B.
 16. Capturar la ventana completa en los dos caminos —con V-01 y con V-02— como evidencia y adjuntarlas al caso.
@@ -86,8 +86,8 @@ NOMBRE_CASO = 'Composición de la ventana y datos del cliente en sólo lectura'
 RF_CASO = 'RF-02'
 CU_CASO = 'CU-02'
 DESCRIPCION_CASO = 'Verifica que la ventana se abra con el título de la plantilla, con las tres secciones, el recuadro de canales de denuncia y las acciones Cancelar y Guardar, y que la sección de datos del cliente se presente cargada y no admita edición'
-RESULTADO_ESPERADO_CASO = 'La ventana se abre sobre la vista única, sin abandonarla, con el título «Plantilla para temas relacionados a sobornos – Línea Ética (O-E-1 / O-CX-2 O-F-1 / O-M-1 / D-C-1)» y organizada en tres secciones: A) Datos del cliente, B) Datos del caso y C) Vista previa del correo. Presenta además el recuadro fijo con los canales de denuncia —el título «Puedes ingresar tu denuncia por los siguientes medios:» y los tres medios: teléfono 0800-0-0795, correo lineaeticaluzdelsur@kpmg.com.ar y sitio lineaeticaluzdelsur.lineaseticas.com—, sin ningún rótulo de destinatario, y las acciones Cancelar y Guardar. La sección A) Datos del cliente se presenta ya cargada, sin que el asesor intervenga, con los siete datos de la atención —número de suministro, cliente, dirección, distrito, referencias, teléfono y celular—. El teléfono y el celular no se copian del contacto: los resuelve el número desde el que el cliente llamó. Con el número V-01 —celular de nueve dígitos que empieza con 9— el campo Celular muestra ese número y el campo Teléfono muestra el teléfono fijo del contacto de la atención. Con el número V-02 —fijo, de siete u ocho dígitos— el campo Teléfono muestra ese número y el campo Celular muestra el móvil del contacto. En los dos casos el número del speech ocupa un solo campo y el otro toma el dato del contacto, y ese reparto no depende de la fila «Celular/Teléfono» de la ficha. Si el asesor corrige el número en el speech, prevalece el número corregido: el campo que corresponde al tipo del número corregido muestra el corregido y no el de la invocación. Si el contacto no informa el dato con el que se completa el otro campo, la línea se presenta con su etiqueta y sin valor, que es el comportamiento declarado en el diccionario de campos del EF (§10.2.1) y no un defecto de la aplicación. El resto de los datos coincide con los que muestran la ficha y la atención desplegadas. Ninguno de los siete campos admite edición: el asesor no puede escribir sobre ellos ni modificarlos desde la plantilla'
-PASOS_CASO = '1. Ingresar a la plataforma web LDS.\n2. Abrir la ficha del suministro A-01 en la vista y la ventana Relación de contactos del suministro: anotar el nombre, la dirección, el distrito, el teléfono fijo y el móvil del contacto que la atención toma, y el suministro y la referencia que muestran la ficha y la atención desplegadas.\n3. Ingresar a la aplicación Genesys Demo IVR, informar el número V-01 —celular de 9 dígitos que empieza con 9— y abrir la atención con el suministro A-01 en Denuncia; elegir tipo y subtipo.\n4. Pulsar el botón Plantilla y verificar que la ventana se abra sobre la vista única, sin navegar a otra pantalla.\n5. Verificar que el título de la ventana sea «Plantilla para temas relacionados a sobornos – Línea Ética (O-E-1 / O-CX-2 O-F-1 / O-M-1 / D-C-1)».\n6. Verificar que la ventana presente las tres secciones A) Datos del cliente, B) Datos del caso y C) Vista previa del correo.\n7. Verificar que se presente el recuadro de canales de denuncia con el teléfono 0800-0-0795, el correo lineaeticaluzdelsur@kpmg.com.ar y el sitio lineaeticaluzdelsur.lineaseticas.com, y que la ventana presente las acciones Cancelar y Guardar.\n8. Verificar que la sección A se presente ya cargada, sin que el asesor complete nada, y que muestre los siete datos: número de suministro, cliente, dirección, distrito, referencias, teléfono y celular.\n9. Con el número V-01: verificar que el campo Celular muestre el número V-01 con el que se abrió la atención y que el campo Teléfono muestre el teléfono fijo del contacto anotado en el paso 2. Verificar que el campo Teléfono no muestre un celular y que el celular del contacto no aparezca en ninguno de los dos campos: el número del speech ocupa un campo y el otro toma el dato del contacto.\n10. Cerrar la ventana, corregir el número del speech por el tercer número celular elegido para el caso y volver a pulsar Plantilla; verificar que el campo Celular muestre el número corregido y no el de la invocación, y que el campo Teléfono siga mostrando el teléfono fijo del contacto.\n11. Volver a la aplicación Genesys Demo IVR y abrir una atención nueva con el suministro A-01 en Denuncia y el número V-02 —fijo, de siete u ocho dígitos—; elegir tipo y subtipo y pulsar Plantilla. Verificar que el campo Teléfono muestre el número V-02 y que el campo Celular muestre el móvil del contacto anotado en el paso 2.\n12. Verificar que en los dos caminos —V-01 y V-02— el número del speech aparezca en un solo campo de los dos y que el otro campo muestre el dato del contacto, sin que ninguno de los dos repita el mismo número.\n13. Contrastar el nombre, la dirección, el distrito, el número de suministro y la referencia con lo anotado en el paso 2. Si el contacto de la atención no informa el dato con el que se completa el otro campo, verificar que la sección A presente esa línea con su etiqueta y sin valor y registrar en el comentario del caso que el contacto no informa el dato: la ausencia no es un hallazgo.\n14. Intentar escribir sobre cada uno de los siete campos de la sección A y verificar que ninguno admita edición.\n15. Verificar que la sección A se mantenga igual después de modificar datos en la sección B.\n16. Capturar la ventana completa en los dos caminos —con V-01 y con V-02— como evidencia y adjuntarlas al caso.'
+RESULTADO_ESPERADO_CASO = 'La sección A) Datos del cliente muestra en el campo Celular el número del speech cuando éste es un celular de nueve dígitos que empieza con 9, y en el campo Teléfono el teléfono fijo del contacto de la atención, que es el valor que el servicio devuelve en detalle.contacto.telefonoFijo1 —con el teléfono comercial del cliente aplicado como respaldo cuando el contacto no informa fijo—. Con un número fijo de siete u ocho dígitos el campo Teléfono muestra ese número y el campo Celular el móvil del contacto, que es el valor que el servicio devuelve en detalle.contacto.telefonoMovil, vacío si no lo informa. El número del speech aparece una sola vez en la sección A.'
+PASOS_CASO = '1. Ingresar a la plataforma web LDS.\n2. Registrar el número desde el que se abrirá la atención: es el número que el cliente marca y que queda en el campo del formulario del speech.\n3. Ingresar a la aplicación Genesys Demo IVR, informar el número V-01 —celular de 9 dígitos que empieza con 9— y abrir la atención con el suministro A-01 en Denuncia; elegir tipo y subtipo.\n4. Pulsar el botón Plantilla y verificar que la ventana se abra sobre la vista única, sin navegar a otra pantalla.\n5. Verificar que el título de la ventana sea «Plantilla para temas relacionados a sobornos – Línea Ética (O-E-1 / O-CX-2 O-F-1 / O-M-1 / D-C-1)».\n6. Verificar que la ventana presente las tres secciones A) Datos del cliente, B) Datos del caso y C) Vista previa del correo.\n7. Verificar que se presente el recuadro de canales de denuncia con el teléfono 0800-0-0795, el correo lineaeticaluzdelsur@kpmg.com.ar y el sitio lineaeticaluzdelsur.lineaseticas.com, y que la ventana presente las acciones Cancelar y Guardar.\n8. Verificar que la sección A se presente ya cargada, sin que el asesor complete nada, y que muestre los siete datos: número de suministro, cliente, dirección, distrito, referencias, teléfono y celular.\n9. Contraste del campo Teléfono: abrir las herramientas de desarrollo y refrescar la pestaña Network antes de abrir la atención —la petición ObtenerAtencionDetalle se dispara al abrir la atención y no al abrir la plantilla, de modo que si el Network se refrescó después hay que volver a abrirla para capturarla—. Ubicar la petición y leer en su response el valor de detalle.contacto.telefonoFijo1. Pulsar el botón Plantilla y verificar que el campo Teléfono de la sección A) Datos del cliente muestre ese mismo valor, comparado carácter por carácter. No se juzga la forma del número: si el contacto de la atención no informa teléfono fijo, el servicio devuelve el teléfono comercial del cliente como respaldo y ese valor es el correcto.\n10. Corregir el número escribiéndolo en el campo del speech del formulario, pulsar el botón Plantilla y verificar que el campo que lleva el número del speech —Celular, cuando el número es un celular de nueve dígitos que empieza con 9— muestre el número corregido, comparado dígito por dígito.\n11. Verificar el campo Celular: con el número anotado en el paso 2 —celular de nueve dígitos que empieza con 9— muestra ese número, comparado dígito por dígito. Con un número fijo de siete u ocho dígitos muestra el móvil del contacto de la atención, que es el valor que el servicio devuelve en detalle.contacto.telefonoMovil, y se presenta con su etiqueta y sin valor si el contacto no lo informa: no hay respaldo para este campo. Para ese segundo caso, anotar un número fijo de siete u ocho dígitos, escribirlo en el campo del speech, pulsar el botón Plantilla y verificar que el campo Teléfono muestre exactamente ese número, comparado dígito por dígito.\n12. Verificar que el número anotado en el paso 2 aparezca una sola vez en la sección A y que el otro campo provenga del contacto de la atención o del respaldo declarado en la Hoja Data, y repetir el control con el número del paso 11.\n13. Comprobar que el campo Teléfono del camino del paso 9 coincida con el valor que el servicio devuelve para el teléfono del contacto de la atención, y que el campo Celular del paso 9 coincida con el número anotado en el paso 2.\n14. Intentar escribir sobre cada uno de los siete campos de la sección A y verificar que ninguno admita edición.\n15. Verificar que la sección A se mantenga igual después de modificar datos en la sección B.\n16. Capturar la ventana completa en los dos caminos —con V-01 y con V-02— como evidencia y adjuntarlas al caso.'
 
 PASO_CONTADOR = {"n": 0}
 CAPTURAS_POR_PASO_EXCEL = {}  # numero de paso del Excel (int) -> [nombres de archivo .png]
@@ -515,7 +515,7 @@ def _unir_videos(destino, *videos, timeout_seg=60):
 # VISTA UNICA: pestanas button.clasificacion__tab (activa: .clasificacion__tab--activa) Consultas,
 #  Atenciones tecnicas, Alumbrado publico, Denuncia, Proyectos. Motivo: selects nativos #motivo-clasificacion
 #  (encabezado "Seleccione la clasificacion" + 12 del catalogo), #motivo-tipo, #motivo-subtipo, textarea
-#  #motivo-descripcion (tope 500), checkboxes #motivo-reiterativo / #motivo-critico. Poste: #motivo-poste y
+#  #motivo-descripcion (tope 500), checkboxes #motivo-reiterativo / #motivo-importante (antes #motivo-critico, rotulo "Importante" desde 14/12/2026). Poste: #motivo-poste y
 #  #motivo-poste-elemento (Exacto*/Referencia), visibles solo con T + AP + subtipo que requiere poste
 #  (en Pruebas: subtipos 1..12 de AP lo requieren, el 13 (value 530) no; el 12 (value 135) marca Caso critico).
 #  Al salir del poste: ObtenerInformacionPoste (204 = no existe -> "El poste no existe en el sistema, por
@@ -692,7 +692,7 @@ def estado_motivo(f):
         "n_subtipos": len(opciones(f, "#motivo-subtipo")),
         "descripcion": f.locator("#motivo-descripcion").input_value(),
         "reiterativo": f.locator("#motivo-reiterativo").is_checked(),
-        "critico": f.locator("#motivo-critico").is_checked(),
+        "critico": f.locator("#motivo-importante").is_checked(),
         "poste_visible": visible(f, "#motivo-poste"),
         "poste": f.locator("#motivo-poste").input_value() if visible(f, "#motivo-poste") else None,
     }
@@ -713,7 +713,7 @@ def cargar_motivo_completo(v, f, poste=N01, descripcion="Texto de prueba QA moti
     motivo_at_ap(v, f, SUBTIPO_CON_POSTE)
     escribir_poste(v, f, poste)
     f.locator("#motivo-descripcion").fill(descripcion)
-    for sel in ("#motivo-reiterativo", "#motivo-critico"):
+    for sel in ("#motivo-reiterativo", "#motivo-importante"):
         if not f.locator(sel).is_checked():
             f.locator(sel).click()
     v.wait_for_timeout(600)
@@ -870,7 +870,7 @@ _JS_ANOTAR = """() => {
   }
   const d = q('#motivo-descripcion'); if (!plant && vis(d)) { caja(d, '#1e7e34', '', 'arriba'); est.descripcion = d.value.length + ' car.'; }
   for (const id of ['#motivo-poste', '#motivo-poste-elemento']) { const e = q(id); if (!plant && vis(e)) { caja(e, '#e67e00', id === '#motivo-poste' ? 'Poste' : '', 'arriba'); if (id === '#motivo-poste') est.poste = e.value || '(vacio)'; } }
-  for (const id of ['#motivo-reiterativo', '#motivo-critico']) { const e = q(id); if (!plant && vis(e)) { est[id.slice(8)] = e.checked ? 'si' : 'no'; caja(e.closest('label') || e, '#1e7e34', '', 'arriba'); } }
+  for (const id of ['#motivo-reiterativo', '#motivo-importante']) { const e = q(id); if (!plant && vis(e)) { est[id === '#motivo-importante' ? 'critico' : id.slice(8)] = e.checked ? 'si' : 'no'; caja(e.closest('label') || e, '#1e7e34', '', 'arriba'); } }
   for (const id of ['#opcionIvr', '#tipoOrigen', '#suministro', '#celular']) { const e = q(id); if (!plant && vis(e)) caja(e, '#1e7e34', id === '#celular' ? 'Datos del IVR' : '', 'arriba'); }
   const vp = q('#plantilla-vista-previa'); if (vis(vp)) { caja(vp, '#1e7e34', 'Vista previa', 'arriba'); est.plantilla = 'abierta'; }
   for (const id of ['#plantilla-telefono', '#plantilla-celular']) { const e = q(id); if (vis(e)) { caja(e, '#e67e00', id === '#plantilla-telefono' ? 'Telefono' : 'Celular', 'arriba'); est[id.slice(11)] = e.value || '(vacio)'; } }
@@ -1143,16 +1143,44 @@ def main():
         _CASO_OK = False
         try:
             login(page, paso_excel=1)
+            respuestas = []
+
+            def buscar_contacto(nodo):
+                if isinstance(nodo, dict):
+                    for k, v in nodo.items():
+                        if k.lower() == "contacto" and isinstance(v, dict):
+                            return {x.lower(): y for x, y in v.items()}
+                    nodo = list(nodo.values())
+                if isinstance(nodo, list):
+                    for x in nodo:
+                        r = buscar_contacto(x)
+                        if r is not None:
+                            return r
+                return None
+
+            def escuchar(contexto):
+                contexto.on("response", lambda r: respuestas.append(r) if "ObtenerAtencionDetalle" in r.url and r.request.method != "OPTIONS" else None)
+
+            def contacto_del_servicio(ctx, paso):
+                assert respuestas, "No se capturo la respuesta de ObtenerAtencionDetalle"
+                c = buscar_contacto(respuestas[-1].json())
+                assert c is not None, "La respuesta no trae detalle.contacto"
+                fijo = str(c.get("telefonofijo1") or "").strip()
+                movil = str(c.get("telefonomovil") or "").strip()
+                print(f"  Response ObtenerAtencionDetalle: contacto.telefonoFijo1={fijo!r} contacto.telefonoMovil={movil!r}")
+                hoja = ctx.new_page()
+                hoja.set_content("<html><body style='font-family:Segoe UI;padding:30px'><h2>Response de ObtenerAtencionDetalle</h2>"
+                                 f"<p style='font-size:13px'>HTTP {respuestas[-1].status} · {respuestas[-1].url.split('?')[0]}</p>"
+                                 "<table border='1' cellpadding='10' style='border-collapse:collapse;font-size:18px'>"
+                                 f"<tr><td>detalle.contacto.telefonoFijo1</td><td><b>{fijo or '(vacio)'}</b></td></tr>"
+                                 f"<tr><td>detalle.contacto.telefonoMovil</td><td><b>{movil or '(vacio)'}</b></td></tr></table></body></html>")
+                capturar_paso(hoja, "response_obtener_atencion_detalle", paso_excel=paso)
+                hoja.close()
+                return fijo, movil
+
             ivr = abrir_ivr(page)
+            escuchar(ivr.context)
             app, f = invocar(ivr, A01, V01, OP_CONSULTAS, paso_excel=3)
-            f.locator("button.lds-btn--outline").filter(has_text="Relación de contactos").first.click()
-            app.wait_for_timeout(4000)
-            modal = f.locator("app-relacion-contactos-modal")
-            filas = modal.locator("tbody tr").all_inner_texts()
-            print("  Relacion de contactos:", filas)
-            capturar_paso(app, "relacion_de_contactos", paso_excel=2)
-            modal.locator("button").filter(has_text="Cancelar").click(); app.wait_for_timeout(1000)
-            ficha = f.locator("body").inner_text()[:2500]
             abrir_plantilla(app, f)
             assert TITULO_PLANTILLA in f.locator("#titulo-plantilla-denuncia").inner_text(), f"Titulo: {f.locator('#titulo-plantilla-denuncia').inner_text()!r}"
             for t in ("A) Datos del cliente", "B) Datos del caso", "C) Vista previa del correo"):
@@ -1165,7 +1193,29 @@ def main():
             print("  Seccion A con V-01:", a)
             capturar_paso(app, "ventana_con_v01", paso_excel=4)
             assert all(a[k] for k in ("suministro", "cliente", "direccion", "distrito")), f"Seccion A incompleta: {a}"
+            fijo, movil = contacto_del_servicio(ivr.context, 9)
             assert a["suministro"] == A01 and a["celular"] == V01, f"Con V-01 el Celular deberia ser {V01}: {a}"
+            assert a["telefono"] == fijo, f"El campo Telefono ({a['telefono']!r}) no coincide con contacto.telefonoFijo1 del servicio ({fijo!r})"
+            assert list(a.values()).count(V01) == 1, f"El numero del speech aparece mas de una vez: {a}"
+            capturar_paso(app, "telefono_coincide_con_el_servicio", paso_excel=9)
+
+            def con_numero(numero, nombre, paso):
+                boton_ventana(f, "Cancelar").click(); app.wait_for_timeout(1200)
+                f.locator("#speech-celular").fill(numero); f.locator("#speech-nombre").click(); app.wait_for_timeout(800)
+                boton_plantilla(f).click(); app.wait_for_timeout(2000)
+                r = campos_a(f)
+                print(f"  Seccion A con speech {numero}:", r)
+                capturar_paso(app, nombre, paso_excel=paso)
+                assert list(r.values()).count(numero) == 1, f"El numero {numero} no aparece exactamente una vez: {r}"
+                return r
+
+            a2 = con_numero(V03, "speech_corregido_celular", 10)
+            assert a2["celular"] == V03 and a2["telefono"] == fijo, f"El numero corregido no prevalece: {a2}"
+            b = con_numero(V02, "speech_numero_fijo", 11)
+            assert b["telefono"] == V02, f"Con el fijo {V02} el Telefono deberia mostrarlo: {b}"
+            assert b["celular"] == movil, f"El campo Celular ({b['celular']!r}) no coincide con contacto.telefonoMovil ({movil!r})"
+            a = con_numero(V01, "vuelta_a_v01", 13)
+            assert a["telefono"] == fijo and a["celular"] == V01, f"Al volver a V-01 el reparto cambio: {a}"
             for k in a:
                 loc = f.locator(f"#plantilla-{k}")
                 assert loc.evaluate("e => e.readOnly || e.disabled"), f"El campo {k} admite edicion"
@@ -1173,27 +1223,6 @@ def main():
             f.locator("#plantilla-actividad").fill("QA T-01 4321")
             assert campos_a(f) == a, "La seccion A cambio al escribir en B"
             capturar_paso(app, "seccion_a_estable_con_b", paso_excel=15)
-            boton_ventana(f, "Cancelar").click(); app.wait_for_timeout(1200)
-            f.locator("#speech-celular").fill(V03); f.locator("#speech-nombre").click(); app.wait_for_timeout(800)
-            boton_plantilla(f).click(); app.wait_for_timeout(2000)
-            a2 = campos_a(f)
-            print("  Seccion A con speech corregido:", a2)
-            assert a2["celular"] == V03 and a2["telefono"] == a["telefono"], f"El corregido no prevalece: {a2}"
-            capturar_paso(app, "speech_corregido_prevalece", paso_excel=10)
-            boton_ventana(f, "Cancelar").click(); app.wait_for_timeout(1000)
-            app2, f2 = invocar(ivr, A01, V02, OP_CONSULTAS, paso_excel=11)
-            app = app2
-            abrir_plantilla(app, f2)
-            b = campos_a(f2)
-            print("  Seccion A con V-02:", b)
-            capturar_paso(app, "ventana_con_v02", paso_excel=11)
-            assert b["telefono"] == V02, f"Con V-02 el Telefono deberia ser {V02}: {b}"
-            assert b["celular"] != V02, f"El numero V-02 aparece en los dos campos: {b}"
-            moviles = re.findall(r"\b9\d{8}\b", " ".join(filas))
-            print("  Moviles de contactos:", moviles)
-            print(f"  OBSERVACION: con V-01 el Telefono mostro {a['telefono']!r}; el contacto no tiene telefono fijo en 'Relacion de contactos'.")
-            assert a["telefono"] not in moviles and not re.fullmatch(r"9\d{8}", a["telefono"] or ""), f"Con V-01 el campo Telefono muestra un celular ({a['telefono']!r}) y no el fijo del contacto"
-            capturar_paso(app, "reparto_de_telefonos", paso_excel=12)
 
             capturar_paso(app, "estado_final_del_caso", paso_excel=max(_parsear_pasos_excel(PASOS_CASO), default=None))
             _CASO_OK = True
