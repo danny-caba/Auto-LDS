@@ -10,8 +10,6 @@ import json, re, sys, datetime
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_framework"))
 from word_detallado import Doc, par, run, tabla
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from consultas_bd import para_caso
 
 RAIZ = Path(__file__).resolve().parent
 MATRIZ = json.load(open(RAIZ / "matriz_casos.json", encoding="utf-8"))
@@ -89,28 +87,7 @@ def armar(cp):
         for p in anot:
             d.add(par(runs=run(p.stem.replace("_", " "), b=True, color="C00000"), keep=True))
             d.imagen(p)
-    consultas, cruce = para_caso(cp, side)
-    k = 4 if fall else 3
-    d.add(par(f"{k}. Consultas a la base de datos", "Heading1"))
-    d.add(par(runs=run("Consultas de solo lectura a BD Informix (Pruebas), ejecutadas al armar este documento, después de la corrida.", i=True, size=19)))
-    for i, c in enumerate(consultas, 1):
-        d.add(par(f"Consulta {i}: {c['titulo']}", "Heading2"))
-        d.add(par(runs=run(f"Base {c['base']} · {c['hora']} · {len(c['filas'])} fila(s)", i=True, size=18, color="595959"), keep=True))
-        for l in c["sql"].splitlines():
-            d.add(par(runs=run(l, size=17, color="1F4E78"), ind=360, keep=True))
-        if c["filas"]:
-            n_col = len(c["cabecera"])
-            d.add(tabla([c["cabecera"]] + c["filas"][:40], [10200 // n_col] * n_col))
-            if len(c["filas"]) > 40:
-                d.add(par(runs=run(f"Se muestran 40 de {len(c['filas'])} filas.", i=True, size=18)))
-        else:
-            d.add(par(runs=run("La consulta no devuelve filas.", i=True)))
-    d.add(par("Contraste entre la base de datos y la pantalla", "Heading2"))
-    d.add(tabla([["Dato", "Base de datos", "Pantalla / servicio", "Resultado"]] + cruce, [3200, 2800, 2800, 1400]))
-    for f in cruce:
-        if f[3] != "Coincide":
-            print(f"  REVISAR {cp}: {f}")
-    k = str(k + 1)
+    k = "4" if fall else "3"
     d.add(par(f"{k}. Resultado esperado y conclusión", "Heading1"))
     for l in m["esperado"].splitlines():
         d.add(par(runs=run(l), ind=360))

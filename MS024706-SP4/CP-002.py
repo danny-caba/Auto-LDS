@@ -506,7 +506,7 @@ def _unir_videos(destino, *videos, timeout_seg=60):
 # VISTA UNICA: pestanas button.clasificacion__tab (activa: .clasificacion__tab--activa) Consultas,
 #  Atenciones tecnicas, Alumbrado publico, Denuncia, Proyectos. Motivo: selects nativos #motivo-clasificacion
 #  (encabezado "Seleccione la clasificacion" + 12 del catalogo), #motivo-tipo, #motivo-subtipo, textarea
-#  #motivo-descripcion (tope 500), checkboxes #motivo-reiterativo / #motivo-importante (antes #motivo-critico, rotulo "Importante" desde 14/12/2026). Poste: #motivo-poste y
+#  #motivo-descripcion (tope 500), checkboxes #motivo-reiterativo / #motivo-critico. Poste: #motivo-poste y
 #  #motivo-poste-elemento (Exacto*/Referencia), visibles solo con T + AP + subtipo que requiere poste
 #  (en Pruebas: subtipos 1..12 de AP lo requieren, el 13 (value 530) no; el 12 (value 135) marca Caso critico).
 #  Al salir del poste: ObtenerInformacionPoste (204 = no existe -> "El poste no existe en el sistema, por
@@ -683,7 +683,7 @@ def estado_motivo(f):
         "n_subtipos": len(opciones(f, "#motivo-subtipo")),
         "descripcion": f.locator("#motivo-descripcion").input_value(),
         "reiterativo": f.locator("#motivo-reiterativo").is_checked(),
-        "critico": f.locator("#motivo-importante").is_checked(),
+        "critico": f.locator("#motivo-critico").is_checked(),
         "poste_visible": visible(f, "#motivo-poste"),
         "poste": f.locator("#motivo-poste").input_value() if visible(f, "#motivo-poste") else None,
     }
@@ -704,7 +704,7 @@ def cargar_motivo_completo(v, f, poste=N01, descripcion="Texto de prueba QA moti
     motivo_at_ap(v, f, SUBTIPO_CON_POSTE)
     escribir_poste(v, f, poste)
     f.locator("#motivo-descripcion").fill(descripcion)
-    for sel in ("#motivo-reiterativo", "#motivo-importante"):
+    for sel in ("#motivo-reiterativo", "#motivo-critico"):
         if not f.locator(sel).is_checked():
             f.locator(sel).click()
     v.wait_for_timeout(600)
@@ -861,7 +861,7 @@ _JS_ANOTAR = """() => {
   }
   const d = q('#motivo-descripcion'); if (!plant && vis(d)) { caja(d, '#1e7e34', '', 'arriba'); est.descripcion = d.value.length + ' car.'; }
   for (const id of ['#motivo-poste', '#motivo-poste-elemento']) { const e = q(id); if (!plant && vis(e)) { caja(e, '#e67e00', id === '#motivo-poste' ? 'Poste' : '', 'arriba'); if (id === '#motivo-poste') est.poste = e.value || '(vacio)'; } }
-  for (const id of ['#motivo-reiterativo', '#motivo-importante']) { const e = q(id); if (!plant && vis(e)) { est[id === '#motivo-importante' ? 'critico' : id.slice(8)] = e.checked ? 'si' : 'no'; caja(e.closest('label') || e, '#1e7e34', '', 'arriba'); } }
+  for (const id of ['#motivo-reiterativo', '#motivo-critico']) { const e = q(id); if (!plant && vis(e)) { est[id.slice(8)] = e.checked ? 'si' : 'no'; caja(e.closest('label') || e, '#1e7e34', '', 'arriba'); } }
   for (const id of ['#opcionIvr', '#tipoOrigen', '#suministro', '#celular']) { const e = q(id); if (!plant && vis(e)) caja(e, '#1e7e34', id === '#celular' ? 'Datos del IVR' : '', 'arriba'); }
   const vp = q('#plantilla-vista-previa'); if (vis(vp)) { caja(vp, '#1e7e34', 'Vista previa', 'arriba'); est.plantilla = 'abierta'; }
   for (const id of ['#plantilla-telefono', '#plantilla-celular']) { const e = q(id); if (vis(e)) { caja(e, '#e67e00', id === '#plantilla-telefono' ? 'Telefono' : 'Celular', 'arriba'); est[id.slice(11)] = e.value || '(vacio)'; } }

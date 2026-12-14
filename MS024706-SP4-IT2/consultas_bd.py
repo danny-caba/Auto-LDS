@@ -1,5 +1,5 @@
 """
-consultas_bd.py - Consultas de SOLO LECTURA a Informix (Pruebas) para el Word detallado de MS024706-SP4, con el
+consultas_bd.py - Consultas de SOLO LECTURA a Informix (Pruebas) para el Word detallado de MS024706-SP4-IT2, con el
 contraste contra lo que la corrida imprimio en reportes/logs/CP-0XX.log. No escribe en la BD ni ejecuta CPxxx.py.
 """
 import ast, re, sys, unicodedata
