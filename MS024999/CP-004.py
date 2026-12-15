@@ -2,23 +2,23 @@
 CP-004 - Cliente en facturación con la agenda del sector fuera de estado E
 
 RF: RF-02  |  CU: CU-01
-Descripcion: Verificar que, con un cliente en facturación y la agenda de facturación de su sector en un estado distinto de E, la web permita finalizar la orden MANSER, registre la finalización como pendiente con origen WEB y muestre el mensaje “El Cliente está en etapa de facturación, la finalización del MANSER ha sido ingresado y pendiente de actualizar.” Trazabilidad: CU-01, RN-02, RN-03, CA-05.
+Descripcion: Verificar que, con un cliente en facturación y la agenda de facturación de su sector en un estado distinto de E, la web permita finalizar la orden MANSER, registre la finalización como pendiente con origen WEB y muestre el mensaje “El Cliente está en etapa de facturación, la finalización del MANSER ha sido ingresado y pendiente de actualizar.” Trazabilidad: CU-01, RN-02, RN-03, CA-05. Datos usados en esta corrida: Orden 4125215 / cliente 1816496 (sector 6 sin agenda en E) en lugar de la 4125217.
 Precondiciones: *Cliente en facturación (estado de facturación distinto de "0").
 *Agenda de facturación del sector del cliente en un estado distinto de E.
 *Lectura del período en un estado distinto de CA, CR1, CR2, R y CF (no confirmada).
 *Debe asignarse el rol funcional: MANSER.0000
 *Orden MANSER en estado Requerimiento, con la acción CAMBIO del medidor actual instalado en el suministro.
-Datos: - Orden MANSER: 4125217 (Requerimiento).
+Datos: Orden 4125215 / cliente 1816496 (sector 6 sin agenda en E) en lugar de la 4125217. (datos de la matriz: - Orden MANSER: 4125217 (Requerimiento).
 - Cliente: 1824286, sector 7, estado de facturación S.
 - Agenda de facturación: sector 7, fecha de proceso 11/07/2026, estado L.
 - Lectura del período 2026/07: estado R1N (no confirmada).
 - Medidor actual: 3005688 SAX.
-- Usuario: EMPGHUS7.
+- Usuario: EMPGHUS7.)
 Resultado esperado: La web permite finalizar la orden, muestra el mensaje “El Cliente está en etapa de facturación, la finalización del MANSER ha sido ingresado y pendiente de actualizar.” y cierra la ventana de la orden. La finalización queda registrada en MM_CARGA_FINALIZA con origen WEB y estado pendiente, y la orden se mantiene en Requerimiento hasta que la tarea programada de finalización de MANSER pendientes la complete.
 
 Pasos a seguir:
 1. Validar en la base de datos las precondiciones: cliente en facturación, agenda de facturación del sector en un estado distinto de E, lectura del período no confirmada, orden en Requerimiento, medidor actual instalado y rol funcional MANSER.0000 del usuario.
-2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 4125217 y abrirla con Ver Orden.
+2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 4125215 y abrirla con Ver Orden.
 3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar y fecha de instalación) y hacer clic en Finalizar.
 4. Validar el mensaje mostrado y que, al aceptarlo, la web cierra la ventana de la orden.
 5. Verificar en la base de datos el registro en MM_CARGA_FINALIZA y que la orden se mantiene en Requerimiento.
@@ -83,9 +83,9 @@ EVIDENCIA.mkdir(parents=True, exist_ok=True)
 NOMBRE_CASO = 'Cliente en facturación con la agenda del sector fuera de estado E'
 RF_CASO = 'RF-02'
 CU_CASO = 'CU-01'
-DESCRIPCION_CASO = 'Verificar que, con un cliente en facturación y la agenda de facturación de su sector en un estado distinto de E, la web permita finalizar la orden MANSER, registre la finalización como pendiente con origen WEB y muestre el mensaje “El Cliente está en etapa de facturación, la finalización del MANSER ha sido ingresado y pendiente de actualizar.” Trazabilidad: CU-01, RN-02, RN-03, CA-05.'
+DESCRIPCION_CASO = 'Verificar que, con un cliente en facturación y la agenda de facturación de su sector en un estado distinto de E, la web permita finalizar la orden MANSER, registre la finalización como pendiente con origen WEB y muestre el mensaje “El Cliente está en etapa de facturación, la finalización del MANSER ha sido ingresado y pendiente de actualizar.” Trazabilidad: CU-01, RN-02, RN-03, CA-05. Datos usados en esta corrida: Orden 4125215 / cliente 1816496 (sector 6 sin agenda en E) en lugar de la 4125217.'
 RESULTADO_ESPERADO_CASO = 'La web permite finalizar la orden, muestra el mensaje “El Cliente está en etapa de facturación, la finalización del MANSER ha sido ingresado y pendiente de actualizar.” y cierra la ventana de la orden. La finalización queda registrada en MM_CARGA_FINALIZA con origen WEB y estado pendiente, y la orden se mantiene en Requerimiento hasta que la tarea programada de finalización de MANSER pendientes la complete.'
-PASOS_CASO = '1. Validar en la base de datos las precondiciones: cliente en facturación, agenda de facturación del sector en un estado distinto de E, lectura del período no confirmada, orden en Requerimiento, medidor actual instalado y rol funcional MANSER.0000 del usuario.\n2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 4125217 y abrirla con Ver Orden.\n3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar y fecha de instalación) y hacer clic en Finalizar.\n4. Validar el mensaje mostrado y que, al aceptarlo, la web cierra la ventana de la orden.\n5. Verificar en la base de datos el registro en MM_CARGA_FINALIZA y que la orden se mantiene en Requerimiento.'
+PASOS_CASO = '1. Validar en la base de datos las precondiciones: cliente en facturación, agenda de facturación del sector en un estado distinto de E, lectura del período no confirmada, orden en Requerimiento, medidor actual instalado y rol funcional MANSER.0000 del usuario.\n2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 4125215 y abrirla con Ver Orden.\n3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar y fecha de instalación) y hacer clic en Finalizar.\n4. Validar el mensaje mostrado y que, al aceptarlo, la web cierra la ventana de la orden.\n5. Verificar en la base de datos el registro en MM_CARGA_FINALIZA y que la orden se mantiene en Requerimiento.'
 
 PASO_CONTADOR = {"n": 0}
 CAPTURAS_POR_PASO_EXCEL = {}  # numero de paso del Excel (int) -> [nombres de archivo .png]
@@ -497,6 +497,64 @@ def _unir_videos(destino, *videos, timeout_seg=60):
         lista.unlink(missing_ok=True)
 
 
+# ---- Capturas ANOTADAS en vivo (patron de _framework/anotar_evidencia.py; el CPxxx.py es autonomo) ----
+ROJO, VERDE, NARANJA, AZUL = "#d00000", "#1e7e34", "#e67e00", "#1f4e78"
+_JS_MARCAR = """(el, [texto, color]) => { const d = el.ownerDocument, r = el.getBoundingClientRect();
+  const b = d.createElement('div'); b.className = '__qa_marca';
+  Object.assign(b.style, {position:'fixed', left:(r.left-4)+'px', top:(r.top-4)+'px', width:(r.width+8)+'px', height:(r.height+8)+'px',
+    border:'4px solid '+color, borderRadius:'6px', zIndex:2147483646, pointerEvents:'none', boxSizing:'border-box'});
+  d.body.appendChild(b);
+  if (!texto) return;
+  const l = d.createElement('div'); l.className = '__qa_marca'; l.innerText = texto;
+  Object.assign(l.style, {position:'fixed', top:Math.max(4, r.top-34)+'px', left:Math.max(4, Math.min(r.left, d.documentElement.clientWidth-340))+'px',
+    maxWidth:'330px', background:color, color:'#fff', font:'bold 14px Segoe UI, Arial', padding:'5px 9px', borderRadius:'6px',
+    zIndex:2147483647, pointerEvents:'none'});
+  d.body.appendChild(l); }"""
+_JS_FRANJA = """([t, c]) => { const d = document.createElement('div'); d.className = '__qa_marca'; d.innerText = t;
+  Object.assign(d.style, {position:'fixed', left:'8px', right:'8px', bottom:'10px', background:c, color:'#fff',
+    font:'bold 16px Segoe UI, Arial', padding:'10px 16px', borderRadius:'8px', zIndex:2147483647, textAlign:'center'});
+  document.body.appendChild(d); }"""
+
+
+def capturar_anotada(app, frame, nombre, paso_excel, texto, marcas=(), color=VERDE):
+    """Marca en vivo [(selector, etiqueta, color)] dentro del iframe, agrega la franja y captura.
+    La anotacion nunca rompe el caso (si un elemento no existe, solo avisa)."""
+    for selector, etiqueta, col in marcas:
+        try:
+            el = frame.locator(selector).first
+            el.scroll_into_view_if_needed(timeout=3000)
+            el.element_handle(timeout=3000).evaluate(_JS_MARCAR, [etiqueta, col])
+        except Exception as e:
+            print(f"  (aviso) no se pudo marcar {selector}: {str(e)[:80]}")
+    try:
+        app.evaluate(_JS_FRANJA, [texto, color])
+    except Exception as e:
+        print(f"  (aviso) sin franja: {str(e)[:80]}")
+    capturar_paso(app, nombre, paso_excel=paso_excel)
+    try:
+        app.evaluate("() => document.querySelectorAll('.__qa_marca').forEach(x => x.remove())")
+        frame.locator("body").evaluate("e => e.ownerDocument.querySelectorAll('.__qa_marca').forEach(x => x.remove())")
+    except Exception as e:
+        print(f"  (aviso) no se pudieron limpiar las marcas: {str(e)[:80]}")
+
+
+def lectura_de_retiro(frame):
+    return str(int(float(frame.locator("#txtMAActUltimaLectura").input_value())) + 6)
+
+
+def texto_pantalla(frame):
+    return " ".join(frame.locator("body").inner_text().split())
+
+
+def marcas_datos():
+    return [("#txtMAActLecturaRetiro:visible", "Lectura de retiro", AZUL),
+            ("#txtMIActNumero:visible", "Medidor a instalar", AZUL),
+            ("#fechaInstalacionMedidor:visible", "Fecha de instalacion", AZUL)]
+
+
+AVISO = [(".alertify .ajs-dialog:visible", "", VERDE)]
+VALIDACION = [("#Error1:visible", "Mensaje mostrado", VERDE)]
+
 #
 # Modulo: Administrador de Solicitudes (MVC clasica) - Mantenimiento de Servicio (MANSER)
 # Descubierto/validado en vivo en MS024999 (20/11/2026).
@@ -896,28 +954,29 @@ def main():
         _CASO_OK = False
         try:
             login(page, paso_excel=1)
-            # Orden 4125346 (RQ, cliente 4043034 en facturacion, sector 7 con agenda NO en E, lectura 2026/07 = R1N no confirmada;
-            # sustituye a la 4125217 de la matriz, que ya tiene una finalizacion pendiente). Sin modificar datos: la reversa por BD
-            # (_cp004_ms024999_bd.py restaurar) solo borra la fila pendiente creada en mm_carga_finaliza.
+            # Orden 4125215 (RQ, cliente 1816496 en facturacion S, sector 6 sin agenda en E, lectura 2026/07 = P no confirmada);
+            # sustituye a la 4125217 de la matriz. La fila pendiente creada en mm_carga_finaliza se borra despues por BD.
             MSG_OK = "El Cliente está en etapa de facturación, la finalización del MANSER ha sido ingresado y pendiente de actualizar."
             app, frame = abrir_administrador_solicitudes(page, paso_excel=2)
-            ver_orden(app, frame, 4125346)
-            assert "Estado : Requerimiento" in " ".join(frame.locator("body").inner_text().split()), "La orden 4125346 no esta en Requerimiento"
-            capturar_paso(app, "orden_4125346_abierta", paso_excel=2)
-            ultima = frame.locator("#txtMAActUltimaLectura").input_value()
-            lectura_retiro = str(int(float(ultima)) + 6)
+            ver_orden(app, frame, 4125215)
+            assert "Estado : Requerimiento" in texto_pantalla(frame), "La orden 4125215 no esta en Requerimiento"
+            capturar_anotada(app, frame, "orden_4125215_abierta", 2,
+                "Orden 4125215 en Requerimiento. Cliente 1816496 en facturacion, agenda del sector 6 fuera de estado E, lectura P (no confirmada).", color=AZUL)
             elegir_medidor_a_instalar(app, frame, "264619", "HXG")
-            datos_finalizacion(app, frame, lectura_retiro, "2026-11-20")
-            capturar_paso(app, "datos_de_finalizacion", paso_excel=3)
+            datos_finalizacion(app, frame, lectura_de_retiro(frame), date.today().isoformat())
+            capturar_anotada(app, frame, "datos_de_finalizacion", 3, "Datos de finalizacion antes de Finalizar.", marcas_datos(), AZUL)
             confirmaciones, aviso = finalizar_con_confirmaciones(app, frame, capturar=lambda nombre: capturar_paso(app, nombre, paso_excel=3))
             print(f"  Confirmaciones: {confirmaciones!r}")
             print(f"  Aviso: {aviso!r}")
-            capturar_paso(app, "mensaje_de_finalizacion_pendiente", paso_excel=4)
-            assert aviso is not None and MSG_OK in aviso, f"Mensaje inesperado: {aviso!r}"
+            ok = aviso is not None and MSG_OK in aviso
+            capturar_anotada(app, frame, "mensaje_de_finalizacion_pendiente", 4,
+                "La finalizacion queda registrada como pendiente (RN-03)." if ok else "ERROR: mensaje distinto al esperado.",
+                AVISO if ok else VALIDACION, VERDE if ok else ROJO)
+            assert ok, f"Mensaje inesperado: {aviso!r}"
             cerrar_aviso(app, frame)
             app.wait_for_timeout(2000)
-            assert "Mantenimiento de Servicio - Orden" not in " ".join(frame.locator("body").inner_text().split()), "La ventana de la orden no se cerro tras el mensaje"
-            capturar_paso(app, "ventana_de_la_orden_cerrada", paso_excel=4)
+            assert "Mantenimiento de Servicio - Orden" not in texto_pantalla(frame), "La ventana de la orden no se cerro tras el mensaje"
+            capturar_anotada(app, frame, "ventana_de_la_orden_cerrada", 4, "La web cerro la ventana de la orden 4125215.")
 
             capturar_paso(app, "estado_final_del_caso", paso_excel=max(_parsear_pasos_excel(PASOS_CASO), default=None))
             _CASO_OK = True

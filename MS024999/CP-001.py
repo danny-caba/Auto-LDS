@@ -2,21 +2,21 @@
 CP-001 - Cliente en facturación con la lectura no confirmada
 
 RF: RF-01  |  CU: CU-01
-Descripcion: Verificar que, con un cliente en facturación, la agenda de facturación de su sector en estado E y la lectura del período en un estado distinto de CA, CR1, CR2, R y CF, la web no permita finalizar la orden MANSER y muestre el mensaje “No es posible cambiar el medidor del cliente debido a que se encuentra en facturación.” Trazabilidad: CU-01, RN-02, CA-01.
+Descripcion: Verificar que, con un cliente en facturación, la agenda de facturación de su sector en estado E y la lectura del período en un estado distinto de CA, CR1, CR2, R y CF, la web no permita finalizar la orden MANSER y muestre el mensaje “No es posible cambiar el medidor del cliente debido a que se encuentra en facturación.” Trazabilidad: CU-01, RN-02, CA-01. Datos usados en esta corrida: Orden 4127240 / cliente 4026807 en lugar de la 3984331 (su cliente ya no esta en facturacion).
 Precondiciones: *Cliente en facturación (estado de facturación distinto de "0").
 *Agenda de facturación del sector del cliente en estado E.
 *Lectura del período en un estado distinto de CA, CR1, CR2, R y CF.
 *Orden MANSER en estado Requerimiento, con el medidor actual instalado en el suministro.
-Datos: - Orden MANSER: 3984331 (Requerimiento).
+Datos: Orden 4127240 / cliente 4026807 en lugar de la 3984331 (su cliente ya no esta en facturacion). (datos de la matriz: - Orden MANSER: 3984331 (Requerimiento).
 - Cliente: 1950823, sector 1, estado de facturación S.
 - Agenda de facturación: sector 1, fecha de proceso 03/10/2026, estado E.
 - Lectura del período 2026/10: estado A (no confirmada).
-- Medidor actual: 3106375 TEC.
+- Medidor actual: 3106375 TEC.)
 Resultado esperado: La web no permite finalizar la orden y muestra el mensaje “No es posible cambiar el medidor del cliente debido a que se encuentra en facturación.” La orden se mantiene en estado Requerimiento y no se registra en la tabla de finalizaciones pendientes (MM_CARGA_FINALIZA).
 
 Pasos a seguir:
 1. Validar en la base de datos las precondiciones: cliente en facturación, agenda de facturación del sector en estado E, lectura del período no confirmada, orden en Requerimiento y medidor actual instalado.
-2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 3984331 y abrirla con Ver Orden.
+2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 4127240 y abrirla con Ver Orden.
 3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar y fecha de instalación) y hacer clic en Finalizar.
 4. Validar el mensaje mostrado.
 5. Verificar en la base de datos que la orden se mantiene en Requerimiento y no se registró en MM_CARGA_FINALIZA.
@@ -81,9 +81,9 @@ EVIDENCIA.mkdir(parents=True, exist_ok=True)
 NOMBRE_CASO = 'Cliente en facturación con la lectura no confirmada'
 RF_CASO = 'RF-01'
 CU_CASO = 'CU-01'
-DESCRIPCION_CASO = 'Verificar que, con un cliente en facturación, la agenda de facturación de su sector en estado E y la lectura del período en un estado distinto de CA, CR1, CR2, R y CF, la web no permita finalizar la orden MANSER y muestre el mensaje “No es posible cambiar el medidor del cliente debido a que se encuentra en facturación.” Trazabilidad: CU-01, RN-02, CA-01.'
+DESCRIPCION_CASO = 'Verificar que, con un cliente en facturación, la agenda de facturación de su sector en estado E y la lectura del período en un estado distinto de CA, CR1, CR2, R y CF, la web no permita finalizar la orden MANSER y muestre el mensaje “No es posible cambiar el medidor del cliente debido a que se encuentra en facturación.” Trazabilidad: CU-01, RN-02, CA-01. Datos usados en esta corrida: Orden 4127240 / cliente 4026807 en lugar de la 3984331 (su cliente ya no esta en facturacion).'
 RESULTADO_ESPERADO_CASO = 'La web no permite finalizar la orden y muestra el mensaje “No es posible cambiar el medidor del cliente debido a que se encuentra en facturación.” La orden se mantiene en estado Requerimiento y no se registra en la tabla de finalizaciones pendientes (MM_CARGA_FINALIZA).'
-PASOS_CASO = '1. Validar en la base de datos las precondiciones: cliente en facturación, agenda de facturación del sector en estado E, lectura del período no confirmada, orden en Requerimiento y medidor actual instalado.\n2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 3984331 y abrirla con Ver Orden.\n3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar y fecha de instalación) y hacer clic en Finalizar.\n4. Validar el mensaje mostrado.\n5. Verificar en la base de datos que la orden se mantiene en Requerimiento y no se registró en MM_CARGA_FINALIZA.'
+PASOS_CASO = '1. Validar en la base de datos las precondiciones: cliente en facturación, agenda de facturación del sector en estado E, lectura del período no confirmada, orden en Requerimiento y medidor actual instalado.\n2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 4127240 y abrirla con Ver Orden.\n3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar y fecha de instalación) y hacer clic en Finalizar.\n4. Validar el mensaje mostrado.\n5. Verificar en la base de datos que la orden se mantiene en Requerimiento y no se registró en MM_CARGA_FINALIZA.'
 
 PASO_CONTADOR = {"n": 0}
 CAPTURAS_POR_PASO_EXCEL = {}  # numero de paso del Excel (int) -> [nombres de archivo .png]
@@ -495,6 +495,64 @@ def _unir_videos(destino, *videos, timeout_seg=60):
         lista.unlink(missing_ok=True)
 
 
+# ---- Capturas ANOTADAS en vivo (patron de _framework/anotar_evidencia.py; el CPxxx.py es autonomo) ----
+ROJO, VERDE, NARANJA, AZUL = "#d00000", "#1e7e34", "#e67e00", "#1f4e78"
+_JS_MARCAR = """(el, [texto, color]) => { const d = el.ownerDocument, r = el.getBoundingClientRect();
+  const b = d.createElement('div'); b.className = '__qa_marca';
+  Object.assign(b.style, {position:'fixed', left:(r.left-4)+'px', top:(r.top-4)+'px', width:(r.width+8)+'px', height:(r.height+8)+'px',
+    border:'4px solid '+color, borderRadius:'6px', zIndex:2147483646, pointerEvents:'none', boxSizing:'border-box'});
+  d.body.appendChild(b);
+  if (!texto) return;
+  const l = d.createElement('div'); l.className = '__qa_marca'; l.innerText = texto;
+  Object.assign(l.style, {position:'fixed', top:Math.max(4, r.top-34)+'px', left:Math.max(4, Math.min(r.left, d.documentElement.clientWidth-340))+'px',
+    maxWidth:'330px', background:color, color:'#fff', font:'bold 14px Segoe UI, Arial', padding:'5px 9px', borderRadius:'6px',
+    zIndex:2147483647, pointerEvents:'none'});
+  d.body.appendChild(l); }"""
+_JS_FRANJA = """([t, c]) => { const d = document.createElement('div'); d.className = '__qa_marca'; d.innerText = t;
+  Object.assign(d.style, {position:'fixed', left:'8px', right:'8px', bottom:'10px', background:c, color:'#fff',
+    font:'bold 16px Segoe UI, Arial', padding:'10px 16px', borderRadius:'8px', zIndex:2147483647, textAlign:'center'});
+  document.body.appendChild(d); }"""
+
+
+def capturar_anotada(app, frame, nombre, paso_excel, texto, marcas=(), color=VERDE):
+    """Marca en vivo [(selector, etiqueta, color)] dentro del iframe, agrega la franja y captura.
+    La anotacion nunca rompe el caso (si un elemento no existe, solo avisa)."""
+    for selector, etiqueta, col in marcas:
+        try:
+            el = frame.locator(selector).first
+            el.scroll_into_view_if_needed(timeout=3000)
+            el.element_handle(timeout=3000).evaluate(_JS_MARCAR, [etiqueta, col])
+        except Exception as e:
+            print(f"  (aviso) no se pudo marcar {selector}: {str(e)[:80]}")
+    try:
+        app.evaluate(_JS_FRANJA, [texto, color])
+    except Exception as e:
+        print(f"  (aviso) sin franja: {str(e)[:80]}")
+    capturar_paso(app, nombre, paso_excel=paso_excel)
+    try:
+        app.evaluate("() => document.querySelectorAll('.__qa_marca').forEach(x => x.remove())")
+        frame.locator("body").evaluate("e => e.ownerDocument.querySelectorAll('.__qa_marca').forEach(x => x.remove())")
+    except Exception as e:
+        print(f"  (aviso) no se pudieron limpiar las marcas: {str(e)[:80]}")
+
+
+def lectura_de_retiro(frame):
+    return str(int(float(frame.locator("#txtMAActUltimaLectura").input_value())) + 6)
+
+
+def texto_pantalla(frame):
+    return " ".join(frame.locator("body").inner_text().split())
+
+
+def marcas_datos():
+    return [("#txtMAActLecturaRetiro:visible", "Lectura de retiro", AZUL),
+            ("#txtMIActNumero:visible", "Medidor a instalar", AZUL),
+            ("#fechaInstalacionMedidor:visible", "Fecha de instalacion", AZUL)]
+
+
+AVISO = [(".alertify .ajs-dialog:visible", "", VERDE)]
+VALIDACION = [("#Error1:visible", "Mensaje mostrado", VERDE)]
+
 #
 # Modulo: Administrador de Solicitudes (MVC clasica) - Mantenimiento de Servicio (MANSER)
 # Descubierto/validado en vivo en MS024999 (20/11/2026).
@@ -894,23 +952,28 @@ def main():
         _CASO_OK = False
         try:
             login(page, paso_excel=1)
-            # Orden 3984331 (RQ, cliente 1950823 en facturacion, agenda sector 1 estado E, lectura 2026/10 = A no
-            # confirmada). Medidor a instalar HXG 264617 (sin uso en ninguna finalizacion pendiente). Se espera rechazo.
+            # Orden 4127240 (RQ, cliente 4026807 en facturacion S, agenda sector 1 estado E 03/10/2026, lectura 2026/10 = A
+            # no confirmada). Sustituye a la 3984331 de la matriz (su cliente ya no esta en facturacion). Se espera rechazo.
             app, frame = abrir_administrador_solicitudes(page, paso_excel=2)
-            ver_orden(app, frame, 3984331)
-            texto_orden = " ".join(frame.locator("body").inner_text().split())
-            assert "Mantenimiento de Servicio - Orden : 3984331" in texto_orden and "Estado : Requerimiento" in texto_orden, f"La orden no esta en Requerimiento: {texto_orden[:200]!r}"
-            capturar_paso(app, "orden_3984331_en_requerimiento", paso_excel=2)
+            ver_orden(app, frame, 4127240)
+            assert "Estado : Requerimiento" in texto_pantalla(frame), "La orden 4127240 no esta en Requerimiento"
+            capturar_anotada(app, frame, "orden_4127240_en_requerimiento", 2,
+                "Orden 4127240 en Requerimiento. Cliente 4026807 en facturacion, agenda sector 1 en E, lectura 2026/10 = A (no confirmada).", color=AZUL)
             elegir_medidor_a_instalar(app, frame, "264617", "HXG")
-            datos_finalizacion(app, frame, "1490", "2026-11-20")
-            capturar_paso(app, "datos_de_finalizacion_ingresados", paso_excel=3)
-            mensaje = finalizar_y_leer_mensaje(app, frame)
+            datos_finalizacion(app, frame, lectura_de_retiro(frame), date.today().isoformat())
+            capturar_anotada(app, frame, "datos_de_finalizacion_ingresados", 3, "Datos de finalizacion ingresados antes de Finalizar.", marcas_datos(), AZUL)
+            confirmaciones, mensaje = finalizar_con_confirmaciones(app, frame, capturar=lambda n: capturar_paso(app, n, paso_excel=3))
+            print(f"  Confirmaciones: {confirmaciones!r}")
             print(f"  Mensaje: {mensaje!r}")
-            capturar_paso(app, "mensaje_de_validacion", paso_excel=4)
-            assert mensaje == "No es posible cambiar el medidor del cliente debido a que se encuentra en facturación.", f"Mensaje inesperado: {mensaje!r}"
+            ESPERADO = "No es posible cambiar el medidor del cliente debido a que se encuentra en facturación."
+            ok = mensaje == ESPERADO
+            capturar_anotada(app, frame, "mensaje_de_validacion", 4,
+                "La web NO permite finalizar y muestra el mensaje de la RN-02." if ok else "ERROR: mensaje distinto al esperado.",
+                VALIDACION if ok else AVISO, VERDE if ok else ROJO)
+            assert ok, f"Mensaje inesperado: {mensaje!r}"
             cerrar_ventana_validacion(app, frame)
-            assert "Estado : Requerimiento" in " ".join(frame.locator("body").inner_text().split()), "La orden ya no figura en Requerimiento"
-            capturar_paso(app, "orden_se_mantiene_en_requerimiento", paso_excel=5)
+            assert "Estado : Requerimiento" in texto_pantalla(frame), "La orden ya no figura en Requerimiento"
+            capturar_anotada(app, frame, "orden_se_mantiene_en_requerimiento", 5, "La orden 4127240 se mantiene en Requerimiento.")
 
             capturar_paso(app, "estado_final_del_caso", paso_excel=max(_parsear_pasos_excel(PASOS_CASO), default=None))
             _CASO_OK = True

@@ -2,20 +2,20 @@
 CP-005 - Cliente que no está en facturación (regresión)
 
 RF: RF-02  |  CU: CU-01
-Descripcion: Verificar que, con un cliente que no está en facturación (estado de facturación "0"), la web finalice la orden MANSER como hoy, sin registrarla como pendiente. Trazabilidad: CU-01, RN-02, CA-06.
+Descripcion: Verificar que, con un cliente que no está en facturación (estado de facturación "0"), la web finalice la orden MANSER como hoy, sin registrarla como pendiente. Trazabilidad: CU-01, RN-02, CA-06. Datos usados en esta corrida: Orden 3984452 / cliente 4015792 en lugar de la 3986587 (ya finalizada). Medidor a instalar 264617 HXG.
 Precondiciones: *Cliente que no está en facturación (estado de facturación "0").
 *Debe asignarse el rol funcional: MANSER.0000
 *Orden MANSER en estado Requerimiento, con la acción CAMBIO del medidor actual instalado en el suministro.
-Datos: - Orden MANSER: 3986587 (Requerimiento).
+Datos: Orden 3984452 / cliente 4015792 en lugar de la 3986587 (ya finalizada). Medidor a instalar 264617 HXG. (datos de la matriz: - Orden MANSER: 3986587 (Requerimiento).
 - Cliente: 1801465, sector 13, estado de facturación 0.
 - Medidor actual: 7146221 HXG. Medidor a instalar: 235843 HXG.
-- Usuario: EMPGHUS7.
+- Usuario: EMPGHUS7.)
 Resultado esperado: La web finaliza la orden como hoy: la orden pasa a estado Finalizado y no se registra en MM_CARGA_FINALIZA.
 
 Pasos a seguir:
 1. Validar en la base de datos las precondiciones: cliente que no está en facturación, orden en Requerimiento, medidor actual instalado y rol funcional MANSER.0000 del usuario.
-2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 3986587 y abrirla con Ver Orden.
-3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar 235843 HXG y fecha de instalación) y hacer clic en Finalizar.
+2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 3984452 y abrirla con Ver Orden.
+3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar 264617 HXG y fecha de instalación) y hacer clic en Finalizar.
 4. Validar que la web finaliza la orden y muestra el mensaje "MANSER Finalizado correctamente."
 5. Verificar en la base de datos que la orden quedó en estado Finalizado y no se registró en MM_CARGA_FINALIZA.
 """
@@ -79,9 +79,9 @@ EVIDENCIA.mkdir(parents=True, exist_ok=True)
 NOMBRE_CASO = 'Cliente que no está en facturación (regresión)'
 RF_CASO = 'RF-02'
 CU_CASO = 'CU-01'
-DESCRIPCION_CASO = 'Verificar que, con un cliente que no está en facturación (estado de facturación "0"), la web finalice la orden MANSER como hoy, sin registrarla como pendiente. Trazabilidad: CU-01, RN-02, CA-06.'
+DESCRIPCION_CASO = 'Verificar que, con un cliente que no está en facturación (estado de facturación "0"), la web finalice la orden MANSER como hoy, sin registrarla como pendiente. Trazabilidad: CU-01, RN-02, CA-06. Datos usados en esta corrida: Orden 3984452 / cliente 4015792 en lugar de la 3986587 (ya finalizada). Medidor a instalar 264617 HXG.'
 RESULTADO_ESPERADO_CASO = 'La web finaliza la orden como hoy: la orden pasa a estado Finalizado y no se registra en MM_CARGA_FINALIZA.'
-PASOS_CASO = '1. Validar en la base de datos las precondiciones: cliente que no está en facturación, orden en Requerimiento, medidor actual instalado y rol funcional MANSER.0000 del usuario.\n2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 3986587 y abrirla con Ver Orden.\n3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar 235843 HXG y fecha de instalación) y hacer clic en Finalizar.\n4. Validar que la web finaliza la orden y muestra el mensaje "MANSER Finalizado correctamente."\n5. Verificar en la base de datos que la orden quedó en estado Finalizado y no se registró en MM_CARGA_FINALIZA.'
+PASOS_CASO = '1. Validar en la base de datos las precondiciones: cliente que no está en facturación, orden en Requerimiento, medidor actual instalado y rol funcional MANSER.0000 del usuario.\n2. Ingresar a Plataforma Web > Administrador De Solicitudes > Búsqueda de Órdenes, buscar la orden 3984452 y abrirla con Ver Orden.\n3. Ingresar los datos de la finalización (lectura de retiro, medidor a instalar 264617 HXG y fecha de instalación) y hacer clic en Finalizar.\n4. Validar que la web finaliza la orden y muestra el mensaje "MANSER Finalizado correctamente."\n5. Verificar en la base de datos que la orden quedó en estado Finalizado y no se registró en MM_CARGA_FINALIZA.'
 
 PASO_CONTADOR = {"n": 0}
 CAPTURAS_POR_PASO_EXCEL = {}  # numero de paso del Excel (int) -> [nombres de archivo .png]
@@ -493,6 +493,64 @@ def _unir_videos(destino, *videos, timeout_seg=60):
         lista.unlink(missing_ok=True)
 
 
+# ---- Capturas ANOTADAS en vivo (patron de _framework/anotar_evidencia.py; el CPxxx.py es autonomo) ----
+ROJO, VERDE, NARANJA, AZUL = "#d00000", "#1e7e34", "#e67e00", "#1f4e78"
+_JS_MARCAR = """(el, [texto, color]) => { const d = el.ownerDocument, r = el.getBoundingClientRect();
+  const b = d.createElement('div'); b.className = '__qa_marca';
+  Object.assign(b.style, {position:'fixed', left:(r.left-4)+'px', top:(r.top-4)+'px', width:(r.width+8)+'px', height:(r.height+8)+'px',
+    border:'4px solid '+color, borderRadius:'6px', zIndex:2147483646, pointerEvents:'none', boxSizing:'border-box'});
+  d.body.appendChild(b);
+  if (!texto) return;
+  const l = d.createElement('div'); l.className = '__qa_marca'; l.innerText = texto;
+  Object.assign(l.style, {position:'fixed', top:Math.max(4, r.top-34)+'px', left:Math.max(4, Math.min(r.left, d.documentElement.clientWidth-340))+'px',
+    maxWidth:'330px', background:color, color:'#fff', font:'bold 14px Segoe UI, Arial', padding:'5px 9px', borderRadius:'6px',
+    zIndex:2147483647, pointerEvents:'none'});
+  d.body.appendChild(l); }"""
+_JS_FRANJA = """([t, c]) => { const d = document.createElement('div'); d.className = '__qa_marca'; d.innerText = t;
+  Object.assign(d.style, {position:'fixed', left:'8px', right:'8px', bottom:'10px', background:c, color:'#fff',
+    font:'bold 16px Segoe UI, Arial', padding:'10px 16px', borderRadius:'8px', zIndex:2147483647, textAlign:'center'});
+  document.body.appendChild(d); }"""
+
+
+def capturar_anotada(app, frame, nombre, paso_excel, texto, marcas=(), color=VERDE):
+    """Marca en vivo [(selector, etiqueta, color)] dentro del iframe, agrega la franja y captura.
+    La anotacion nunca rompe el caso (si un elemento no existe, solo avisa)."""
+    for selector, etiqueta, col in marcas:
+        try:
+            el = frame.locator(selector).first
+            el.scroll_into_view_if_needed(timeout=3000)
+            el.element_handle(timeout=3000).evaluate(_JS_MARCAR, [etiqueta, col])
+        except Exception as e:
+            print(f"  (aviso) no se pudo marcar {selector}: {str(e)[:80]}")
+    try:
+        app.evaluate(_JS_FRANJA, [texto, color])
+    except Exception as e:
+        print(f"  (aviso) sin franja: {str(e)[:80]}")
+    capturar_paso(app, nombre, paso_excel=paso_excel)
+    try:
+        app.evaluate("() => document.querySelectorAll('.__qa_marca').forEach(x => x.remove())")
+        frame.locator("body").evaluate("e => e.ownerDocument.querySelectorAll('.__qa_marca').forEach(x => x.remove())")
+    except Exception as e:
+        print(f"  (aviso) no se pudieron limpiar las marcas: {str(e)[:80]}")
+
+
+def lectura_de_retiro(frame):
+    return str(int(float(frame.locator("#txtMAActUltimaLectura").input_value())) + 6)
+
+
+def texto_pantalla(frame):
+    return " ".join(frame.locator("body").inner_text().split())
+
+
+def marcas_datos():
+    return [("#txtMAActLecturaRetiro:visible", "Lectura de retiro", AZUL),
+            ("#txtMIActNumero:visible", "Medidor a instalar", AZUL),
+            ("#fechaInstalacionMedidor:visible", "Fecha de instalacion", AZUL)]
+
+
+AVISO = [(".alertify .ajs-dialog:visible", "", VERDE)]
+VALIDACION = [("#Error1:visible", "Mensaje mostrado", VERDE)]
+
 #
 # Modulo: Administrador de Solicitudes (MVC clasica) - Mantenimiento de Servicio (MANSER)
 # Descubierto/validado en vivo en MS024999 (20/11/2026).
@@ -892,31 +950,30 @@ def main():
         _CASO_OK = False
         try:
             login(page, paso_excel=1)
-            # Orden 4128449 (RQ, cliente 1886700 con estado de facturacion 0, sector 18, medidor actual HXG 3640708, accion
-            # CAMBIO); sustituye a la 3986587 de la matriz (ya finalizada el 12/11). ESCRIBE de verdad (finalizacion normal:
-            # la orden pasa a FI): respaldo y diff por BD fuera del script (_cp005_ms024999_bd.py antes|ahora).
+            # Orden 3984452 (RQ, cliente 4015792 con estado de facturacion 0, sector 1); sustituye a la 3986587 de la matriz
+            # (ya finalizada). ESCRIBE de verdad y es irreversible: la orden pasa a FI. Verificacion por BD fuera del script.
             app, frame = abrir_administrador_solicitudes(page, paso_excel=2)
-            ver_orden(app, frame, 4128449)
-            assert "Estado : Requerimiento" in " ".join(frame.locator("body").inner_text().split()), "La orden 4128449 no esta en Requerimiento"
-            capturar_paso(app, "orden_4128449_abierta", paso_excel=2)
-            ultima = frame.locator("#txtMAActUltimaLectura").input_value()
-            lectura_retiro = str(int(float(ultima)) + 6)
-            elegir_medidor_a_instalar(app, frame, "264620", "HXG")
-            datos_finalizacion(app, frame, lectura_retiro, "2026-11-20")
-            capturar_paso(app, "datos_de_finalizacion", paso_excel=3)
+            ver_orden(app, frame, 3984452)
+            assert "Estado : Requerimiento" in texto_pantalla(frame), "La orden 3984452 no esta en Requerimiento"
+            capturar_anotada(app, frame, "orden_3984452_abierta", 2, "Orden 3984452 en Requerimiento. Cliente 4015792 que NO esta en facturacion (estado 0).", color=AZUL)
+            elegir_medidor_a_instalar(app, frame, "264617", "HXG")
+            datos_finalizacion(app, frame, lectura_de_retiro(frame), date.today().isoformat())
+            capturar_anotada(app, frame, "datos_de_finalizacion", 3, "Datos de finalizacion antes de Finalizar.", marcas_datos(), AZUL)
             confirmaciones, aviso = finalizar_con_confirmaciones(app, frame, capturar=lambda nombre: capturar_paso(app, nombre, paso_excel=3))
             print(f"  Confirmaciones: {confirmaciones!r}")
             print(f"  Aviso: {aviso!r}")
-            capturar_paso(app, "mensaje_de_finalizacion", paso_excel=4)
-            assert aviso is not None and "MANSER Finalizado correctamente" in aviso, f"Mensaje inesperado: {aviso!r}"
-            assert "pendiente de actualizar" not in aviso, f"La orden se registro como pendiente: {aviso!r}"
+            ok = aviso is not None and "MANSER Finalizado correctamente" in aviso and "pendiente de actualizar" not in aviso
+            capturar_anotada(app, frame, "mensaje_de_finalizacion", 4,
+                "La web finaliza la orden como hoy." if ok else "ERROR: mensaje distinto al esperado.", AVISO if ok else VALIDACION, VERDE if ok else ROJO)
+            assert ok, f"Mensaje inesperado: {aviso!r}"
             cerrar_aviso(app, frame)
             app.wait_for_timeout(2500)
-            if "Mantenimiento de Servicio - Orden" in " ".join(frame.locator("body").inner_text().split()):
+            if "Mantenimiento de Servicio - Orden" in texto_pantalla(frame):
                 cerrar_orden(app, frame)
-            fila = buscar_orden(app, frame, 4128449)
+            fila = buscar_orden(app, frame, 3984452)
             assert "Finalizacion" in " ".join(fila.inner_text().split()), f"La orden no figura como Finalizada: {fila.inner_text()!r}"
-            capturar_paso(app, "orden_en_estado_finalizado", paso_excel=5)
+            capturar_anotada(app, frame, "orden_en_estado_finalizado", 5, "La orden 3984452 figura en estado Finalizado.",
+                [("table tbody tr:has-text('3984452')", "Orden finalizada", VERDE)])
 
             capturar_paso(app, "estado_final_del_caso", paso_excel=max(_parsear_pasos_excel(PASOS_CASO), default=None))
             _CASO_OK = True

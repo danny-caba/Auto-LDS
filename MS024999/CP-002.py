@@ -492,6 +492,64 @@ def _unir_videos(destino, *videos, timeout_seg=60):
         lista.unlink(missing_ok=True)
 
 
+# ---- Capturas ANOTADAS en vivo (patron de _framework/anotar_evidencia.py; el CPxxx.py es autonomo) ----
+ROJO, VERDE, NARANJA, AZUL = "#d00000", "#1e7e34", "#e67e00", "#1f4e78"
+_JS_MARCAR = """(el, [texto, color]) => { const d = el.ownerDocument, r = el.getBoundingClientRect();
+  const b = d.createElement('div'); b.className = '__qa_marca';
+  Object.assign(b.style, {position:'fixed', left:(r.left-4)+'px', top:(r.top-4)+'px', width:(r.width+8)+'px', height:(r.height+8)+'px',
+    border:'4px solid '+color, borderRadius:'6px', zIndex:2147483646, pointerEvents:'none', boxSizing:'border-box'});
+  d.body.appendChild(b);
+  if (!texto) return;
+  const l = d.createElement('div'); l.className = '__qa_marca'; l.innerText = texto;
+  Object.assign(l.style, {position:'fixed', top:Math.max(4, r.top-34)+'px', left:Math.max(4, Math.min(r.left, d.documentElement.clientWidth-340))+'px',
+    maxWidth:'330px', background:color, color:'#fff', font:'bold 14px Segoe UI, Arial', padding:'5px 9px', borderRadius:'6px',
+    zIndex:2147483647, pointerEvents:'none'});
+  d.body.appendChild(l); }"""
+_JS_FRANJA = """([t, c]) => { const d = document.createElement('div'); d.className = '__qa_marca'; d.innerText = t;
+  Object.assign(d.style, {position:'fixed', left:'8px', right:'8px', bottom:'10px', background:c, color:'#fff',
+    font:'bold 16px Segoe UI, Arial', padding:'10px 16px', borderRadius:'8px', zIndex:2147483647, textAlign:'center'});
+  document.body.appendChild(d); }"""
+
+
+def capturar_anotada(app, frame, nombre, paso_excel, texto, marcas=(), color=VERDE):
+    """Marca en vivo [(selector, etiqueta, color)] dentro del iframe, agrega la franja y captura.
+    La anotacion nunca rompe el caso (si un elemento no existe, solo avisa)."""
+    for selector, etiqueta, col in marcas:
+        try:
+            el = frame.locator(selector).first
+            el.scroll_into_view_if_needed(timeout=3000)
+            el.element_handle(timeout=3000).evaluate(_JS_MARCAR, [etiqueta, col])
+        except Exception as e:
+            print(f"  (aviso) no se pudo marcar {selector}: {str(e)[:80]}")
+    try:
+        app.evaluate(_JS_FRANJA, [texto, color])
+    except Exception as e:
+        print(f"  (aviso) sin franja: {str(e)[:80]}")
+    capturar_paso(app, nombre, paso_excel=paso_excel)
+    try:
+        app.evaluate("() => document.querySelectorAll('.__qa_marca').forEach(x => x.remove())")
+        frame.locator("body").evaluate("e => e.ownerDocument.querySelectorAll('.__qa_marca').forEach(x => x.remove())")
+    except Exception as e:
+        print(f"  (aviso) no se pudieron limpiar las marcas: {str(e)[:80]}")
+
+
+def lectura_de_retiro(frame):
+    return str(int(float(frame.locator("#txtMAActUltimaLectura").input_value())) + 6)
+
+
+def texto_pantalla(frame):
+    return " ".join(frame.locator("body").inner_text().split())
+
+
+def marcas_datos():
+    return [("#txtMAActLecturaRetiro:visible", "Lectura de retiro", AZUL),
+            ("#txtMIActNumero:visible", "Medidor a instalar", AZUL),
+            ("#fechaInstalacionMedidor:visible", "Fecha de instalacion", AZUL)]
+
+
+AVISO = [(".alertify .ajs-dialog:visible", "", VERDE)]
+VALIDACION = [("#Error1:visible", "Mensaje mostrado", VERDE)]
+
 #
 # Modulo: Administrador de Solicitudes (MVC clasica) - Mantenimiento de Servicio (MANSER)
 # Descubierto/validado en vivo en MS024999 (20/11/2026).
@@ -893,15 +951,18 @@ def main():
             login(page, paso_excel=1)
             # Ordenes fuera de Requerimiento: 40009800 (FI), 4128454 (DV), 4128458 (AN). Finalizar debe estar deshabilitado.
             app, frame = abrir_administrador_solicitudes(page, paso_excel=2)
-            casos = (("40009800", "Finalizacion", 2), ("4128454", "Devolucion", 4), ("4128458", "Anulado", 6))
-            for orden, estado, paso in casos:
+            casos = (("40009800", "Finalizacion", "Finalizado", 2), ("4128454", "Devolucion", "Devuelto", 4), ("4128458", "Anulado", "Anulado", 6))
+            for orden, estado, nombre_estado, paso in casos:
                 fila = buscar_orden(app, frame, orden)
                 assert estado in " ".join(fila.inner_text().split()), f"La orden {orden} no figura como {estado}: {fila.inner_text()!r}"
                 ver_orden(app, frame, orden)
                 botones = estado_botones_orden(frame)
                 print(f"  {orden} ({estado}): {botones}")
-                assert botones["Finalizar"] is False, f"El boton Finalizar deberia estar deshabilitado en la orden {orden} ({estado}): {botones}"
-                capturar_paso(app, f"orden_{orden}_finalizar_deshabilitado", paso_excel=paso + 1)
+                ok = botones["Finalizar"] is False
+                capturar_anotada(app, frame, f"orden_{orden}_finalizar_deshabilitado", paso + 1,
+                    f"Orden {orden} en estado {nombre_estado}: el boton Finalizar " + ("esta deshabilitado." if ok else "esta HABILITADO (ERROR)."),
+                    [("#btnFinalizar:visible", "Finalizar", VERDE if ok else ROJO)], VERDE if ok else ROJO)
+                assert ok, f"El boton Finalizar deberia estar deshabilitado en la orden {orden} ({estado}): {botones}"
                 cerrar_orden(app, frame)
 
             capturar_paso(app, "estado_final_del_caso", paso_excel=max(_parsear_pasos_excel(PASOS_CASO), default=None))
