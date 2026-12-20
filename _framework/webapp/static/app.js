@@ -382,7 +382,7 @@ document.getElementById("reporte-boton").addEventListener("click", () => {
   if (proyecto) cargarReporte(proyecto);
 });
 
-const CLASE_ESTADO = { "OK": "estado-OK", "FALLIDO": "estado-FALLIDO", "NO OK": "estado-NOOK", "SIN CORRER": "estado-SINCORRER", "DECLINADO": "estado-DECLINADO", "BLOQUEADO": "estado-BLOQUEADO" };
+const CLASE_ESTADO = { "OK": "estado-OK", "OK PARCIAL": "estado-OKPARCIAL", "FALLIDO": "estado-FALLIDO", "NO OK": "estado-NOOK", "SIN CORRER": "estado-SINCORRER", "DECLINADO": "estado-DECLINADO", "BLOQUEADO": "estado-BLOQUEADO", "EN CONSULTA": "estado-ENCONSULTA" };
 
 async function cargarReporte(proyecto) {
   const cont = document.getElementById("reporte-contenido");
@@ -402,9 +402,11 @@ function renderizarReporte(datos) {
       <td>${_escapeHtml(r.nombre || "")}</td>
       <td>${_escapeHtml(r.ventana || "")}</td>
       <td class="estado-OK">${r.ok}</td>
+      <td class="estado-OKPARCIAL">${r.ok_parcial ?? 0}</td>
       <td class="estado-NOOK">${r.no_ok}</td>
       <td class="estado-FALLIDO">${r.fallido}</td>
       <td class="estado-BLOQUEADO">${r.bloqueado ?? 0}</td>
+      <td class="estado-ENCONSULTA">${r.en_consulta ?? 0}</td>
       <td class="estado-SINCORRER">${r.sin_correr}</td>
       <td>${r.total}</td>
       <td>${r.pct_ok !== null ? r.pct_ok + "%" : "-"}</td>
@@ -417,9 +419,11 @@ function renderizarReporte(datos) {
       <td></td>
       <td></td>
       <td class="estado-OK">${t.ok}</td>
+      <td class="estado-OKPARCIAL">${t.ok_parcial ?? 0}</td>
       <td class="estado-NOOK">${t.no_ok}</td>
       <td class="estado-FALLIDO">${t.fallido}</td>
       <td class="estado-BLOQUEADO">${t.bloqueado ?? 0}</td>
+      <td class="estado-ENCONSULTA">${t.en_consulta ?? 0}</td>
       <td class="estado-SINCORRER">${t.sin_correr}</td>
       <td>${t.total}</td>
       <td>${t.pct_ok !== null ? t.pct_ok + "%" : "-"}</td>
@@ -440,7 +444,7 @@ function renderizarReporte(datos) {
       encabezado = `<tr class="rf-header"><td colspan="10">${_escapeHtml(partes.join(" - "))}</td></tr>`;
     }
     const clase = CLASE_ESTADO[d.resultado] || "estado-NOOK";
-    const faltaEvidencia = d.resultado === "OK" && (!d.tiene_video || !d.tiene_word);
+    const faltaEvidencia = (d.resultado === "OK" || d.resultado === "OK PARCIAL") && (!d.tiene_video || !d.tiene_word);
     const celdaVideo = `<td class="${d.tiene_video ? "evidencia-si" : (d.resultado === "OK" ? "evidencia-falta" : "")}">${d.tiene_video ? "✓" : ""}</td>`;
     const celdaWord = `<td class="${d.tiene_word ? "evidencia-si" : (d.resultado === "OK" ? "evidencia-falta" : "")}">${d.tiene_word ? "✓" : ""}</td>`;
     return `${encabezado}<tr${faltaEvidencia ? ' title="Falta video y/o Word de evidencia"' : ""}>
@@ -461,7 +465,7 @@ function renderizarReporte(datos) {
     <p><em>Generado: ${new Date(datos.generado).toLocaleString()}</em></p>
     <h3>Resumen por RF</h3>
     <table class="reporte">
-      <thead><tr><th>RF</th><th>Nombre</th><th>Ventana</th><th>OK</th><th>NO OK</th><th>Fallido</th><th>Bloqueado</th><th>Sin correr</th><th>Total</th><th>% OK</th></tr></thead>
+      <thead><tr><th>RF</th><th>Nombre</th><th>Ventana</th><th>OK</th><th>OK parcial</th><th>NO OK</th><th>Fallido</th><th>Bloqueado</th><th>En consulta</th><th>Sin correr</th><th>Total</th><th>% OK</th></tr></thead>
       <tbody>${filasResumen}${filaTotal}</tbody>
     </table>
     <h3>Detalle por caso</h3>

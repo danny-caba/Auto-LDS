@@ -136,6 +136,7 @@ tr.rf-header td { background: var(--gris); font-weight: bold; }
 .estado-NOOK { background: var(--amarillo); color: var(--amarillo-txt); font-weight: bold; text-align: center; }
 .estado-SINCORRER { background: var(--gris); color: var(--gris-txt); font-weight: bold; text-align: center; }
 .estado-DECLINADO { background: var(--azul-claro); color: var(--azul); font-weight: bold; text-align: center; }
+.estado-OKPARCIAL { background: #FFF2CC; color: #7F6000; font-weight: bold; text-align: center; }
 .estado-BLOQUEADO { background: #F8CBAD; color: #843C0C; font-weight: bold; text-align: center; }
 
 .evidencia-si { text-align: center; font-weight: bold; color: var(--verde-txt); }
@@ -156,3 +157,5 @@ tr.rf-header td { background: var(--gris); font-weight: bold; }
 .b-ok { background: #2e8b57; } .b-pos { background: #e0a030; } .b-no { background: #b0b4bc; color: #223; }
 .est { padding: 1px 8px; border-radius: 10px; font-size: 12px; }
 .est-cubierta { background: #d7f0e0; } .est-posible { background: #fbe9c4; } .est-sin_probar { background: #e6e8ec; }
+
+.estado-ENCONSULTA { background: #DDEBF7; color: #1F4E78; font-weight: bold; text-align: center; }

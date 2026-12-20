@@ -110,8 +110,13 @@ Encontradas en `_framework/modulos/*.py` pero su nombre de pantalla no aparece e
 - `cargos_reposicion_conexion.py` → Interno > Cargos De Reposición De Conexión Selector de pantalla confirmado en vivo: text=Cargos de Reposición de Conexión
 - `consulta_cortes_reconexiones.py` → Comercial > Consulta De Cortes Y Reconexiones
 - `consulta_pagos.py` → Comercial > Consulta De Pagos
+- `consulta_resultados_ruta_optima.py` → Aplicaciones > Comercial > Consulta De Resultados De Ruta Optima. Se abre como POPUP (page.expect_popup())
 - `consulta_solicitudes_reposicion_pendientes.py` → Comercial > Consulta De Solicitudes De Reposicion Pendientes
+- `emision_documentos_venta.py` → Aplicaciones > Administrativo > Libro De Ventas > Ventas Manuales > Emisión Documentos Venta
 - `mantenedor_contratistas.py` → Comercial > Facturación > Facturación > Mantenedor De Contratistas
 - `mantenedor_presupuesto_ventas.py` → Interno > Mantenedor De Presupuesto De Ventas
 - `mantenimiento_orden_conexion.py` → Comercial > Mantenimiento De Ordenes De Conexion
+- `procesos_ruta_optima.py` → Aplicaciones > Comercial > Procesos De Calculo De Ruta Optima. Se abre como POPUP (page.expect_popup()), no como iframe #aplicacion en la misma pestana (confirmado en vivo 18/11/2026) - la popup ES la app directamente (sin wrapper #aplicacion visible en el
+- `registro_alchemy.py` → Aplicaciones > Comercial > Registro De Documentos En Alchemy De Cargos De Aviso De Contraste. POPUP (page.expect_popup()) - verificar si trae wrapper #aplicacion al escribir el primer caso real (no confirmado todavia, el dump inicial
 - `seguimiento_clientes_mt.py` → Comercial > Atención Integral Al Cliente > Seguimiento De Clientes Mt (item HOJA directo, un solo popup por click - a diferencia de PR000335-SP2, no hace falta abrir "Atenciones A Clientes" primero ni el _abrir_popup_por_titulo custom;
+- `supervision_contrastes.py` → Aplicaciones > Comercial > Generacion De Folios De Supervision Y Calificacion De Contrastes. POPUP (page.expect_popup()), CON wrapper #aplicacion (confirmado en vivo 18/11/2026 - distinto de RF-01/RF-02 que no lo tienen, usar

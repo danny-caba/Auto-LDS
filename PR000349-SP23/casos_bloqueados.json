@@ -1,0 +1,82 @@
+{
+ "CP061": {
+  "motivo": "Paso 6 requiere un usuario con solo lectura; pasos 1 a 5 ejecutados OK."
+ },
+ "CP041": {
+  "motivo": "Paso 5 requiere un usuario sin permiso de lectura; pasos 1 a 4 ejecutados OK."
+ },
+ "CP008": {
+  "motivo": "Paso 3 (ruta del servidor) no observable; pasos 1, 2, 4 y 5 ejecutados OK."
+ },
+ "CP010": {
+  "motivo": "Pasos 4 y 5 requieren un usuario sin permiso de lectura; pasos 1 a 3 ejecutados OK."
+ },
+ "CP003": {
+  "motivo": "Consumo calculado con lecturas no observable (combinación sin fórmula en el catálogo actual); el resto de pasos OK."
+ },
+ "CP006": {
+  "motivo": "Catálogo de factores de la sucursal 0000 vacío en Pruebas ('No se encontraron registros'); pasos 3 a 7 no ejecutables."
+ },
+ "CP011": {
+  "motivo": "Catálogo de factores de la sucursal 0000 vacío en Pruebas ('No se encontraron registros'); pasos 2 a 6 no ejecutables."
+ },
+ "CP031": {
+  "motivo": "Paginación no observable (el catálogo entra en una sola página, Siguiente deshabilitado); búsqueda y sin coincidencias OK."
+ },
+ "CP020": {
+  "motivo": "Paso 4 (Inspectores) no ejecutable: la pantalla no carga (error de conexión, RF-04); resto OK."
+ },
+ "CP016": {
+  "motivo": "Grabar 0000/2005/153316 responde 'Área Emisora no existe' (probado con 4268 guardada y 6810); falta un área emisora vigente."
+ },
+ "CP018": {
+  "motivo": "Pasos 1 a 5 ejecutados OK; el paso 6 no graba: 'Área Emisora no existe' en 0000/2005/153316."
+ },
+ "CP049": {
+  "motivo": "BLOQUEADO por H001 (CP062): el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"The specified table (cotrat) is not in the database\") al abrir Mantenimiento de Inspectores, el combo de Área queda vacío y no se puede leer, dar de alta, modificar ni eliminar inspectores.",
+  "hallazgo": "H001",
+  "fecha_verificacion": "2026-12-19"
+ },
+ "CP050": {
+  "motivo": "BLOQUEADO por H001 (CP062): el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"The specified table (cotrat) is not in the database\") al abrir Mantenimiento de Inspectores, el combo de Área queda vacío y no se puede leer, dar de alta, modificar ni eliminar inspectores.",
+  "hallazgo": "H001",
+  "fecha_verificacion": "2026-12-19"
+ },
+ "CP051": {
+  "motivo": "BLOQUEADO por H001 (CP062): el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"The specified table (cotrat) is not in the database\") al abrir Mantenimiento de Inspectores, el combo de Área queda vacío y no se puede leer, dar de alta, modificar ni eliminar inspectores.",
+  "hallazgo": "H001",
+  "fecha_verificacion": "2026-12-19"
+ },
+ "CP052": {
+  "motivo": "BLOQUEADO por H001 (CP062): el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"The specified table (cotrat) is not in the database\") al abrir Mantenimiento de Inspectores, el combo de Área queda vacío y no se puede leer, dar de alta, modificar ni eliminar inspectores.",
+  "hallazgo": "H001",
+  "fecha_verificacion": "2026-12-19"
+ },
+ "CP053": {
+  "motivo": "BLOQUEADO por H001 (CP062): el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"The specified table (cotrat) is not in the database\") al abrir Mantenimiento de Inspectores, el combo de Área queda vacío y no se puede leer, dar de alta, modificar ni eliminar inspectores.",
+  "hallazgo": "H001",
+  "fecha_verificacion": "2026-12-19"
+ },
+ "CP054": {
+  "motivo": "BLOQUEADO por H001 (CP062): el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"The specified table (cotrat) is not in the database\") al abrir Mantenimiento de Inspectores, el combo de Área queda vacío y no se puede leer, dar de alta, modificar ni eliminar inspectores.",
+  "hallazgo": "H001",
+  "fecha_verificacion": "2026-12-19"
+ },
+ "CP091": {
+  "motivo": "BLOQUEADO por H001 (CP062): el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"The specified table (cotrat) is not in the database\") al abrir Mantenimiento de Inspectores, el combo de Área queda vacío y no se puede leer, dar de alta, modificar ni eliminar inspectores.",
+  "hallazgo": "H001",
+  "fecha_verificacion": "2026-12-19"
+ },
+ "CP092": {
+  "motivo": "BLOQUEADO por H001 (CP062): el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"The specified table (cotrat) is not in the database\") al abrir Mantenimiento de Inspectores, el combo de Área queda vacío y no se puede leer, dar de alta, modificar ni eliminar inspectores.",
+  "hallazgo": "H001",
+  "fecha_verificacion": "2026-12-19"
+ },
+ "CP047": {
+  "motivo": "Paso 5 requiere un usuario sin permiso de eliminación; pasos 1 a 4 ejecutados OK (referenciado: 015, porque 007 ya no figura en artecnr)."
+ },
+ "CP076": {
+  "motivo": "Requiere asignar y retirar permisos (R/W/D) del rol sobre SRV.MANIRREG y entrar con otros usuarios; no autorizado."
+ },
+ "_nota": " H001 (PR000349-SP23) = Mantenimiento de Inspectores: ObtenerCatalogosInspector responde HTTP 500 por la tabla cotrat inexistente (CP062); bloquea los demás casos de RF-04."
+}

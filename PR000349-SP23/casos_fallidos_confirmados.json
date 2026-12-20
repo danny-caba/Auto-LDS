@@ -1,0 +1,321 @@
+{
+ "CP062": {
+  "motivo": "H001: al abrir Mantenimiento de Inspectores el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"Ocurrió un error al procesar la solicitud del mantenimiento de inspectores.\" / \"The specified table (cotrat) is not in the database\"). El combo de Área queda vacío y la pantalla no puede usarse. Afecta a todo RF-04 (CP049 a CP054, CP091 y CP092 quedan bloqueados).",
+  "fecha_verificacion": "2026-12-19",
+  "evidencia": "CP062/CP062_03_error_al_abrir.png, CP062/CP062_video.webm, reportes/logs/CP062.log",
+  "hallazgo": "H001",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW (rol LUZGENACT) y abrir Aplicaciones > Comercial > Mantenimiento De Inspectores.",
+   "Esperar a que cargue la pantalla: la aplicación consulta api/inspector/ObtenerCatalogosInspector.",
+   "Observar el aviso de error y el combo de Área."
+  ],
+  "esperado": "La pantalla carga los catálogos (áreas, tipos, categorías) y permite elegir el área para leer, dar de alta, modificar o eliminar inspectores.",
+  "obtenido": "El servicio responde HTTP 500: \"Ocurrió un error al procesar la solicitud del mantenimiento de inspectores.\" con el detalle \"ERROR [42000] [IBM][IDS/UNIX64] The specified table (cotrat) is not in the database. (-111 ISAM error: no record found.)\". El combo de Área queda vacío.",
+  "impacto": "No se puede usar Mantenimiento de Inspectores. Quedan bloqueados los casos CP049, CP050, CP051, CP052, CP053, CP054, CP091 y CP092 (todo RF-04)."
+ },
+ "CP014": {
+  "motivo": "H002: en el diálogo Medidores de Mantenimiento de Expedientes el campo «Número» del medidor admite solo 6 caracteres (maxlength=6), pero en BD numero_medidor es un entero (hasta 10 dígitos) y el 89 % de los medidores del maestro (2.569.653 de 2.875.088) y 114.105 de las filas de medcnr tienen 7 u 8 dígitos. Al teclear 3111359 (medidor real TEC del cliente 580373) la celda queda en 311135 y la grabación se rechaza con «Medidor con esa Marca no existe o no está disponible». La pantalla no ofrece otra forma de cargar el número (sin catálogo, F2/F4/doble clic no hacen nada; el catálogo F1 es solo de marcas). NOTA PARA REVISIÓN: el EF (§10.2.1 y RN-30) y el ET (§4.2.2) especifican el número de medidor de seis dígitos y la pantalla lo cumple; el defecto es la inconsistencia entre esa especificación y los datos reales (89 % de los medidores con 7 o más dígitos; la matriz usa uno de 8). Requiere decisión de Desarrollo sobre la especificación.",
+  "fecha_verificacion": "2026-12-19",
+  "evidencia": "CP014/CP014_04_numero_truncado.png, CP014/CP014_07_grabado.png, CP014/CP014_video.webm, reportes/logs/CP014.log",
+  "hallazgo": "H002",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes.",
+   "Leer el expediente 0000/2003/142942 (la matriz usa 0000/2005/153316, que no tiene medidores en Pruebas) y ejecutar Medidores.",
+   "Insertar una fila e intentar teclear en «Número» el medidor 3111359 (marca TEC, existe en el maestro, cliente 580373).",
+   "Observar que la celda queda en 311135; completar marca TEC y grabar: el sistema responde «Medidor con esa Marca no existe o no está disponible»."
+  ],
+  "esperado": "El campo acepta el número completo de un medidor del maestro (la columna es entera de hasta 10 dígitos) y la grabación avisa «Medidores Actualizados...».",
+  "obtenido": "El campo admite 6 caracteres: 3111359 se corta a 311135 y la grabación se rechaza. Los medidores de 7 a 9 dígitos no se pueden cargar; el de la matriz (55466882, 8 dígitos) tampoco.",
+  "impacto": "No se pueden agregar ni corregir desde la pantalla medidores de 7 o más dígitos (la mayoría de los existentes). Limita la validación de CP014 (pasos 3 a 6) y la de CP023 (paso 5: la matriz usa medidores de 8 dígitos, que un usuario no puede teclear; el script los cargó forzando el valor). NOTA PARA REVISIÓN: el EF (§10.2.1 y RN-30) y el ET (§4.2.2) especifican el número de medidor de seis dígitos y la pantalla lo cumple; el defecto es la inconsistencia entre esa especificación y los datos reales (89 % de los medidores con 7 o más dígitos; la matriz usa uno de 8). Requiere decisión de Desarrollo sobre la especificación."
+ },
+ "CP097": {
+  "motivo": "H003: en el diálogo Medidores de Mantenimiento de Expedientes, al abrir el catálogo de Color (F1) o el de Estado (F1) sobre una celda que ya tiene valor (BL / 01) y pulsar «Cancelar», la celda se queda vacía en lugar de conservar el valor previo. Si se graba después, color y estado se guardan vacíos: al reabrir el diálogo aparecen en blanco. Marca y Ubicación sí conservan su valor al cancelar.",
+  "fecha_verificacion": "2026-12-19",
+  "evidencia": "CP097/CP097_09_cancelados.png, CP097/CP097_10_grabado.png, CP097/CP097_11_releido.png, CP097/CP097_12_cierre.png, CP097/CP097_video.webm, reportes/logs/CP097.log",
+  "hallazgo": "H003",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes; leer el expediente 0000/2003/142942 y ejecutar Medidores.",
+   "En la fila del medidor 2545274 (marca SCH) elegir por catálogo los cuatro códigos: Marca SCH, Color BL, Estado 01, Ubicación 18 (los cuatro quedan en las celdas).",
+   "Abrir de nuevo cada catálogo (Marca y Ubicación con doble clic; Color y Estado con F1) y pulsar «Cancelar» sin elegir nada.",
+   "Observar las celdas: Marca = SCH y Ubicación = 18 se conservan; Color pasa de BL a vacío y Estado pasa de 01 a vacío.",
+   "Pulsar Actualizar: el sistema responde «Medidores Actualizados...». Cerrar y volver a abrir el diálogo: Color y Estado aparecen vacíos."
+  ],
+  "esperado": "Cancelar un catálogo no modifica la celda: conserva el valor previo en los cuatro catálogos (Marca, Color, Estado, Ubicación) y la grabación persiste los cuatro códigos elegidos.",
+  "obtenido": "Cancelar en Color y en Estado vacía la celda (BL → '', 01 → ''). Marca (SCH) y Ubicación (18) sí se conservan. Al grabar se persisten color y estado vacíos: relectura {marca: SCH, color: '', estado: '', ubicación: 18} en vez de {SCH, BL, 01, 18}.",
+  "impacto": "Un usuario que abre el catálogo de Color o Estado para consultarlo y lo cancela pierde el dato ya cargado; si graba, se borra el color/estado del medidor sin aviso. Es pérdida silenciosa de datos. No afecta a Marca ni Ubicación."
+ },
+ "CP064": {
+  "motivo": "H004: en Mantenimiento de Irregularidades la grilla de Tipo de Irregularidad muestra solo 5 tipos (11 a 15, una sola página) aunque la BD tiene 9 (01, 02, 03, 04, 11, 12, 13, 14, 15). Los tipos 01 a 04, que reúnen 10, 7, 3 y 11 irregularidades (entre ellas IRR021, tipo 1), no se pueden elegir desde la pantalla. Con ello fallan la comprobación de IRR021 (la matriz la ubica en el tipo 12, pero en BD es del tipo 1) y la de paginación con los tipos de 11 y 10 filas (tipos 4 y 1).",
+  "fecha_verificacion": "2026-12-19",
+  "evidencia": "CP064/CP064_05_tipo12_irr021.png, CP064/CP064_07_paginacion.png, CP064/CP064_08_cierre.png, CP064/CP064_video.webm, reportes/logs/CP064.log",
+  "hallazgo": "H004",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Irregularidades.",
+   "Revisar la grilla de Tipo de Irregularidad: muestra 5 tipos (11 Hurto Agravado, 12 Conexiones Directas, 13, 14, 15), «Página 1 de 1 · 1–5 de 5»; el paginador no permite avanzar.",
+   "Elegir el tipo 12 e intentar elegir IRR021: el tipo 12 trae IRR111 a IRR115 (5 filas) y IRR021 no está.",
+   "Buscar el tipo con más filas: los tipos 4 (11 irregularidades) y 1 (10) no aparecen en la grilla; el mayor visible tiene 7 filas.",
+   "Contrastar con la BD: select codigo, descripcion from tabla where nomtabla='TIPIRR' and sucursal='0000' devuelve 9 tipos; IRR021 tiene valor 1 (tipo 1)."
+  ],
+  "esperado": "La grilla de Tipo de Irregularidad despliega todos los tipos vigentes de la sucursal 0000, incluidos el 1 y el 4, de modo que se puedan elegir sus irregularidades (tipo 4: 11 filas en dos páginas de siete y cuatro; tipo 1: 10 filas) y se pueda comprobar la paginación.",
+  "obtenido": "Solo se muestran 5 de los 9 tipos de la BD (11 a 15). Los tipos 01 a 04 no se pueden elegir; sus irregularidades (31 en total: 10 + 7 + 3 + 11) son inaccesibles desde la pantalla, incluida IRR021. Observación: la matriz ubica IRR021 en el tipo 12, y en BD es del tipo 1, por lo que ese dato de la matriz también está desalineado.",
+  "impacto": "Las irregularidades de los tipos 01 a 04 no se pueden consultar, modificar ni dar de baja desde la pantalla. Limita CP064 (pasos 3, 6 y 7) y puede afectar a los demás casos del RF-06 que usan los tipos 1 y 4."
+ },
+ "CP069": {
+  "motivo": "H005: en la consulta de artefactos (botón de consulta del código), cuando la búsqueda no trae resultados (texto «ZZZZ» o texto de 60 caracteres) el sistema muestra «No Existen más Registros» y, al aceptarlo, la ventana de búsqueda se cierra sola. La matriz espera que la ventana quede abierta con la grilla sin filas. Sin texto la búsqueda sí trae el listado (32 artefactos) y el campo admite los 60 caracteres sin error.",
+  "fecha_verificacion": "2026-12-19",
+  "evidencia": "CP069/CP069_05_sin_coincidencias.png, CP069/CP069_06_texto_de_60.png, CP069/CP069_07_cierre.png, CP069/CP069_video.webm, reportes/logs/CP069.log",
+  "hallazgo": "H005",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Artefactos.",
+   "Pulsar el botón de consulta del código y Buscar sin texto: trae 32 artefactos en una sola página, con Sgtes deshabilitado (cumple).",
+   "Informar «ZZZZ» y Buscar: aparece el aviso «No Existen más Registros»; al aceptarlo la ventana de búsqueda desaparece.",
+   "Reabrir la consulta, informar un texto de 60 caracteres y Buscar: el campo lo admite, aparece el mismo aviso y la ventana se cierra otra vez."
+  ],
+  "esperado": "Con «ZZZZ» y con el texto de 60 caracteres la grilla queda sin filas dentro de la ventana de búsqueda, que informa el resultado vacío con su aviso y permanece abierta, sin mensaje de error.",
+  "obtenido": "El aviso «No Existen más Registros» sale, sin error, pero la ventana de búsqueda se cierra al aceptarlo (el contenedor desaparece de la página): no queda la grilla vacía a la vista y para buscar de nuevo hay que reabrir la consulta.",
+  "impacto": "Menor: el usuario que no encuentra resultados debe reabrir la consulta para corregir el texto. Sin pérdida de datos. Observación aparte: la matriz indica 34 artefactos y la BD de Pruebas tiene 32 (dato de prueba)."
+ },
+ "CP046": {
+  "motivo": "H006: en Mantenimiento de Artefactos, al grabar la modificación de un artefacto que otra sesión ya eliminó (003), el sistema responde con el mensaje técnico en inglés «One or more validation errors occurred.» en vez de informar que no hay registro que actualizar. El maestro no recupera el artefacto (la relectura del 003 sigue diciendo «Artefacto No Existe»). La modificación de un artefacto existente (002) sí actualiza, avisa y se confirma en la relectura.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP046/CP046_08_sesion2_grabar_003.png, CP046/CP046_09_003_sigue_eliminado.png, CP046/CP046_10_cierre.png, CP046/CP046_video.webm, reportes/logs/CP046.log",
+  "hallazgo": "H006",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Artefactos (sesión 1).",
+   "Leer el 002 Batidora, modificar potencia (200 a 210) y uso diario (0,25 a 0,50) y grabar: avisa «Artefacto modificado» y la relectura muestra los valores nuevos (cumple).",
+   "En una segunda sesión con el mismo usuario, leer el 003 Bomba de Agua y modificar su potencia (510) sin grabar.",
+   "En la primera sesión eliminar el 003 (confirmar la eliminación): «Artefacto eliminado».",
+   "En la segunda sesión grabar la modificación del 003 ya eliminado: el sistema responde «One or more validation errors occurred.».",
+   "Releer el 003: «Artefacto No Existe… ¿Desea crearla?» (no se recupera)."
+  ],
+  "esperado": "Al grabar la modificación del artefacto eliminado en el intervalo, el sistema informa que no hay registro que actualizar, sin avisar que el artefacto quedó modificado, y el maestro no recupera el artefacto eliminado.",
+  "obtenido": "Responde «One or more validation errors occurred.» (mensaje técnico genérico del servicio, en inglés) y no informa que el registro no existe. No avisa de modificación y el 003 no reaparece.",
+  "impacto": "El usuario recibe un mensaje incomprensible y no sabe que otro usuario eliminó el artefacto. No hay pérdida ni corrupción de datos. El caso se corrió con respaldo y restauración de la tabla artefac (002 y 003 restaurados)."
+ },
+ "CP012": {
+  "motivo": "H007: el listado del cálculo del CNR que emite el proceso de emisión incorpora la dirección del titular del expediente (dato personal), cuando el caso exige que no incorpore documento, dirección ni comuna. Además, la pantalla no muestra el campo Calculista que la matriz indica (en BD, 0000/2000/91153 tiene cod_calculista 240500). Los pasos con usuario sin permiso de lectura y con usuario de otra sucursal, y la revisión de la bitácora, no se ejecutaron.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP012/CP012_07_listado.png, CP012/CP012_03_sin_calculista.png, CP012/CP012_video.webm, reportes/logs/CP012.log",
+  "hallazgo": "H007",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Cálculo Del Cnr; leer el expediente 0000/2009/168900.",
+   "Revisar los datos personales de la pantalla: muestra el campo Cliente (1073137 CAYLLAHUA CHANCAHUAÑA) en solo lectura; no existe campo Calculista (tampoco en 0000/2000/91153, cuyo cod_calculista en BD es 240500).",
+   "Salir del campo del dato de cálculo para que calcule, pulsar Actualizar («Cálculo Actualizado») y emitir el listado del cálculo.",
+   "Abrir el listado emitido: incorpora la dirección del titular.",
+   "Informar una clave de expediente inexistente: «Expediente no existe», sin datos personales (cumple)."
+  ],
+  "esperado": "El listado no incorpora documento, dirección ni comuna del titular, y la pantalla muestra en solo lectura el titular y el calculista, únicamente a usuarios autorizados.",
+  "obtenido": "El listado incluye la dirección del titular. La pantalla muestra Cliente en solo lectura pero no tiene campo Calculista.",
+  "impacto": "Exposición de un dato personal (dirección del titular) en un documento que se imprime o se envía. No se pudo verificar el comportamiento sin permiso de lectura ni desde otra sucursal, ni la bitácora. El caso graba al pulsar Actualizar; el expediente se restauró desde su respaldo."
+ },
+ "CP019": {
+  "motivo": "H008: el listado del expediente que emite la pantalla imprime los importes sin decimales: muestra 5,00 donde la pantalla y la BD tienen 5,11 (y 832,00 donde tienen 832,55). El aviso «Generacion Terminada» sí aparece y el listado corresponde al expediente leído.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP019/CP019_04_emitido_153316.png, CP019/CP019_06_emitido_168900.png, CP019/CP019_07_cierre.png, CP019/CP019_video.webm, reportes/logs/CP019.log",
+  "hallazgo": "H008",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes.",
+   "Leer el expediente 0000/2005/153316 y emitir el listado: aviso «Generacion Terminada»; el archivo h153316.lst trae la clave, el cliente y el acta de la pantalla.",
+   "Leer el expediente 0000/2009/168900 (en Pruebas no existe 4100/2021/10657 de la matriz) y emitir el listado.",
+   "Comparar los importes del listado con los de la pantalla y la BD: el monto 5,11 sale como 5,00 (y 832,55 como 832,00)."
+  ],
+  "esperado": "El listado corresponde al expediente leído, con su clave, cliente, fechas, acta e importes del cálculo tal como se ven en pantalla y están en BD, y la emisión no modifica datos.",
+  "obtenido": "El listado imprime los importes sin decimales (5,00 en lugar de 5,11; 832,00 en lugar de 832,55). La clave, el cliente y el acta son correctos.",
+  "impacto": "El documento impreso difiere de lo que muestra la pantalla en los importes del cálculo. No se probó el usuario sin permiso de lectura."
+ },
+ "CP029": {
+  "motivo": "H009: en el diálogo Artefactos, al agregar o modificar una fila el Total KWH no se recalcula: queda en 900 aunque la suma de las filas es 1008. El total correcto (1008) aparece recién después de grabar y volver a abrir el diálogo.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP029/CP029_04_cambios.png, CP029/CP029_05_grabado.png, CP029/CP029_06_releido.png, CP029/CP029_video.webm, reportes/logs/CP029.log",
+  "hallazgo": "H009",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes, leer un expediente con artefactos y abrir Artefactos.",
+   "Agregar la fila del artefacto 007 y cambiar su cantidad a 2 (la fila 015 ya grabada no es editable).",
+   "Observar el Total KWH del diálogo: 900, mientras la suma del KWH de las filas es 1008.",
+   "Grabar: «Artefactos y CNR actualizados...». Cerrar y volver a abrir: mismas filas y cantidades, y Total KWH 1008."
+  ],
+  "esperado": "El Total KWH del diálogo se recalcula al agregar o modificar una fila y corresponde a la suma del KWH de las filas.",
+  "obtenido": "El Total KWH queda en 900 (valor anterior) con una suma real de 1008; solo se corrige tras grabar y releer.",
+  "impacto": "El usuario ve un total desactualizado antes de grabar. La grabación y la relectura quedan correctas, sin pérdida de datos."
+ },
+ "CP033": {
+  "motivo": "H010: en la consulta de expedientes, los encabezados de la grilla no corresponden a sus datos: la grilla tiene 14 columnas (la matriz declara 15, falta Sucursal) y la 8.ª columna se rotula «Cod. Año» pero muestra el código de anomalía (por ejemplo «I» en 4100/1996/10657).",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP033/CP033_04_encabezados_restantes.png, CP033/CP033_06_valores_10657.png, CP033/CP033_07_cierre.png, CP033/CP033_video.webm, reportes/logs/CP033.log",
+  "hallazgo": "H010",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes y abrir la consulta de expedientes.",
+   "Consultar el expediente 1997-30231 y revisar los encabezados de la grilla.",
+   "Contar las columnas: 14 (la matriz declara 15; falta Sucursal).",
+   "Cotejar con clientes:cnr el expediente 4100/1996-10657: la anomalía «I» aparece bajo el encabezado «Cod. Año»."
+  ],
+  "esperado": "Cada encabezado corresponde al dato de su columna, en el orden declarado; ninguna columna se rotula con un dato que la consulta no devuelve, como el año del expediente.",
+  "obtenido": "14 columnas; la 8.ª se rotula «Cod. Año» y muestra el código de anomalía.",
+  "impacto": "Un usuario que lee la grilla interpreta mal una columna (año vs. código de anomalía). Sin pérdida de datos."
+ },
+ "CP094": {
+  "motivo": "H011: en Mantenimiento de Expedientes, al grabar sin la actividad del suministro el sistema informa «Debe de seleccionar la actividad del suministro» y no graba, pero el foco queda en Categoría (cmbCategoria) y no vuelve a Actividad (cmbActividad). Los otros tres datos obligatorios (clase, tipo causal y documento) se informan correctamente.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP094/CP094_04_sin_actividad.png, CP094/CP094_08_cierre.png, CP094/CP094_video.webm, reportes/logs/CP094.log",
+  "hallazgo": "H011",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes, modo Nuevo Expediente, cuenta 1947545 (la de la matriz, 1947516, ya tiene expediente y CNR vigente).",
+   "Dejar sin actividad del suministro y grabar: «Debe de seleccionar la actividad del suministro»; no se graba.",
+   "Observar el foco: queda en Categoría y no en Actividad.",
+   "Repetir sin clase, sin tipo causal y sin documento: mensajes correctos, sin grabar."
+  ],
+  "esperado": "En los cuatro casos el foco vuelve al campo del dato faltante.",
+  "obtenido": "Sin actividad, el foco queda en Categoría (cmbCategoria).",
+  "impacto": "Menor: el usuario debe ubicar el campo faltante por el mensaje. No hay pérdida de datos ni se registra el expediente."
+ },
+ "CP042": {
+  "motivo": "H012: en Mantenimiento de Expedientes, en modo Consulta de Expediente, después de leer un expediente, Limpiar no vacía todos los datos: el Estado queda en «3 / ESPERA CITACION». En modo Nuevo Expediente, Limpiar sí vacía todo, conserva la sucursal, no pide confirmación y deja la pantalla en modo Consulta.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP042/CP042_06_leido_127385.png, CP042/CP042_07_limpio_consulta.png, CP042/CP042_09_cierre.png, CP042/CP042_video.webm, reportes/logs/CP042.log",
+  "hallazgo": "H012",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes (modo Nuevo Expediente): cargar la cuenta 738323-1 y pulsar Limpiar: vacío, sin confirmación, en modo Consulta (cumple).",
+   "En modo Consulta de Expediente, leer 0000/2002/127385 y pulsar Limpiar.",
+   "Observar los campos: txtEstado = 3 y cmbEstado = ESPERA CITACION no se vacían.",
+   "Verificar que la botonera no tiene Cancelar (cumple)."
+  ],
+  "esperado": "En modo Consulta de Expediente, Limpiar vacía los datos del expediente y del cliente y la pantalla queda en modo Consulta.",
+  "obtenido": "Limpiar deja el Estado del expediente anterior (3 / ESPERA CITACION).",
+  "impacto": "Menor: queda un dato del expediente anterior en pantalla; podría confundirse con el de la siguiente lectura. Sin escrituras."
+ },
+ "CP001": {
+  "motivo": "H013: en Cálculo del CNR, al leer el expediente 0000/2009/168900 (en BD tarifa «BT5 1» y clave «0021») la pantalla muestra solo «BT5» y no tiene ningún campo con la clave de tarifa 0021. Además, con zona de concesión inválida (3) sale «Zona de conseción no válida» pero el precio sigue en 0.3970.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP001/CP001_08_cierre.png, CP001/CP001_video.webm, reportes/logs/CP001.log",
+  "hallazgo": "H013",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Cálculo Del Cnr y leer 0000/2009/168900.",
+   "Registrar la tarifa y la clave: la pantalla muestra «BT5» y no hay campo de clave de tarifa.",
+   "Informar zona 3: «Zona de conseción no válida»; el campo queda en 3 y el precio sigue en 0.3970.",
+   "Restituir zona 1: se muestran los precios de la tarifa."
+  ],
+  "esperado": "La pantalla muestra la tarifa BT5 1 y la clave de tarifa 0021 del expediente, sin mensaje; con zona distinta de 1 y 2 informa y no toma los precios de la tarifa.",
+  "obtenido": "Muestra «BT5» sin la clave 0021; con zona 3 el precio no se descarta (0.3970).",
+  "impacto": "El usuario no ve la clave de tarifa con la que se calcula el expediente; con zona inválida el cálculo puede seguir con los precios anteriores."
+ },
+ "CP002": {
+  "motivo": "H014: en Cálculo del CNR, los expedientes anteriores a la primera lista de precios (01/12/2005) muestran precio de energía en lugar de 0: 0.3877 para 0000/1997/30231 (creado 05/06/1997) y 0.3619 para 0000/1999/78217 y 78218 (creados 14/09/1999). El precio mostrado tampoco es el guardado (cnr.valor_kwh del 30231 es 0.3123). Los expedientes de la matriz 0000/2003/78217 y 0000/2021/78218 no existen en Pruebas.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP002/CP002_08_cierre.png, CP002/CP002_video.webm, reportes/logs/CP002.log",
+  "hallazgo": "H014",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Cálculo Del Cnr y leer 0000/2009/168900: precio 0.3970 (fecha 05/12/2009).",
+   "Leer 0000/1997/30231 (fecha 05/06/1997): precio 0.3877, recupero calculado con ese precio.",
+   "Leer 0000/1999/78218 y 78217 (fecha 14/09/1999): precio 0.3619.",
+   "Comparar con la regla de la matriz: un expediente anterior a la primera lista debe mostrar precios y recupero en 0."
+  ],
+  "esperado": "Con fecha de creación anterior a la primera lista de la tarifa BT5 1 (01/12/2005) los dos precios unitarios y el recupero se muestran en 0.",
+  "obtenido": "Los expedientes de 1997 y 1999 muestran precio (0.3877 y 0.3619) y recupero calculado con él.",
+  "impacto": "Posible cálculo con un precio que no corresponde a la fecha del expediente. Pendiente de confirmar con QA si en Pruebas existen listas anteriores a 2005."
+ },
+ "CP015": {
+  "motivo": "H015: en Mantenimiento de Expedientes, al leer un expediente la pantalla avisa «No se pudo mostrar: AreaEmisora, ActividadCiiuPadre, Giro.» y no muestra el giro del cliente; no existe el campo Calculista (ni en la ventana de Cálculo); y en modo Consulta de Expediente la cuenta del cliente queda editable.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP015/CP015_09_cierre.png, CP015/CP015_video.webm, reportes/logs/CP015.log",
+  "hallazgo": "H015",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes (modo Consulta de Expediente).",
+   "Leer 0000/1997/30231 (cliente 396591; en Pruebas no existen los de la matriz).",
+   "Observar el aviso «No se pudo mostrar: AreaEmisora, ActividadCiiuPadre, Giro.».",
+   "Revisar el bloque del cálculo y la ventana Cálculo CNR: no hay campo Calculista.",
+   "Verificar la cuenta del cliente: editable en modo Consulta."
+  ],
+  "esperado": "La lectura muestra giro, actividad y calculista sin mensaje de error, y en modo Consulta la cuenta y los datos del cliente no se editan.",
+  "obtenido": "Aviso de error al mostrar AreaEmisora, ActividadCiiuPadre y Giro; sin Calculista; cuenta editable.",
+  "impacto": "La lectura no despliega datos del cliente y emite un aviso técnico; la cuenta editable en modo Consulta permite alterar el dato de consulta."
+ },
+ "CP024": {
+  "motivo": "H016: en el diálogo Medidores, al eliminar una fila en blanco insertada y responder Sí a la confirmación aparece «Debe Ingresar Número de Medidor» y la fila permanece (quedan 3 filas en lugar de 2). La prueba se hizo con una fila en blanco porque los medidores de la matriz no existen en Pruebas.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP024/CP024_09_cierre.png, CP024/CP024_video.webm, reportes/logs/CP024.log",
+  "hallazgo": "H016",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes, leer 0000/2003/142942 y abrir Medidores.",
+   "Insertar una fila en blanco.",
+   "Eliminar la fila: pide confirmación; responder No (la fila permanece, cumple).",
+   "Eliminar de nuevo y responder Sí: aparece «Debe Ingresar Número de Medidor» y la fila sigue en la grilla."
+  ],
+  "esperado": "Con los dos permisos la fila se inserta y se elimina sin mensaje; al responder Sí desaparece de la grilla.",
+  "obtenido": "Al responder Sí sale «Debe Ingresar Número de Medidor» y la fila permanece (3 filas).",
+  "impacto": "No se puede quitar una fila en blanco insertada por error. Quedan sin ejecutar los pasos con quitar/devolver el rol LUZGENACT (sin permiso sobre funcion) y con medidores reales."
+ },
+ "CP043": {
+  "motivo": "H017: en Mantenimiento de Expedientes no existe el campo Calculista (la matriz espera diez campos personales) y con una fecha inválida (31/02/2026) no hay ningún mensaje de validación. La bitácora no es accesible y los pasos con usuario sin permiso de lectura y con usuario de otra sucursal no se ejecutaron.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP043/CP043_10_cierre.png, CP043/CP043_video.webm, reportes/logs/CP043.log",
+  "hallazgo": "H017",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes y leer 0000/1997/30231 (cliente 396591).",
+   "Clasificar los campos personales: Nombre, Dirección y Entre calles son de solo lectura; no aparece Calculista.",
+   "Informar una cuenta inexistente: «Cliente 9999999 no figura en la tabla Cliente», sin datos personales (cumple).",
+   "Informar la fecha 31/02/2026: sin mensaje.",
+   "Emitir el listado: contiene el apellido y la cuenta del titular; la bitácora no es accesible."
+  ],
+  "esperado": "Diez campos personales (entre ellos el calculista), validación con mensaje ante una fecha inválida, y listado y bitácora sin datos personales más allá de lo declarado.",
+  "obtenido": "Sin campo Calculista; la fecha inválida no produce mensaje.",
+  "impacto": "Falta de validación de la fecha y de un campo previsto; sin verificar bitácora ni accesos sin permiso."
+ },
+ "CP096": {
+  "motivo": "H018: en Mantenimiento de Expedientes la Consulta de expedientes se abre aunque no haya un expediente leído, mientras Cálculo CNR, Medidores y Artefactos sí informan que debe leerse un expediente y no se abren.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP096/CP096_15_cierre.png, CP096/CP096_video.webm, reportes/logs/CP096.log",
+  "hallazgo": "H018",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes sin leer ningún expediente.",
+   "Ejecutar Cálculo CNR, Medidores y Artefactos: cada una informa y no abre (cumple).",
+   "Ejecutar la Consulta de expedientes (modo Nuevo Expediente y modo Consulta): se abre sin informar."
+  ],
+  "esperado": "Sin un expediente leído, cada acción informa que debe leerse un expediente y no abre la pantalla.",
+  "obtenido": "La Consulta de expedientes se abre sin informar.",
+  "impacto": "Menor: puede deberse a que la regla de la matriz no considera la Consulta; sin pérdida de datos."
+ },
+ "CP058": {
+  "motivo": "H019: en Mantenimiento de Irregularidades el doble clic sobre la fila de Información Disponible, y Enter sobre ella, no relacionan la información con la irregularidad ni informan nada (probado sobre la fila y sus celdas). La relación solo funciona con el botón Relacionar. NOTA PARA REVISIÓN: el EF (§10.6.1, diccionario de acciones) define «Relacionar» como botón y esa función cumple (duplicado informado, sin duplicar); el doble clic o Enter solo figura en los pasos de la matriz de CP058. Puede ser una diferencia de la matriz y no un defecto de la pantalla.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP058/CP058_11_cierre.png, CP058/CP058_video.webm, reportes/logs/CP058.log",
+  "hallazgo": "H019",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Irregularidades, elegir el tipo 15 y la irregularidad IRR141 (relacionada con INF106 e INF115).",
+   "Doble clic sobre INF115 (ya relacionada): sin mensaje.",
+   "Doble clic sobre INF103: no la relaciona; con el botón Relacionar sí (Registro Actualizado).",
+   "Botón Relacionar sobre INF115: «Código de Información ya Relacionado», sin duplicar (cumple); el ✕ de la relación pide confirmación y quita solo el par elegido (cumple)."
+  ],
+  "esperado": "El doble clic (o Enter) sobre la fila relaciona la información con la irregularidad y, si ya está relacionada, informa que la relación existe.",
+  "obtenido": "El doble clic y Enter no hacen nada; solo el botón Relacionar relaciona.",
+  "impacto": "El gesto de relación descrito en la matriz no está disponible; la función existe por el botón. NOTA PARA REVISIÓN: el EF (§10.6.1, diccionario de acciones) define «Relacionar» como botón y esa función cumple (duplicado informado, sin duplicar); el doble clic o Enter solo figura en los pasos de la matriz de CP058. Puede ser una diferencia de la matriz y no un defecto de la pantalla."
+ },
+ "CP077": {
+  "motivo": "H020: en Mantenimiento de Irregularidades la baja de una Información Disponible (✕ del marco) abre un diálogo de confirmación «Seguro de eliminar Información Disponible» con Aceptar y Cancelar, cuando la matriz indica que no abre ninguna confirmación. El resto cumple.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP077/CP077_08_cierre.png, CP077/CP077_video.webm, reportes/logs/CP077.log",
+  "hallazgo": "H020",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Irregularidades, elegir INF116 en el catálogo y ejecutar el ✕ del marco Información Disponible.",
+   "Observar el diálogo «Seguro de eliminar Información Disponible» (Aceptar/Cancelar).",
+   "Aceptar: aviso «Registro eliminado», catálogo recargado sin INF116 y no se ofrece en el cálculo ni en la relación."
+  ],
+  "esperado": "La baja no abre ningún diálogo de confirmación.",
+  "obtenido": "La baja pide confirmación con Aceptar y Cancelar.",
+  "impacto": "Diferencia con la matriz; la confirmación previene bajas accidentales. La matriz de CP058 llama a esos rótulos decisión de producto."
+ },
+ "CP078": {
+  "motivo": "H021: en la búsqueda del maestro de artefactos el resultado no sale ordenado por descripción: «hornillas» trae 004 «Cocina de 2 hornillas chicas» y luego 005 «Cocina con 2 hornillas grandes» (por descripción debería ser al revés); el listado completo sale por código ascendente.",
+  "fecha_verificacion": "2026-12-20",
+  "evidencia": "CP078/CP078_06_cierre.png, CP078/CP078_video.webm, reportes/logs/CP078.log",
+  "hallazgo": "H021",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Artefactos y abrir la consulta del código.",
+   "Buscar «hornillas»: filas 004 y 005, en ese orden.",
+   "Contrastar con la BD (order by descripcion): 005 y luego 004.",
+   "Buscar sin texto: el listado va por código (001, 004, 005, ... 031)."
+  ],
+  "esperado": "El resultado se ordena alfabéticamente por descripción (BUSCAR_ARTEFAC: order by descripcion).",
+  "obtenido": "El resultado sale por código, sin orden por descripción.",
+  "impacto": "El usuario no encuentra los artefactos en orden alfabético; sin pérdida de datos."
+ }
+}
