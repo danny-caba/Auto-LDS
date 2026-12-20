@@ -158,4 +158,3 @@ tr.rf-header td { background: var(--gris); font-weight: bold; }
 .est { padding: 1px 8px; border-radius: 10px; font-size: 12px; }
 .est-cubierta { background: #d7f0e0; } .est-posible { background: #fbe9c4; } .est-sin_probar { background: #e6e8ec; }
 
-.estado-ENCONSULTA { background: #DDEBF7; color: #1F4E78; font-weight: bold; text-align: center; }

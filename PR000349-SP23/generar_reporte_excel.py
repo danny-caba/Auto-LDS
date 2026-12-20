@@ -65,7 +65,6 @@ CASOS_FALLIDOS_PATH = BASE / "casos_fallidos_confirmados.json"
 CASOS_DECLINADOS_PATH = BASE / "casos_declinados.json"
 CASOS_BLOQUEADOS_PATH = BASE / "casos_bloqueados.json"
 CASOS_PARCIALES_PATH = BASE / "casos_parciales.json"
-CASOS_CONSULTA_PATH = BASE / "casos_en_consulta.json"
 RF_NOMBRES_PATH = BASE / "rf_nombres.json"
 
 VERDE = PatternFill(start_color="C6EFCE", end_color="C6EFCE", fill_type="solid")
@@ -131,15 +130,6 @@ def cargar_casos_parciales():
     return {k: v for k, v in datos.items() if not k.startswith("_")}
 
 
-def cargar_casos_en_consulta():
-    """CP -> dict(motivo) de los casos NO OK cuya diferencia con la matriz se consulta a Desarrollo/QA antes de decidir si es defecto.
-    Se muestran como "EN CONSULTA" y se cuentan en su propia columna. {} si no existe el archivo."""
-    if not CASOS_CONSULTA_PATH.exists():
-        return {}
-    datos = json.loads(CASOS_CONSULTA_PATH.read_text(encoding="utf-8"))
-    return {k: v for k, v in datos.items() if not k.startswith("_")}
-
-
 def cargar_rf_nombres():
     """RF -> dict(nombre, ventana) con el nombre descriptivo del RF y el
     titulo real de la ventana/pantalla que implementa (confirmado en
@@ -192,7 +182,7 @@ def recolectar_resultados(confirmados):
     return resultados
 
 
-def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None, bloqueados=None, parciales=None, en_consulta=None):
+def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None, bloqueados=None, parciales=None):
     """Calcula el resumen por RF + detalle por caso a partir de
     `resultados` (ver recolectar_resultados()) y `confirmados` (ver
     cargar_casos_fallidos_confirmados()), en un dict plano JSON-friendly
@@ -205,7 +195,6 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None, b
     declinados = declinados or {}
     bloqueados = bloqueados or {}
     parciales = parciales or {}
-    en_consulta = en_consulta or {}
     conteos = {}
     for cp, v in MATRIZ.items():
         rf = v["rf"]
@@ -222,14 +211,12 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None, b
             estado = "BLOQUEADO"
         if estado == "OK" and cp in parciales:
             estado = "OK PARCIAL"
-        if estado == "NO OK" and cp in en_consulta:
-            estado = "EN CONSULTA"
-        conteos.setdefault(rf, {"OK": 0, "OK PARCIAL": 0, "NO OK": 0, "FALLIDO": 0, "BLOQUEADO": 0, "EN CONSULTA": 0, "SIN CORRER": 0, "OTRO": 0})
-        clave = estado if estado in ("OK", "OK PARCIAL", "NO OK", "FALLIDO", "BLOQUEADO", "EN CONSULTA", "SIN CORRER") else "OTRO"
+        conteos.setdefault(rf, {"OK": 0, "OK PARCIAL": 0, "NO OK": 0, "FALLIDO": 0, "BLOQUEADO": 0, "SIN CORRER": 0, "OTRO": 0})
+        clave = estado if estado in ("OK", "OK PARCIAL", "NO OK", "FALLIDO", "BLOQUEADO", "SIN CORRER") else "OTRO"
         conteos[rf][clave] += 1
 
     resumen = []
-    total = {"OK": 0, "OK PARCIAL": 0, "NO OK": 0, "FALLIDO": 0, "BLOQUEADO": 0, "EN CONSULTA": 0, "SIN CORRER": 0, "OTRO": 0}
+    total = {"OK": 0, "OK PARCIAL": 0, "NO OK": 0, "FALLIDO": 0, "BLOQUEADO": 0, "SIN CORRER": 0, "OTRO": 0}
     for rf in sorted(conteos):
         c = conteos[rf]
         n_total = sum(c.values())
@@ -238,7 +225,7 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None, b
         resumen.append({
             "rf": rf, "nombre": info_rf.get("nombre", ""), "ventana": info_rf.get("ventana", ""),
             "ok": c["OK"], "ok_parcial": c["OK PARCIAL"], "no_ok": c["NO OK"] + c["OTRO"],
-            "fallido": c["FALLIDO"], "bloqueado": c["BLOQUEADO"], "en_consulta": c["EN CONSULTA"], "sin_correr": c["SIN CORRER"],
+            "fallido": c["FALLIDO"], "bloqueado": c["BLOQUEADO"], "sin_correr": c["SIN CORRER"],
             "total": n_total, "pct_ok": pct,
         })
         for k in total:
@@ -248,7 +235,7 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None, b
     pct_general = round(total["OK"] / n_general * 100) if n_general else None
     total_row = {
         "ok": total["OK"], "ok_parcial": total["OK PARCIAL"], "no_ok": total["NO OK"] + total["OTRO"],
-        "fallido": total["FALLIDO"], "bloqueado": total["BLOQUEADO"], "en_consulta": total["EN CONSULTA"], "sin_correr": total["SIN CORRER"],
+        "fallido": total["FALLIDO"], "bloqueado": total["BLOQUEADO"], "sin_correr": total["SIN CORRER"],
         "total": n_general, "pct_ok": pct_general,
     }
 
@@ -268,8 +255,6 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None, b
             estado_mostrado = "BLOQUEADO"
         if estado == "OK" and cp in parciales:
             estado_mostrado = "OK PARCIAL"
-        if estado == "NO OK" and cp in en_consulta:
-            estado_mostrado = "EN CONSULTA"
         if estado == "FALLIDO":
             motivo = confirmados.get(cp, {}).get("motivo", "")
         elif estado_mostrado == "DECLINADO":
@@ -278,8 +263,6 @@ def construir_datos(resultados, confirmados, rf_nombres=None, declinados=None, b
             motivo = bloqueados.get(cp, {}).get("motivo", "")
         elif estado_mostrado == "OK PARCIAL":
             motivo = parciales.get(cp, {}).get("motivo", "")
-        elif estado_mostrado == "EN CONSULTA":
-            motivo = en_consulta.get(cp, {}).get("motivo", "")
         else:
             motivo = ""
         # Evidencia estandar (CPxxx/CPxxx_video.webm) o, si el caso se corrio en variantes (ej. CP028-A..D, una por rol) o con videos
@@ -308,7 +291,7 @@ def construir_workbook(datos):
     resumen["A1"].font = Font(bold=True, size=14)
     resumen.append([f"Generado: {datetime.now().strftime('%d/%m/%Y %H:%M')}"])
     resumen.append([])
-    resumen.append(["RF", "Nombre", "Ventana", "OK", "OK parcial", "NO OK", "Fallido", "Bloqueado", "En consulta", "Sin correr", "Total", "% OK"])
+    resumen.append(["RF", "Nombre", "Ventana", "OK", "OK parcial", "NO OK", "Fallido", "Bloqueado", "Sin correr", "Total", "% OK"])
     for c in resumen[4]:
         c.font = FUENTE_HEADER
         c.fill = AZUL_HEADER
@@ -317,12 +300,12 @@ def construir_workbook(datos):
         pct = f"{fila_rf['pct_ok']}%" if fila_rf["pct_ok"] is not None else "-"
         resumen.append([
             fila_rf["rf"], fila_rf.get("nombre", ""), fila_rf.get("ventana", ""),
-            fila_rf["ok"], fila_rf.get("ok_parcial", 0), fila_rf["no_ok"], fila_rf["fallido"], fila_rf["bloqueado"], fila_rf.get("en_consulta", 0), fila_rf["sin_correr"], fila_rf["total"], pct,
+            fila_rf["ok"], fila_rf.get("ok_parcial", 0), fila_rf["no_ok"], fila_rf["fallido"], fila_rf["bloqueado"], fila_rf["sin_correr"], fila_rf["total"], pct,
         ])
 
     t = datos["total"]
     pct_general = f"{t['pct_ok']}%" if t["pct_ok"] is not None else "-"
-    resumen.append(["TOTAL", "", "", t["ok"], t.get("ok_parcial", 0), t["no_ok"], t["fallido"], t["bloqueado"], t.get("en_consulta", 0), t["sin_correr"], t["total"], pct_general])
+    resumen.append(["TOTAL", "", "", t["ok"], t.get("ok_parcial", 0), t["no_ok"], t["fallido"], t["bloqueado"], t["sin_correr"], t["total"], pct_general])
     for c in resumen[resumen.max_row]:
         c.font = Font(bold=True)
         c.fill = GRIS_RF
@@ -339,7 +322,7 @@ def construir_workbook(datos):
     info_por_rf = {f["rf"]: f for f in datos["resumen"]}
     fila = 2
     rf_actual = None
-    fill_por_estado = {"OK": VERDE, "OK PARCIAL": AMARILLO, "FALLIDO": ROJO, "NO OK": AMARILLO, "SIN CORRER": GRIS_CLARO, "DECLINADO": AZUL_CLARO, "BLOQUEADO": NARANJA, "EN CONSULTA": AZUL_CLARO}
+    fill_por_estado = {"OK": VERDE, "OK PARCIAL": AMARILLO, "FALLIDO": ROJO, "NO OK": AMARILLO, "SIN CORRER": GRIS_CLARO, "DECLINADO": AZUL_CLARO, "BLOQUEADO": NARANJA}
     for d in datos["detalle"]:
         if d["rf"] != rf_actual:
             rf_actual = d["rf"]
@@ -388,10 +371,9 @@ def main():
     declinados = cargar_casos_declinados()
     bloqueados = cargar_casos_bloqueados()
     parciales = cargar_casos_parciales()
-    en_consulta = cargar_casos_en_consulta()
     rf_nombres = cargar_rf_nombres()
     resultados = recolectar_resultados(confirmados)
-    datos = construir_datos(resultados, confirmados, rf_nombres, declinados, bloqueados, parciales, en_consulta)
+    datos = construir_datos(resultados, confirmados, rf_nombres, declinados, bloqueados, parciales)
     wb = construir_workbook(datos)
 
     REPORTES_DIR.mkdir(exist_ok=True)

@@ -382,7 +382,7 @@ document.getElementById("reporte-boton").addEventListener("click", () => {
   if (proyecto) cargarReporte(proyecto);
 });
 
-const CLASE_ESTADO = { "OK": "estado-OK", "OK PARCIAL": "estado-OKPARCIAL", "FALLIDO": "estado-FALLIDO", "NO OK": "estado-NOOK", "SIN CORRER": "estado-SINCORRER", "DECLINADO": "estado-DECLINADO", "BLOQUEADO": "estado-BLOQUEADO", "EN CONSULTA": "estado-ENCONSULTA" };
+const CLASE_ESTADO = { "OK": "estado-OK", "OK PARCIAL": "estado-OKPARCIAL", "FALLIDO": "estado-FALLIDO", "NO OK": "estado-NOOK", "SIN CORRER": "estado-SINCORRER", "DECLINADO": "estado-DECLINADO", "BLOQUEADO": "estado-BLOQUEADO" };
 
 async function cargarReporte(proyecto) {
   const cont = document.getElementById("reporte-contenido");
@@ -406,7 +406,6 @@ function renderizarReporte(datos) {
       <td class="estado-NOOK">${r.no_ok}</td>
       <td class="estado-FALLIDO">${r.fallido}</td>
       <td class="estado-BLOQUEADO">${r.bloqueado ?? 0}</td>
-      <td class="estado-ENCONSULTA">${r.en_consulta ?? 0}</td>
       <td class="estado-SINCORRER">${r.sin_correr}</td>
       <td>${r.total}</td>
       <td>${r.pct_ok !== null ? r.pct_ok + "%" : "-"}</td>
@@ -423,7 +422,6 @@ function renderizarReporte(datos) {
       <td class="estado-NOOK">${t.no_ok}</td>
       <td class="estado-FALLIDO">${t.fallido}</td>
       <td class="estado-BLOQUEADO">${t.bloqueado ?? 0}</td>
-      <td class="estado-ENCONSULTA">${t.en_consulta ?? 0}</td>
       <td class="estado-SINCORRER">${t.sin_correr}</td>
       <td>${t.total}</td>
       <td>${t.pct_ok !== null ? t.pct_ok + "%" : "-"}</td>
@@ -465,7 +463,7 @@ function renderizarReporte(datos) {
     <p><em>Generado: ${new Date(datos.generado).toLocaleString()}</em></p>
     <h3>Resumen por RF</h3>
     <table class="reporte">
-      <thead><tr><th>RF</th><th>Nombre</th><th>Ventana</th><th>OK</th><th>OK parcial</th><th>NO OK</th><th>Fallido</th><th>Bloqueado</th><th>En consulta</th><th>Sin correr</th><th>Total</th><th>% OK</th></tr></thead>
+      <thead><tr><th>RF</th><th>Nombre</th><th>Ventana</th><th>OK</th><th>OK parcial</th><th>NO OK</th><th>Fallido</th><th>Bloqueado</th><th>Sin correr</th><th>Total</th><th>% OK</th></tr></thead>
       <tbody>${filasResumen}${filaTotal}</tbody>
     </table>
     <h3>Detalle por caso</h3>
