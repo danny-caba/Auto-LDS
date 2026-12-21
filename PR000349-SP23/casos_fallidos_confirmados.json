@@ -317,5 +317,35 @@
   "esperado": "El resultado se ordena alfabéticamente por descripción (BUSCAR_ARTEFAC: order by descripcion).",
   "obtenido": "El resultado sale por código, sin orden por descripción.",
   "impacto": "El usuario no encuentra los artefactos en orden alfabético; sin pérdida de datos."
+ },
+ "CP006": {
+  "motivo": "H022: el catálogo de factores de la sucursal 0000 no tiene registros en Pruebas: al ejecutar «?» sobre la información disponible INF101/INF116 del expediente 0000/2009/168900 el sistema responde «No se encontraron registros.». No se puede elegir un factor ni grabar el cálculo. Afecta también a CP011.",
+  "fecha_verificacion": "2026-12-21",
+  "evidencia": "CP006/CP006_04_catalogo.png, CP006/CP006_error.png, CP006/CP006_video.webm, reportes/logs/CP006.log",
+  "hallazgo": "H022",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Cálculo del CNR.",
+   "Leer el expediente 0000 / 2009 / 168900.",
+   "Elegir la información disponible INF101 (o INF116) y ejecutar la acción «?» para abrir el catálogo de factores.",
+   "Observar el aviso «No se encontraron registros.»"
+  ],
+  "esperado": "La acción «?» abre el catálogo de factores de la sucursal del expediente con sus valores; al elegir uno, el dato de cálculo lo toma con dos decimales y se puede grabar el cálculo.",
+  "obtenido": "El catálogo de factores de la sucursal 0000 no tiene filas: «No se encontraron registros.». Los pasos 3 a 7 no se pueden ejecutar.",
+  "impacto": "No se puede elegir ni grabar un factor. Queda bloqueado CP011 (cambiar el factor en el catálogo después del cálculo). Requiere confirmar con QA/Desarrollo si el catálogo debe estar cargado en Pruebas."
+ },
+ "CP016": {
+  "motivo": "H023: al grabar la modificación del expediente 0000/2005/153316 (borrar la fecha de acta y cambiar la actividad económica del cliente) el sistema responde «Área Emisora no existe» (probado también con las áreas 4268 y 6810). La fecha de acta conserva 10/02/2005 y la actividad nueva no queda aplicada (sigue 2 = DEPARTAMENTO). Afecta también a CP018.",
+  "fecha_verificacion": "2026-12-21",
+  "evidencia": "CP016/CP016_05_grabado.png, CP016/CP016_06_releido.png, CP016/CP016_error.png, CP016/CP016_video.webm, reportes/logs/CP016.log",
+  "hallazgo": "H023",
+  "pasos": [
+   "Ingresar a Web LDS con DCABA_DW y abrir Aplicaciones > Comercial > Mantenimiento De Expedientes.",
+   "Leer el expediente 0000 / 2005 / 153316 en modo Consulta de Expediente (acta 909090, fecha de acta 01/06/2006 según la matriz).",
+   "Borrar la fecha de acta, cambiar la actividad económica del cliente y ejecutar la grabación.",
+   "Observar el aviso «Área Emisora no existe» y volver a leer el expediente."
+  ],
+  "esperado": "El sistema confirma la modificación con su aviso; la fecha de acta queda vacía y la actividad económica nueva queda aplicada en el cliente.",
+  "obtenido": "La grabación se rechaza con «Área Emisora no existe»; la fecha de acta conserva 10/02/2005 y la actividad sigue siendo 2 = DEPARTAMENTO.",
+  "impacto": "No se puede grabar ninguna modificación del expediente 0000/2005/153316. Queda bloqueado CP018 (el paso 6 no graba por el mismo aviso). Requiere confirmar con QA/Desarrollo qué área emisora debe usarse."
  }
 }

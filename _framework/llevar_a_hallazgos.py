@@ -15,7 +15,13 @@ from pathlib import Path
 
 def llevar(proyecto, cp):
     proyecto = Path(proyecto)
-    datos = json.loads((proyecto / "casos_fallidos_confirmados.json").read_text(encoding="utf-8"))[cp]
+    fall = json.loads((proyecto / "casos_fallidos_confirmados.json").read_text(encoding="utf-8"))
+    estado = "FALLIDO"
+    if cp in fall:
+        datos = fall[cp]
+    else:  # regla 21/12/2026: todo caso BLOQUEADO tiene hallazgo y tambien se lleva a Hallazgos/
+        datos = json.loads((proyecto / "casos_bloqueados.json").read_text(encoding="utf-8"))[cp]
+        estado = "BLOQUEADO"
     origen = proyecto / cp
     h = datos.get("hallazgo") or "SIN-ID"
     destino = proyecto / "Hallazgos" / f"{h}_{cp}"
@@ -38,7 +44,7 @@ def llevar(proyecto, cp):
         shutil.copy2(log, destino / f"{cp}.log")
         copiados.append(f"{cp}.log")
     (destino / "HALLAZGO.md").write_text(
-        f"# {h} - {cp}\n\n**Estado:** FALLIDO (confirmado por QA el {datos.get('fecha_verificacion', '?')})\n\n"
+        f"# {h} - {cp}\n\n**Estado:** {estado} (verificado el {datos.get('fecha_verificacion', '?')})\n\n"
         f"## Motivo\n{datos.get('motivo', '')}\n\n## Evidencia\n{datos.get('evidencia', '')}\n\n"
         f"## Contenido de esta carpeta\n" + "\n".join(f"- {c}" for c in copiados) + "\n", encoding="utf-8")
     print(f"{destino}: {', '.join(copiados)}" + (f"  | FALTAN: {', '.join(faltan)}" if faltan else ""))
