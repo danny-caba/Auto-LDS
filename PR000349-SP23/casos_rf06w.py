@@ -460,3 +460,56 @@ if any("INF116" in f or "Consumo Promedio" in f for f in rel):
 cap("relacion", 4, f"Relación de IRR141 tras la baja: {rel}; el catálogo ofrecido: {filas(3)}.", [("table.grilla >> nth=2", "relación", AZUL), ("table.grilla >> nth=3", "catálogo", AZUL)], not any('Consumo Promedio' in f for f in rel), {"Relación": rel, "Catálogo": filas(3)})
 cierre(7, "Parcial: la baja no pidió confirmación, avisó y recargó el catálogo; falta verificar el cálculo del CNR y el expediente 30231.")
 '''
+
+CUERPOS["CP076"] = PREW + REL + r'''
+# Parcial: solo se ejecuta el paso 1 (permisos completos) con DCABA_DW, unica cuenta valida (el usuario indico el 21/12/2026 que SCASTI_DW/SCAZ no se usa).
+# Los pasos 2 a 6 (R+W sin D, R+D sin W, R solo, sin R) requieren que el DBA cambie los permisos de DCABA_DW sobre SRV.MANIRREG: no ejecutables.
+cap("lectura", 1, f"Lectura de las cuatro grillas con permisos completos: tipos {len(filas(0))}, irregularidades {len(filas(1))}, relaciones {len(filas(2))}, información {len(filas(3))}.", [("table.grilla >> nth=0", "tipos", AZUL), ("table.grilla >> nth=3", "info", AZUL)], len(filas(0)) > 0 and len(filas(3)) > 0, {"Tipos": len(filas(0)), "Irregularidades": len(filas(1)), "Relaciones": len(filas(2)), "Información": len(filas(3))})
+# Modificación (W)
+elegir_fila(0, "Conexiones Directas")
+desc = frame.locator("#txtTipoDescripcion").input_value()
+frame.locator("#txtTipoDescripcion").fill(desc + " (prueba)")
+d, m, b = accion("cmdTipoActualizar")
+esperado(m, "actualizad", "Modificación del tipo 12 con W")
+cap("modificar", 1, f"Modificar el tipo 12 con el ✓ (permiso W): «{m}».", [(".av-ventana", "aviso", VERDE)] if d else [], bool(m and re.search("(?i)actualizad", m)), {"Aviso": m})
+cerrar_dialogo()
+# Relación (W) y desrelación (D)
+elegir_fila(0, "Errores en la Facturación")
+elegir_fila(1, "IRR141")
+rel0 = filas(2)
+elegir_fila(3, "INF103")
+frame.locator("#cmdRelacionInformacion").click()
+d, m, b = esperar_dialogo(4)
+cap("relacion", 1, f"Relacionar IRR141 con INF103 (permiso W): «{m}». Relaciones: {filas(2)}.", [("table.grilla >> nth=2", "relación", VERDE)], bool(any("Registrador" in f for f in filas(2))), {"Aviso": m, "Relaciones": filas(2)})
+cerrar_dialogo()
+if not any("Registrador" in f for f in filas(2)):
+    falla(f"La relación con INF103 no queda en la grilla: {filas(2)}")
+else:
+    elegir_fila(2, "Registrador")
+    d, m, b = accion("cmdRelacionQuitar", 3)
+    if d and b and re.search("(?i)cancelar", " ".join(b)):
+        cerrar_dialogo("Aceptar")
+        d, m, b = esperar_dialogo(4)
+    esperado(m, "eliminad", "Desrelación con D")
+    cap("desrelacion", 1, f"Desrelacionar INF103 con el ✕ (permiso D): «{m}». Relaciones: {filas(2)}.", [(".av-ventana", "aviso", VERDE)] if d else [("table.grilla >> nth=2", "relación", AZUL)], bool(m and re.search("(?i)eliminad", m)), {"Aviso": m, "Relaciones": filas(2)})
+    cerrar_dialogo()
+# Alta (W) y baja (D) del tipo 16
+d, m, b = alta(0, "16", "QA PR000349 RF06 CP076 tipo 16", "cmdTipoActualizar", "txtTipoCodigo", "txtTipoDescripcion")
+esperado(m, "insertad", "Alta del tipo 16 con W")
+cap("alta", 1, f"Alta del tipo 16 con la fila vacía y el ✓ (permiso W): «{m}».", [(".av-ventana", "aviso", VERDE)] if d else [], bool(m and re.search("(?i)insertad", m)), {"Aviso": m})
+cerrar_dialogo()
+app.wait_for_timeout(1500)
+if any(f.startswith("16 ") for f in filas(0)):
+    elegir_fila(0, "QA PR000349 RF06 CP076 tipo 16")
+    d, m, b = accion("cmdTipoEliminar", 4)
+    if d and b and re.search("(?i)cancelar", " ".join(b)):
+        cerrar_dialogo("Aceptar")
+        d, m, b = esperar_dialogo(4)
+    esperado(m, "eliminad", "Baja del tipo 16 con D")
+    cap("baja", 1, f"Baja del tipo 16 con el ✕ (permiso D): «{m}».", [(".av-ventana", "aviso", VERDE)] if d else [], bool(m and re.search("(?i)eliminad", m)), {"Aviso": m})
+    cerrar_dialogo()
+else:
+    falla("El tipo 16 no aparece tras el alta; no se puede probar la baja")
+cap("cierre_paso1", 1, ("NO CUMPLE: " + "; ".join(fallas))[:220] if fallas else "Con permisos completos se ejecutan lectura, modificación, relación, desrelación, alta y baja y cada una avisa su resultado.", [], not fallas)
+assert not fallas, " | ".join(fallas)
+'''

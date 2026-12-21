@@ -50,6 +50,7 @@ Uso:
 """
 import csv
 import json
+import sys
 import re
 from datetime import datetime
 from pathlib import Path
@@ -395,6 +396,13 @@ def main():
     if bloqueados:
         n_bloq = sum(1 for d in datos["detalle"] if d["resultado"] == "BLOQUEADO")
         print(f"  ({n_bloq} caso(s) marcados como Bloqueado via casos_bloqueados.json)")
+    # REGLA (21/12/2026, todos los proyectos): un caso BLOQUEADO debe tener hallazgo asociado.
+    sin_h = [d["cp"] for d in datos["detalle"] if d["resultado"] == "BLOQUEADO"
+             and not bloqueados.get(d["cp"], {}).get("hallazgo")]
+    if sin_h:
+        print(f"ERROR: caso(s) BLOQUEADO sin hallazgo asociado en casos_bloqueados.json: {', '.join(sin_h)}."
+              " Todo caso bloqueado debe llevar su 'hallazgo' (Hxxx).")
+        sys.exit(1)
     if datos["sin_correr"]:
         print(f"  ({len(datos['sin_correr'])} caso(s) nunca aparecieron en ningun CSV: {', '.join(datos['sin_correr'])})")
 

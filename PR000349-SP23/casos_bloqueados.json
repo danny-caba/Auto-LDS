@@ -15,10 +15,14 @@
   "motivo": "Consumo calculado con lecturas no observable (combinación sin fórmula en el catálogo actual); el resto de pasos OK."
  },
  "CP006": {
-  "motivo": "Catálogo de factores de la sucursal 0000 vacío en Pruebas ('No se encontraron registros'); pasos 3 a 7 no ejecutables."
+  "motivo": "Catálogo de factores de la sucursal 0000 vacío en Pruebas ('No se encontraron registros'); pasos 3 a 7 no ejecutables.",
+  "hallazgo": "H022",
+  "fecha_verificacion": "2026-12-21"
  },
  "CP011": {
-  "motivo": "Catálogo de factores de la sucursal 0000 vacío en Pruebas ('No se encontraron registros'); pasos 2 a 6 no ejecutables."
+  "motivo": "Catálogo de factores de la sucursal 0000 vacío en Pruebas ('No se encontraron registros'); pasos 2 a 6 no ejecutables.",
+  "hallazgo": "H022",
+  "fecha_verificacion": "2026-12-21"
  },
  "CP031": {
   "motivo": "Paginación no observable (el catálogo entra en una sola página, Siguiente deshabilitado); búsqueda y sin coincidencias OK."
@@ -27,10 +31,14 @@
   "motivo": "Paso 4 (Inspectores) no ejecutable: la pantalla no carga (error de conexión, RF-04); resto OK."
  },
  "CP016": {
-  "motivo": "Grabar 0000/2005/153316 responde 'Área Emisora no existe' (probado con 4268 guardada y 6810); falta un área emisora vigente."
+  "motivo": "Grabar 0000/2005/153316 responde 'Área Emisora no existe' (probado con 4268 guardada y 6810); falta un área emisora vigente.",
+  "hallazgo": "H023",
+  "fecha_verificacion": "2026-12-21"
  },
  "CP018": {
-  "motivo": "Pasos 1 a 5 ejecutados OK; el paso 6 no graba: 'Área Emisora no existe' en 0000/2005/153316."
+  "motivo": "Pasos 1 a 5 ejecutados OK; el paso 6 no graba: 'Área Emisora no existe' en 0000/2005/153316.",
+  "hallazgo": "H023",
+  "fecha_verificacion": "2026-12-21"
  },
  "CP049": {
   "motivo": "BLOQUEADO por H001 (CP062): el servicio api/inspector/ObtenerCatalogosInspector responde HTTP 500 (\"The specified table (cotrat) is not in the database\") al abrir Mantenimiento de Inspectores, el combo de Área queda vacío y no se puede leer, dar de alta, modificar ni eliminar inspectores.",
@@ -75,8 +83,5 @@
  "CP047": {
   "motivo": "Paso 5 requiere un usuario sin permiso de eliminación; pasos 1 a 4 ejecutados OK (referenciado: 015, porque 007 ya no figura en artecnr)."
  },
- "CP076": {
-  "motivo": "Requiere asignar y retirar permisos (R/W/D) del rol sobre SRV.MANIRREG y entrar con otros usuarios; no autorizado."
- },
- "_nota": " H001 (PR000349-SP23) = Mantenimiento de Inspectores: ObtenerCatalogosInspector responde HTTP 500 por la tabla cotrat inexistente (CP062); bloquea los demás casos de RF-04."
+ "_nota": " H001 (PR000349-SP23) = Mantenimiento de Inspectores: ObtenerCatalogosInspector responde HTTP 500 por la tabla cotrat inexistente (CP062); bloquea los demás casos de RF-04. H022 = catálogo de factores de la sucursal 0000 vacío en Pruebas (CP006, CP011). H023 = grabar en 0000/2005/153316 responde 'Área Emisora no existe' (CP016, CP018). REGLA desde 21/12/2026: todo caso BLOQUEADO lleva hallazgo."
 }
