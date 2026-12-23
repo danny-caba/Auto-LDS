@@ -1,0 +1,63 @@
+{
+ "_nota": "Casos que no se pueden validar del todo porque el hallazgo de otro caso los bloquea. H018 = el alta de suministros no graba (CP034): RegistrarSuministro responde 400 'Falta ingresar Suministro.'. Desarrollo (17/12/2026) respondio 'Si aplica, se verificara el motivo de la respuesta del servicio': persiste en IT2. H020 = el registro de ejecucion no graba (CP045): RegistrarEjecucionMantenimiento responde 400 'Falta ingresar Suministro.'. Desarrollo (17/12/2026): 'Si aplica, se verificara el motivo de la respuesta del servicio'; persiste en IT2. H019 = el buscador '?' de solicitudes (consulta BUSCAR_SOLICITUD) responde 'No existen registros' (CP042); desarrollo: 'Si aplica, se enviara un MD para actualizar la consulta sql BUSCAR_SOLICITUD en plt_query_cab'.",
+ "CP036": {
+  "motivo": "BLOQUEADO por H018 (CP034), H018 persiste en IT2 (desarrollo: Si aplica, sin correccion); confirmado por el usuario 23/12/2026: el alta no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'), asi que no se puede evaluar el control del servidor. Corrida 01/12 (solicitud 1933575, suministro 158124 con la actividad 073 en su historico): RN-88 OK ('La Actividad 073 ya se encuentra seleccionada.', no envia). RN-89: la pantalla no avisa al salir de la actividad ni al grabar y envia RegistrarSuministro directamente; queda por confirmar si el control existe en el servidor. La matriz espera el mensaje para varias actividades ('Existen actividades anteriormente registradas...'); con una sola la EF indica 'La Actividad <act> ha sido registrada anteriormente...'.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H018"
+ },
+ "CP037": {
+  "motivo": "BLOQUEADO por H018 (CP034), H018 persiste en IT2 (desarrollo: Si aplica, sin correccion); confirmado por el usuario 23/12/2026: el alta no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'), asi que no se puede evaluar el control del servidor. Corrida 01/12 (suministro 1816799, asignado en la solicitud 1933575): la pantalla no lista la orden vigente del suministro ni bloquea el alta; envia el grabado. Queda por confirmar si el servidor lo rechaza.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H018"
+ },
+ "CP038": {
+  "motivo": "BLOQUEADO por H018 (CP034), H018 persiste en IT2 (desarrollo: Si aplica, sin correccion); confirmado por el usuario 23/12/2026: el alta no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'), asi que no se puede evaluar el control del servidor. Corrida 01/12: con fecha de recepcion futura la pantalla envia el alta (la fecha de manana pasa la validacion del navegador por el desfase UTC/Lima) y no muestra 'La Fecha de Recepcion no puede ser mayor a la fecha actual (<fecha>).'; en la exploracion se vio 'La Fecha de Recepcion no puede ser futura.' (texto distinto de la matriz). Queda por confirmar el control del servidor.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H018"
+ },
+ "CP039": {
+  "motivo": "BLOQUEADO por H018 (CP034), H018 persiste en IT2 (desarrollo: Si aplica, sin correccion); confirmado por el usuario 23/12/2026: el alta no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'), asi que no se puede evaluar el control del servidor. Corrida 01/12: sin medidor y sin calificacion la pantalla envia el grabado (los avisos no bloquean); cliente BT6 sin medidor (1417957): ObtenerClienteSuministro responde 404 'no existe en cliente' y no se muestra el aviso. Queda por confirmar el control del servidor.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H018"
+ },
+ "CP040": {
+  "motivo": "BLOQUEADO por H018 (CP034): el alta de suministros no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'). El caso es una variante del alta (reposicion por antiguedad que pide confirmacion antes de continuar): su resultado final (alta completada al confirmar / nada registrado al no confirmar) no se puede verificar mientras el alta no grabe. | IT2 (23/12/2026): H018 persiste (desarrollo: Si aplica, aun sin correccion); sigue bloqueado.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H018"
+ },
+ "CP041": {
+  "motivo": "BLOQUEADO por H018 (CP034): el alta de suministros no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'). El caso es una variante del alta (reposicion por hurto: tarifa no disponible y cliente que asume el costo, con alta permitida): no se puede verificar que el alta se complete mientras el alta no grabe. | IT2 (23/12/2026): H018 persiste (desarrollo: Si aplica, aun sin correccion); sigue bloqueado.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H018"
+ },
+ "CP043": {
+  "motivo": "BLOQUEADO por H018 (CP034): el alta de suministros no graba (RegistrarSuministro responde 400 'Falta ingresar Suministro.'). El caso modifica un suministro existente (cambio de contratista y conservacion del codigo de solucion de atencion); necesita un suministro en estado I creado por el alta, y la solicitud 1933575 solo tiene suministros en A y D. | IT2 (23/12/2026): H018 persiste (desarrollo: Si aplica, aun sin correccion); sigue bloqueado.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H018"
+ },
+ "CP053": {
+  "motivo": "BLOQUEADO por H020 (CP045): el registro de ejecucion ('Actualizar Mantenimiento' > 'Grabar') no graba (RegistrarEjecucionMantenimiento responde 400 'Falta ingresar Suministro.'; el cuerpo no lleva suministro ni secuencia). El caso necesita que el grabado de la ejecucion se permita con un medidor encontrado distinto, y verificar el mensaje de lectura menor o igual a la ultima registrada. | IT2 (23/12/2026): H020 persiste (desarrollo: Si aplica, sin correccion); confirmado por el usuario, sigue bloqueado.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H020"
+ },
+ "CP054": {
+  "motivo": "BLOQUEADO por H020 (CP045): el registro de ejecucion ('Actualizar Mantenimiento' > 'Grabar') no graba (RegistrarEjecucionMantenimiento responde 400 'Falta ingresar Suministro.'; el cuerpo no lleva suministro ni secuencia). El caso necesita grabar la ejecucion para comprobar que lo registrado (finalizacion o no del SAS/SAES relacionado) coincide con el aviso mostrado. Falta ademas ubicar un suministro asignado con SAS/SAES relacionado vigente. | IT2 (23/12/2026): H020 persiste (desarrollo: Si aplica, sin correccion); confirmado por el usuario, sigue bloqueado.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H020"
+ },
+ "CP055": {
+  "motivo": "BLOQUEADO por H020 (CP045): el registro de ejecucion ('Actualizar Mantenimiento' > 'Grabar') no graba (RegistrarEjecucionMantenimiento responde 400 'Falta ingresar Suministro.'; el cuerpo no lleva suministro ni secuencia). El caso recupera el documento del suministro desde Actualizar Mantenimiento. Falta ademas un suministro asignado con documento en el repositorio y otro sin archivo asociado. | IT2 (23/12/2026): H020 persiste (desarrollo: Si aplica, sin correccion); confirmado por el usuario, sigue bloqueado.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H020"
+ },
+ "CP086": {
+  "motivo": "BLOQUEADO por H019 (CP042): el buscador '?' de 'Nro. Solicitud Destino' en Transferir usa la misma consulta BUSCAR_SOLICITUD que desarrollo se comprometio a corregir con un MD (H019, 'Si aplica'). En IT2 (23/12/2026): sin filtros termina en 'No existen registros' (HTTP 200, sin filas) y, pese a que desarrollo respondio H024 'No aplica: capacidad insuficiente del servidor', al acotar el volumen (nro_solicitud 1933%, 3910%, 39%, desc_motivo %CORRECTIVO%, dir_obra A%) el servicio responde en segundos HTTP 200 con {'filas':[],'hayMas':false} en los 5 casos: no es capacidad, la consulta no devuelve ninguna solicitud aunque existen (1933575, centro 60137, motivo 305, ambos en los parametros enviados). Contradiccion a señalar a desarrollo: H019 y H024 usan el mismo codigo de consulta y se respondieron distinto (Si aplica / No aplica). OK: al cerrar sin elegir el campo queda como estaba. No verificable hasta que se corrija la consulta: que el buscador liste las solicitudes y que al elegir una el destino quede con siete digitos. No se escribio nada en la base.",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H019"
+ },
+ "CP095": {
+  "motivo": "BLOQUEADO por H020 (CP045), decision QA 23/12/2026 (IT2): el caso necesita un suministro ejecutado de una solicitud correctiva con medidor, marca, fase y lectura encontrados en campo distintos y distinguibles. No existe ninguno con los cuatro datos y la unica forma de generarlo es registrar la ejecucion ('Actualizar Mantenimiento' > 'Grabar'), que sigue fallando (H020 persiste de IT1: RegistrarEjecucionMantenimiento responde 400 'Falta ingresar Suministro.').",
+  "fecha_verificacion": "2026-12-23",
+  "hallazgo": "H020"
+ }
+}

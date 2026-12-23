@@ -1,0 +1,104 @@
+{
+ "CP011": {
+  "motivo": "H004 SI APLICA segun desarrollo: en la pestana Documentos (suministro 169515) 'Bajar Docs. Elect.' no descarga: ObtenerDocumento responde HTTP 503 y la pantalla muestra 'No se pudo recuperar el documento. Intente nuevamente o comuniquese con el administrador.' (desarrollo verificara el 503 de Laserfiche). El boton 'Ver' ya no cuenta: desarrollo actualizo el caso, no existe tampoco en el legado.",
+  "fecha_verificacion": "2026-12-22",
+  "evidencia": "CP011/ (capturas y video), reportes/logs/CP011.log",
+  "hallazgo": "H004"
+ },
+ "CP019": {
+  "motivo": "H011 PERSISTE (aplica parcialmente segun desarrollo, 17/12/2026): en Consulta General al marcar 'Filtrar por Extrator ODT' la pareja de Recepcion conserva sus fechas (recDesde/recHasta); la consulta en modo ODT (ObtenerMantenimientosOdt) responde HTTP 500 'Error al consultar el modo ODT.' (desarrollo enviara un MB para crear la tabla mm_mant_conexion_odt). Tambien siguen la fecha de ultima ejecucion 'sin registro' y el rotulo 'Extrator' (el legado muestra lo mismo segun desarrollo). Al desmarcar, el campo se oculta y las fechas se habilitan (OK).",
+  "fecha_verificacion": "2026-12-22",
+  "evidencia": "CP019/ (capturas y video), reportes/logs/CP019.log",
+  "hallazgo": "H011"
+ },
+ "CP097": {
+  "motivo": "H029 (NUEVO, IT2): en Consulta General De Mantenimientos De Conexion De Cliente, los resultados del buscador de suministro ('?') no llevan las marcas de derechos ARCO data-campo-web (arco_nombre / arco_direccion): con la busqueda acotada a 4 registros hay 4 filas y 0 marcas en toda la pantalla (las celdas son <td> sin atributos data-*). La grilla principal si las lleva (40 marcas en 20 filas). La MCP exige 'los resultados del buscador llevan las mismas dos marcas'. El 504 de la busqueda sin filtros (H003) fue descartado por desarrollo (No aplica); H012 (auditoria) esta corregido: registrar-acceso responde 200 'Evento de auditoria encolado'.",
+  "fecha_verificacion": "2026-12-22",
+  "evidencia": "CP097/ (capturas y video), reportes/logs/CP097.log, _exploracion/probar_marcas_buscador.py",
+  "hallazgo": "H029"
+ },
+ "CP012": {
+  "motivo": "H006 PERSISTE (Si aplica segun desarrollo, 17/12/2026): en la grilla de Consulta General el Estado se muestra solo con descripcion ('DEVUELTO', 'EJECUTADO') sin codigo, y el orden por Fecha Asignacion descendente no se cumple (131 saltos fuera de orden en las 1335 filas del rango 02/03/2026-06/03/2026). Desarrollo modifico el caso: en la grilla no debe mostrarse la descripcion, solo el codigo. H010 (Nro. Solicitud cortado) ya no se reproduce: se ve completo.",
+  "fecha_verificacion": "2026-12-22",
+  "evidencia": "CP012/ (capturas y video), reportes/logs/CP012.log",
+  "hallazgo": "H006"
+ },
+ "CP018": {
+  "motivo": "H009 PERSISTE (Si aplica segun desarrollo, 17/12/2026: 'se corregira la obtencion de fecha de devolucion en el detalle'): en Consulta General, OT 3936625 la grilla muestra Fecha Devolucion 23/04/2026 pero el detalle de esa misma fila muestra Fecha Devolucion vacia (Fecha Mantenimiento 23/04/2026). El area responsable si muestra el area solicitante (OK). Observacion: el detalle no tiene el rotulo 'fecha y hora de finalizacion' y las columnas Fecha Hora Devolucion/Finalizacion de la grilla salen vacias.",
+  "fecha_verificacion": "2026-12-22",
+  "evidencia": "CP018/ (capturas y video), reportes/logs/CP018.log",
+  "hallazgo": "H009"
+ },
+ "CP021": {
+  "motivo": "H030 (NUEVO, IT2): en Suministros para Mantenimiento Correctivo, solicitud 1933575, el contador 'Suministros' (372, igual al servicio ObtenerTotalesSolicitud.totalSuministros) no coincide con las filas de la grilla ('Total Registros' 370) ni con la suma Asignados+Reasignados+Ejecutados+Devueltos (362+0+1+7=370), que la MCP exige que cuadre. La diferencia de 2 son suministros en estado T (transferido: 1857282 y 1877889, transferidos a otra solicitud por CP083 el 22/12/2026): el servicio los cuenta en 'Suministros' pero la grilla no los muestra y la pantalla no tiene contador de transferidos (el servicio devuelve totalTransferidos=0). Los demas puntos del caso estan OK (cabecera, contadores = servicio).",
+  "fecha_verificacion": "2026-12-22",
+  "evidencia": "CP021/ (capturas y video), reportes/logs/CP021.log; BD pr_mant_conexion nro_solicitud=1933575: A 357, D 8, E 5, I 4, T 2",
+  "hallazgo": "H030"
+ },
+ "CP034": {
+  "motivo": "H018: en Suministros para Mantenimiento Correctivo el alta de suministro no graba. Con la solicitud correctiva 1933575, suministro 150003 (tambien 150010), area M, orden IP, contratista TECSUR, fecha de recepcion de hoy y actividades 073 y 079, 'Grabar' envia POST RegistrarSuministro con 'suministro':'150003' informado (igual que SuministroDto de la ET) y el backend responde 400 'Falta ingresar Suministro.'. Ademas: (a) sin actividades muestra 'Debe registrar al menos una Actividad.' en vez de 'Falta seleccionar al menos una Actividad.' (RN-87), aunque no graba; (b) 'Grabar' no pide confirmacion (RN-91); (c) 'Fecha Recepcion' se ve vacia al abrir y si no se escribe el grabado falla con 'One or more validation errors occurred.' (en ingles). No verificable mientras no grabe: estado I, secuencia, rol, fecha y la gestion de adjuntos (5 mensajes). No se escribio nada en la base. | IT2 (23/12/2026): persiste; desarrollo respondio Si aplica, aun sin correccion. En IT2 con suministro 150100: RegistrarSuministro 400 \"Falta ingresar Suministro.\"; sin actividades sigue mostrando \"Debe registrar al menos una Actividad.\" en vez de \"Falta seleccionar al menos una Actividad.\"",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP034/CP034_05_grabar_sin_actividades.png, CP034/CP034_07_grabar_alta.png, CP034/ (capturas y video), reportes/logs/CP034.log",
+  "hallazgo": "H018"
+ },
+ "CP042": {
+  "motivo": "H019: en Suministros para Mantenimiento Correctivo > Agregar (solicitud 1933575), el buscador '?' de suministro lanza al abrir una busqueda sin filtros (sqlgui BUSCAR_CLIENTE con numero_cliente/nombre/direccion = '%') que responde HTTP 504, muestra 'No existen registros.' y no lista nada. No se puede verificar que liste solo suministros con medidor instalado, la busqueda por numero/nombre/direccion ni que al elegir una fila se complete el campo y se disparen las validaciones. Mismo comportamiento del servicio sqlgui que H003 (CP007) y H012 (CP097). | IT2 (23/12/2026): persiste; desarrollo respondio Si aplica (MD para actualizar la consulta BUSCAR_SOLICITUD en plt_query_cab), aun sin correccion. El buscador \"?\" muestra \"No existen registros.\"",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP042/CP042_04_buscador_de_suministro.png, CP042/ (capturas y video), reportes/logs/CP042.log",
+  "hallazgo": "H019"
+ },
+ "CP045": {
+  "motivo": "H020: en Suministros para Mantenimiento Correctivo > Actualizar Mantenimiento (solicitud 1933575, suministro 1844032 en estado A), 'Grabar' con resultado Ejecutado y actividades 001 (2) y 073 (1) envia POST RegistrarEjecucionMantenimiento sin suministro, solicitud ni secuencia en el cuerpo (la ET define RegistrarEjecucionMantenimiento(suministro, secuencia, dto)) y el backend responde 400 'Falta ingresar Suministro.': la ejecucion no se registra (no pasa a E, sin auditoria ni filas en mm_clientes_mant). Ademas 'Grabar' no pide confirmacion (la matriz dice 'Grabar y confirmar'). OK: sin actividades muestra 'Falta seleccionar al menos una Actividad.' y no graba. No se escribio nada en la base (1844032 sigue en A). | IT2 (23/12/2026): persiste; desarrollo respondio Si aplica, aun sin correccion. En IT2 con suministro 1844032: RegistrarEjecucionMantenimiento 400 'Falta ingresar Suministro.'; no se escribio nada en BD.",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP045/CP045_04_grabar_sin_actividades.png, CP045/CP045_06_grabar_ejecucion.png, CP045/ (capturas y video), reportes/logs/CP045.log",
+  "hallazgo": "H020"
+ },
+ "CP099": {
+  "motivo": "H031 (NUEVO en IT2): en Suministros para Mantenimiento Correctivo, al abrir Agregar (suministro 150100) y al abrir Modificar (suministro 150009) los datos del cliente llevan las 3 marcas ARCO correctas (arco_nombre, arco_direccion, arco_telefono; 3 elementos con data-campo-web en cada apertura), pero NO se envia ningun evento a arco/registrar-acceso (0 llamadas; la matriz espera un evento por campo en el alta y en Modificar). En cambio, Leer la solicitud (grilla) si registra su evento. Confirmado con sondeo de solo lectura 23/12/2026: al abrir Agregar solo se llaman ObtenerCatalogosSuministro, ObtenerClienteSuministro y ObtenerActividadesDisponibles. No depende de H018 (la falla ocurre al abrir, antes de grabar). No se escribio nada en la base.",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP099/CP099_04_alta_con_suministro.png, CP099/CP099_05_modo_modificar.png, CP099/ (video), reportes/logs/CP099.log",
+  "hallazgo": "H031"
+ },
+ "CP057": {
+  "motivo": "H032 (NUEVO en IT2): en Suministros para Mantenimiento Correctivo > Cargar Mant. de Excel (solicitud 1933575), 'Validar' con un archivo de 3 filas inconsistentes (suministro inexistente 9999999, fecha de ejecucion futura 31/12/2099, nro. de solicitud ajeno 123 y suministro repetido) responde HTTP 200 con 'El Archivo Excel tiene informacion inconsistente. Revise Log.' y muestra los errores en una tabla dentro del modal (fila, codigo y mensaje; no se grabo nada), pero el boton 'Log' queda DESHABILITADO: la matriz y el EF piden que el boton de registro se habilite. Ademas el contador muestra 'Filas leidas: 3, Con error: 4' (cuenta errores, no filas; la linea 4 tiene dos errores). No se escribio nada en la base.",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP057/CP057_error.png, CP057/CP057_04_resultado_validacion.png, CP057/ (video), reportes/logs/CP057.log",
+  "hallazgo": "H032"
+ },
+ "CP060": {
+  "motivo": "H033 (NUEVO en IT2): en Suministros para Mantenimiento Correctivo > Cargar Mant. de Excel (solicitud 1933575), 'Cargar' sin validacion previa con un archivo de 2 filas (1876999 Asignado y 1816799 ya Ejecutado desde CP058, que el modal indica que se ignora si ya fue cargado) responde HTTP 200 'Se proceso satisfactoriamente la informacion de 2 suministros' con totalProcesados=2 y totalOmitidos=0, pero en la base solo cambio el 1876999 (A->E, auditoria DACD 23/12/2026 07:37); el 1816799 conserva su auditoria de ejecucion del 22/12 17:53 (la fila se ignoro en la practica). El mensaje informa una cantidad de suministros procesados que no coincide con lo realmente procesado y la fila ignorada no se reporta como omitida. OK: no revalida, 1876999 queda en E. Cambio real autorizado por el usuario (23/12/2026), respaldo _bk_mant_cp060_061_063.json. Nota: la version del 22/12 con un suministro inexistente fue rechazada con 400 'informacion inconsistente' (comportamiento logico, no es hallazgo).",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP060/CP060_04_resultado_carga.png, CP060/CP060_05_solicitud_releida.png, CP060/ (video), reportes/logs/CP060.log",
+  "hallazgo": "H033"
+ },
+ "CP065": {
+  "motivo": "H034 (NUEVO en IT2): en Suministros para Mantenimiento Correctivo > Cargar Mant. de Excel, 'Validar' con un suministro de tarifa BT6 sin medidor (1421701: tarifa BT6, 0 medidores, Asignado en la correctiva 3940001, CR 60132) responde HTTP 200 con 1 fila valida, 0 con error y 0 avisos informativos: la fila no se rechaza (OK) pero NO se informa el mensaje de la excepcion (RN-CX-37 del EF: '...tiene tarifa BT6 y no cuenta con medidor. Puede continuar con la carga...'). Se probo con las columnas Medidor Sel/Marca Sel/Fase Sel vacias y tambien informadas: mismo resultado. Dato sustituido: la solicitud 1933575 no tiene suministros BT6 sin medidor. Solo se valido, no se cargo (el suministro sigue en A). No se escribio nada en la base.",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP065/CP065_error.png, CP065/CP065_04_resultado_validacion.png, CP065/ (video), reportes/logs/CP065.log",
+  "hallazgo": "H034"
+ },
+ "CP070": {
+  "motivo": "H035 (NUEVO en IT2): en Suministros para Mantenimiento Correctivo > Cargar Sum. de Excel (solicitud 1933575), con un archivo de 4 filas (suministros validos 150016 y 150029, uno inexistente 9999999 y uno sin calificacion 2293868) 'Validar' responde HTTP 200 'El Archivo Excel tiene informacion inconsistente. Revise Log.' y 'Cargar' responde HTTP 400 con el mismo mensaje: se rechaza el archivo completo y no se incorpora ninguna fila, ni siquiera las 2 validas. La matriz/EF esperan que se incorporen solo las filas validas y las invalidas queden con su causa en el registro. No se escribio nada en la base.",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP070/CP070_error.png, CP070/ (capturas y video), reportes/logs/CP070.log",
+  "hallazgo": "H035"
+ },
+ "CP075": {
+  "motivo": "H036 (NUEVO en IT2): en Suministros para Mantenimiento Correctivo > Cargar Sum. de Excel, al reabrir la carga de la misma solicitud (1933575, que ya tuvo cargas reales en CP068 y CP073) el campo 'Archivo' aparece vacio: no se propone el ultimo archivo usado (RN-187 del EF: 'la plantilla y la pantalla recuperan el ultimo archivo usado de la solicitud'). Sondeo de solo lectura 23/12/2026: al abrir la ventana no se llama a ningun servicio de ultimo archivo, no hay boton equivalente al 'Ultimo archivo generado' de la carga de mantenimientos (RF-06, servicio ObtenerUltimoArchivo) y el campo es de solo lectura. En otra solicitud (3910217) el campo aparece vacio, como se espera. No se escribio nada en la base.",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP075/CP075_error.png, CP075/ (capturas y video), reportes/logs/CP075.log",
+  "hallazgo": "H036"
+ },
+ "CP072": {
+  "motivo": "H037 (NUEVO en IT2): en Suministros para Mantenimiento Correctivo > Cargar Sum. de Excel (solicitud 1933575), siguiendo la matriz (validar el archivo con 150018 -> HTTP 200 valido, reemplazarlo por un archivo modificado con una fila agregada a mano, 150016, y ejecutar 'Cargar' sin volver a validar) 'Cargar' responde HTTP 400 'One or more validation errors occurred.' con errors.idValidacion = 'The idValidacion field is required.' (mensaje tecnico en ingles, mostrado al usuario como 'Validacion: One or more validation errors occurred'). La pantalla descarta la validacion previa al cambiar el archivo y exige idValidacion para cargar; la matriz/EF esperan que se procese el archivo tal como esta, sin revalidar ni controlar que coincida con el validado. Contraste: en la carga de mantenimientos (RF-06, CP060) la carga sin validar si se procesa. No se escribio nada en la base (150018 y 150016 no se incorporaron).",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP072/CP072_error.png, CP072/ (capturas y video), reportes/logs/CP072.log",
+  "hallazgo": "H037"
+ },
+ "CP083": {
+  "motivo": "H038 (NUEVO en IT2, REGRESION frente a IT1): en Suministros para Mantenimiento Correctivo > Transferir (origen 1933575, destino 3910217), al marcar 1857282/1 y 1877889/1, que ya figuran en el destino (filas en estado T desde el 01/12/2026, mismas condiciones que en IT1), la pantalla ya no rechaza la transferencia: muestra 'Se transferiran 2 suministros' y al confirmar responde '2 suministros transferidos' (Transferidos: 2, No transferidos: 0). La matriz y el EF (RN-198) esperan el rechazo 'Los siguientes suministros ya se encuentran asignados a la solicitud {n}: ... La transferencia no procede. Verifique.' y que no se transfiera ninguno. En IT1 (02/12/2026) con los mismos suministros y las mismas solicitudes ValidarTransferencia respondio HTTP 200 con totalTransferidos=0, totalNoTransferidos=2 y ese mensaje. Efecto real irreversible desde la pantalla: en 3910217 se crearon 2 filas nuevas (secuencia 2, estado D, observacion 'QA PR000349-SP19 CP083 suministros ya en destino') y en 1933575 las filas quedaron en T (origen de la diferencia de 2 en el contador de CP021/H030). Autorizado por QA asumiendo el riesgo; registrado en cambios_reales_en_bd.json.",
+  "fecha_verificacion": "2026-12-23",
+  "evidencia": "CP083/CP083_error.png, CP083/ (capturas y video), reportes/logs/CP083.log; comparacion con ../PR000349-SP19/reportes/logs/CP083.log (IT1)",
+  "hallazgo": "H038"
+ }
+}

@@ -66,7 +66,7 @@ def informar_suministro(app, fr, suministro, tipo="Correctivo"):
     campo.press("Tab")
     esperar_loader(app, fr)
     vistos = mensajes_pendientes(app, fr)
-    if tipo:
+    if tipo and fr.locator("#tipoMantCtx").count():  # IT2 (22/12/2026): el combo ya no existe, el tipo sale de la solicitud
         fr.locator("#tipoMantCtx").select_option(label=tipo)
         esperar_loader(app, fr)
         vistos += mensajes_pendientes(app, fr)

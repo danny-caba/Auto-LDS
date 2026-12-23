@@ -159,6 +159,9 @@ def poner_fechas(fr, desde=RANGO[0], hasta=RANGO[1], parejas=("rec", "asi")):
         valor = ""
         if campo[:3] in parejas:
             valor = desde if campo.endswith("Desde") else hasta
+        if valor and fr.locator("#" + campo).get_attribute("type") == "date":  # IT2: inputs nativos, exigen aaaa-mm-dd
+            dd, mm, aa = valor.split("/")
+            valor = f"{aa}-{mm}-{dd}"
         fr.locator("#" + campo).fill(valor)
         fr.locator("#" + campo).press("Tab")
 
